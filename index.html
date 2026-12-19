@@ -285,6 +285,66 @@
   .settings .rules{ margin:0 0 12px; }
   .settings-rules .rules h2{ margin-top:0; }
   .settings-rules{ margin:0 0 8px; }
+  .offer-half{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; }
+  @media (orientation: landscape) and (max-height: 520px){
+    html.vs-on .wrap{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,auto); grid-template-areas:"head head" "board scores" "offer offer"; grid-template-rows:auto minmax(0,1fr) auto; height:100dvh; box-sizing:border-box; max-width:none; }
+    html.vs-on header{ grid-area:head; }
+    html.vs-on .scorebar{ grid-area:scores; display:flex; flex-direction:column; justify-content:center; gap:8px; }
+    html.vs-on .player{ width:100%; }
+    html.vs-on .board-frame{ grid-area:board; justify-self:center; align-self:center; width:min(60vh, 55vw); margin:0; }
+    html.vs-on .offer{ grid-area:offer; grid-template-columns:minmax(0,1fr) minmax(0,1fr); margin-top:0; gap:16px; }
+    html.vs-on .site-foot{ display:none; }
+    html.vs-on .offer-half:first-child{ order:2; }
+  }
+  #mirrorFrame{ display:none; }
+  .rotate-msg{ display:none; position:fixed; inset:0; z-index:9999; background:var(--bg, #0d1633); color:var(--text, #fff); flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:24px; font-weight:800; font-size:20px; }
+  .rotate-msg .rot-icon{ font-size:54px; line-height:1; }
+  @media (orientation: landscape){ html.phone .rotate-msg{ display:flex; } }
+  .remaining .n-top{ display:none; }
+  @media (orientation: portrait){
+    html.vs-on .wrap{ display:flex; flex-direction:column; gap:10px; padding-top:max(env(safe-area-inset-top, 0px), 36px); }
+    html.vs-on .scorebar{ display:grid; grid-template-columns:96px 44px 44px 44px 96px; gap:6px; justify-content:center; align-items:center; order:3; }
+    html.vs-on .offer{ display:contents; }
+    html.vs-on #vsDivider{ display:none; }
+    html.vs-on header, html.vs-on .site-foot{ display:none; }
+    html.vs-on .turn-tag{ display:none; }
+    html.vs-on .player{ width:117px; height:50px; box-sizing:border-box; padding:3px 7px; justify-self:center; display:flex; flex-direction:column; justify-content:center; overflow:hidden; }
+    html.vs-on .player .who{ font-size:9px; }
+    html.vs-on .player .dot{ width:6px; height:6px; }
+    html.vs-on .player .pts{ font-size:18px; line-height:1; }
+    html.vs-on .player .pts small{ font-size:9px; }
+    html.vs-on .remaining .n{ font-size:16px; line-height:20px; height:20px; }
+    html.vs-on .remaining .n-top{ display:block; rotate:180deg; }
+    html.vs-on .remaining{ width:84px; height:auto; align-self:center; box-sizing:border-box; padding:0; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; }
+    html.vs-on .remaining .lbl, html.vs-on .remaining .clock{ display:none; }
+    html.vs-on .offer-half{ width:72%; margin:0 auto; gap:4px; }
+    html.vs-on .board-frame{ width:min(94vw, 520px); box-sizing:border-box; }
+    html.vs-on .status{ display:none; }
+    html.vs-on .offer-half:first-child{ order:1; rotate:180deg; }
+    html.vs-on #mirrorFrame{ display:block; order:2; rotate:180deg; margin:0 auto; }
+    html.vs-on #panel2{ order:0; rotate:180deg; }
+    html.vs-on .remaining{ order:1; }
+    html.vs-on .remaining .head-tools{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+    html.vs-on .remaining .head-tools .icon-btn{ width:30px; height:30px; }
+    html.vs-on .player{ align-self:center; }
+    html.vs-on #panel1{ order:2; }
+    html.vs-on .status{ order:4; }
+    html.vs-on .board-frame:not(.mirror){ order:5; margin:8px auto 0; }
+    html.vs-on .offer-half:last-child{ order:6; }
+    html.vs-on .site-foot{ order:7; }
+    html.vs-on .remaining{ display:contents; }
+    html.vs-on .player{ width:96px; }
+    html.vs-on #panel2{ order:0; }
+    html.vs-on .remaining .n-top{ order:1; display:flex; rotate:180deg; }
+    html.vs-on .remaining .head-tools{ order:2; width:44px; height:50px; box-sizing:border-box; padding:2px 0; border-radius:12px; background:var(--remaining-bg); border:1px solid var(--remaining-border); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
+    html.vs-on #remaining{ order:3; display:flex; }
+    html.vs-on .remaining .n-top, html.vs-on .remaining .n{ width:44px; height:50px; box-sizing:border-box; align-items:center; justify-content:center; border-radius:12px; background:var(--remaining-bg); border:1px solid var(--remaining-border); font-size:16px; line-height:1; }
+    html.vs-on .remaining .head-tools .icon-btn{ width:20px; height:20px; min-width:0; min-height:0; padding:0; }
+    html.vs-on .remaining .head-tools .icon-btn svg{ width:12px; height:12px; }
+    html.vs-on #panel1{ order:4; }
+  }
+  .vs-divider{ position:fixed; top:0; bottom:0; left:50%; width:0; border-left:2px dashed var(--accent); opacity:.6; pointer-events:none; z-index:4; }
+  .vs-divider[hidden]{ display:none; }
   .goal-note{ margin:-2px 2px 8px; font-size:12.5px; color:var(--muted); }
   .settings-rules .btn{ width:100%; min-height:34px; padding:5px 12px; font-size:13px; }
   .rules-modal{ position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:16px; background:var(--overlay-bg); backdrop-filter:blur(3px); }
@@ -611,6 +671,19 @@
     .remaining{ min-width:54px; }
     .status{ font-size:14.5px; }
   }
+  /* na mobilu naležato: hráč vlevo, deska uprostřed, hráč vpravo, nabídka dole */
+  @media (orientation: landscape) and (max-height: 520px){
+    .wrap{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:"head head head" "p1 rem p2" "p1 board p2" "offer offer offer" "foot foot foot"; grid-template-rows:auto auto 1fr auto auto; gap:6px 10px; padding:8px 12px; max-width:900px; }
+    header{ grid-area:head; }
+    .scorebar{ display:contents; }
+    .player.p1{ grid-area:p1; }
+    .player.p2{ grid-area:p2; }
+    .remaining{ grid-area:rem; justify-self:center; }
+    .board-frame{ grid-area:board; justify-self:center; align-self:center; width:min(52vh, 40vw); margin:0; }
+    .offer{ grid-area:offer; grid-template-columns:repeat(10,minmax(0,1fr)); margin-top:0; gap:6px; }
+    .site-foot{ grid-area:foot; margin-top:0; padding-top:4px; }
+    .status{ display:none; }
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
   }
@@ -620,7 +693,6 @@
 <div class="wrap">
   <header>
     <h1>Čtyři <span class="accent">rohy</span></h1>
-    <div class="brand"><b>FLYers</b> Games</div>
     <div class="head-tools">
       <button class="icon-btn" id="fullBtn" type="button" aria-label="Celá obrazovka" title="Celá obrazovka"><svg id="fullIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
       <button class="icon-btn" id="settingsBtn" type="button" aria-label="Nastavení" aria-expanded="false" aria-controls="settings" title="Nastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -679,6 +751,11 @@
       <button class="theme-btn" type="button" data-goal="20" aria-pressed="false">20 bodů</button>
     </div>
     <p class="goal-note" id="goalNote" hidden>Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.</p>
+    <p class="label">Vs mód</p>
+    <div class="limit-switch" role="group" aria-label="Vs mód">
+      <button class="theme-btn active" type="button" data-vs="0" aria-pressed="true">Vypnuto</button>
+      <button class="theme-btn" type="button" data-vs="1" aria-pressed="false">Zapnuto</button>
+    </div>
     <p class="label">Změna polí po tahu</p>
     <div class="limit-switch" role="group" aria-label="Změna polí po tahu">
       <button class="theme-btn active" type="button" data-shuffle="0" aria-pressed="true">Vypnuto</button>
@@ -690,6 +767,13 @@
     </div>
   </section>
 
+  <div class="board-frame mirror" id="mirrorFrame" aria-hidden="true">
+    <div class="board" id="mboard">
+      <div class="cells" id="mcells"></div>
+      <div class="pegs" id="mpegs"></div>
+    </div>
+  </div>
+
   <div class="scorebar">
     <div class="player p1 active" id="panel1">
       <span class="turn-tag">Na tahu</span>
@@ -697,6 +781,7 @@
       <div class="pts"><span id="score1">0</span><small id="unit1">bodů</small></div>
     </div>
     <div class="remaining">
+      <div class="n n-top" id="remainingTop" aria-hidden="true">6</div>
       <div class="n" id="remaining">6</div>
       <div class="lbl" id="remLbl">volných<br>míst</div>
       <div class="clock" id="clock"></div>
@@ -730,7 +815,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p>Navštivte naši stránku <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.03</span></p>
+    <p>Navštivte naši stránku <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.33</span></p>
   </footer>
 
 </div>
@@ -753,6 +838,8 @@
   </div>
 </section>
 
+<div class="vs-divider" id="vsDivider" hidden></div>
+<div class="rotate-msg" id="rotateMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱↻</div><div>Otočte telefon na výšku</div></div>
 <script>
 (function(){
   "use strict";
@@ -776,11 +863,19 @@
   var theme = "dark";
   function playerHex(i){ return PLAYER_HEX_BY_THEME[theme][i]; }
   var EMPTY_COUNT = 14, placesChoice = 14, goalPoints = 0, shuffleFieldsOn = false;
+  var vsMode = false, selP = [null, null];
+  /* vs mód: tuk na levé polovině patří hráči 1, na pravé hráči 2 */
+  function sideOf(x){ return (x < window.innerWidth / 2) ? 0 : 1; }
   function effectiveEmpties(){ return placesChoice; }
 
   var boardEl = document.getElementById("board");
   var cellsEl = document.getElementById("cells");
   var pegsEl  = document.getElementById("pegs");
+  var IS_PHONE = Math.min(window.screen.width, window.screen.height) < 600;
+  document.documentElement.classList.toggle("phone", IS_PHONE);
+  var mirrorBoardEl = document.getElementById("mboard");
+  var mirrorCellsEl = document.getElementById("mcells");
+  var mirrorPegsEl  = document.getElementById("mpegs");
   var offerEl = document.getElementById("offer");
   var statusEl = document.getElementById("status");
   var overlay = document.getElementById("overlay");
@@ -821,13 +916,14 @@
     var corr = all.filter(function(t){ return !t.fake; });
     var fake = all.filter(function(t){ return t.fake; });
     shuffle(corr); shuffle(fake);
-    var k = Math.min(corr.length, 1 + rnd(3));
-    var nf = Math.min(fake.length, VISIBLE - k);
+    var show = vsMode ? 5 : VISIBLE;
+    var k = vsMode ? Math.min(corr.length, 2 + rnd(2)) : Math.min(corr.length, 1 + rnd(3));
+    var nf = Math.min(fake.length, show - k);
     var vis = corr.splice(0, k).concat(fake.splice(0, nf));
     shuffle(vis);
     tiles = vis;
     stack = shuffle(corr.concat(fake));
-    tiles.forEach(function(t){ t.fresh = true; });
+    tiles.forEach(function(t){ t.fresh = true; t.rp = [t.rot, t.rot]; });
   }
 
   function reshuffleAll(idx, extra){
@@ -839,9 +935,9 @@
 
   /* při hře na body: náhodné políčko se znovu stane prázdným a dostane svůj správný dílek;
      vybere se jen místo, kde nový vzor nepasuje na jiná prázdná pole ani na falešné dílky */
-  function refillCell(){
+  function refillCell(exclude){
     var cand = [];
-    cells.forEach(function(c,i){ if(!c.empty || c.placedBy!==null) cand.push(i); });
+    cells.forEach(function(c,i){ if(i!==exclude && (!c.empty || c.placedBy!==null)) cand.push(i); });
     shuffle(cand);
     var fakes = tiles.concat(stack).filter(function(t){ return t.fake; });
     var others = cells.filter(function(c){ return c.empty && c.placedBy===null; }).map(function(c){ return c.pattern; });
@@ -858,11 +954,18 @@
 
   /* po správném tahu prohodí vzory zbývajících prázdných polí a přepočítá správné dílky;
      pokud by některý dílek začal pasovat jinam, zkusí se jiné pořadí */
+  function patOf(i){
+    var r = Math.floor(i/5), col = i%5;
+    return [pegs[r*6+col], pegs[r*6+col+1], pegs[(r+1)*6+col+1], pegs[(r+1)*6+col]];
+  }
+  /* po správném tahu prohodí vzory zbývajících prázdných polí. Body na desce se přebarví tak,
+     aby zobrazený vzor odpovídal tomu, co hra kontroluje. Pokud by se body protnuly s jinou
+     barvou, nebo by nový dílek začal pasovat jinam, pořadí se nepřijme. */
   function shuffleFields(){
     var open = [];
     cells.forEach(function(c,i){ if(c.empty && c.placedBy===null) open.push(i); });
     if(open.length < 2) return;
-    var oldPats = open.map(function(i){ return cells[i].pattern; });
+    var oldPats = open.map(function(i){ return patOf(i); });
     var all = tiles.concat(stack);
     var corrs = all.filter(function(t){ return !t.fake; });
     var fakes = all.filter(function(t){ return t.fake; });
@@ -870,11 +973,21 @@
       var perm = shuffle(oldPats.map(function(_,k){ return k; }));
       var newPat = {};
       open.forEach(function(ci,k){ newPat[ci] = oldPats[perm[k]]; });
-      var ok = true;
+      /* konzistence bodů: každý bod smí mít jen jednu barvu */
+      var want = {}, ok = true;
+      open.forEach(function(ci){
+        var r = Math.floor(ci/5), col = ci%5;
+        var pegIdx = [r*6+col, r*6+col+1, (r+1)*6+col+1, (r+1)*6+col];
+        pegIdx.forEach(function(p,k){
+          if(want[p]!==undefined && want[p]!==newPat[ci][k]) ok = false;
+          want[p] = newPat[ci][k];
+        });
+      });
+      if(!ok) continue;
       corrs.forEach(function(t){
         if(!ok) return;
         var mine = newPat[t.cellRef];
-        if(!mine) { ok = false; return; }
+        if(!mine){ ok = false; return; }
         open.forEach(function(ci){
           if(ci!==t.cellRef && fitsSomewhere(mine, [newPat[ci]])) ok = false;
         });
@@ -886,8 +999,9 @@
         });
       });
       if(!ok) continue;
-      open.forEach(function(ci){ cells[ci].pattern = newPat[ci]; });
-      corrs.forEach(function(t){ t.corners = newPat[t.cellRef].slice(); });
+      Object.keys(want).forEach(function(p){ pegs[p] = want[p]; });
+      open.forEach(function(ci){ cells[ci].pattern = patOf(ci); });
+      corrs.forEach(function(t){ t.corners = cells[t.cellRef].pattern.slice(); });
       return;
     }
   }
@@ -960,31 +1074,35 @@
     return corners.map(function(c){ return COLORS[c].name; }).join(", ");
   }
 
-  function renderBoard(){
-    cellsEl.innerHTML = "";
-    cells.forEach(function(cell, i){
-      var el;
-      if(cell.empty && cell.placedBy===null){
-        el = document.createElement("button");
-        el.type = "button";
-        el.className = "cell empty";
-        el.setAttribute("aria-label", "Prázdné místo, rohy: " + cornersLabel(cell.pattern));
-        el.innerHTML = '<span class="plus">+</span><span class="ghost"></span>';
-        el.addEventListener("click", function(){ place(i, el); });
-      } else if(cell.empty){
-        el = document.createElement("div");
-        el.className = "cell placed";
-        el.style.setProperty("--placed-by", playerHex(cell.placedBy));
-        el.innerHTML = '<span class="badge">✓</span>';
-        el.setAttribute("aria-label", "Zaplněno hráčem " + (cell.placedBy+1));
-      } else {
-        el = document.createElement("div");
-        el.className = "cell filled";
-      }
-      cell.el = el;
-      cellsEl.appendChild(el);
-    });
-    pegsEl.innerHTML = "";
+  function mirrorShown(){
+    var f = document.getElementById("mirrorFrame");
+    return !!(vsMode && f && f.offsetParent !== null);
+  }
+
+  function buildCell(i, cell, boardNo){
+    var el;
+    if(cell.empty && cell.placedBy===null){
+      el = document.createElement("button");
+      el.type = "button";
+      el.className = "cell empty";
+      el.setAttribute("aria-label", "Prázdné místo, rohy: " + cornersLabel(cell.pattern));
+      el.innerHTML = '<span class="plus">+</span><span class="ghost"></span>';
+      el.addEventListener("click", function(e){ place(i, el, e, boardNo); });
+    } else if(cell.empty){
+      el = document.createElement("div");
+      el.className = "cell placed";
+      el.style.setProperty("--placed-by", playerHex(cell.placedBy));
+      el.innerHTML = '<span class="badge">✓</span>';
+      el.setAttribute("aria-label", "Zaplněno hráčem " + (cell.placedBy+1));
+    } else {
+      el = document.createElement("div");
+      el.className = "cell filled";
+    }
+    return el;
+  }
+
+  function drawPegs(target){
+    target.innerHTML = "";
     pegs.forEach(function(color, i){
       var r = Math.floor(i/6), c = i%6;
       var s = document.createElement("span");
@@ -998,40 +1116,76 @@
       s.className = "stone c"+color+(isCorner?" corner":"");
       s.style.left = (c*20)+"%"; s.style.top = (r*20)+"%";
       s.innerHTML = '<span class="sym">'+COLORS[color].sym+'</span>';
-      pegsEl.appendChild(s);
+      target.appendChild(s);
     });
+  }
+
+  function renderBoard(){
+    cellsEl.innerHTML = "";
+    mirrorCellsEl.innerHTML = "";
+    cells.forEach(function(cell, i){
+      cell.el = buildCell(i, cell, 0);
+      cellsEl.appendChild(cell.el);
+      cell.mel = buildCell(i, cell, 1);
+      mirrorCellsEl.appendChild(cell.mel);
+    });
+    drawPegs(pegsEl);
+    drawPegs(mirrorPegsEl);
     updateGhosts();
   }
 
   function updateGhosts(){
-    var ghosts = cellsEl.querySelectorAll(".ghost");
+    var ghosts = document.querySelectorAll("#cells .ghost, #mcells .ghost");
     var shown = (selected!==null && !over) ? rotated(tiles[selected].corners, tiles[selected].rot) : null;
     ghosts.forEach(function(g){
       g.innerHTML = shown ? shown.map(function(c,i){ return stoneHTML(c,"g"+i); }).join("") : "";
     });
-    boardEl.classList.toggle("has-selection", !!shown);
+    var on = vsMode ? (mirrorShown() ? selP[0]!==null : (selP[0]!==null || selP[1]!==null)) : !!shown;
+    boardEl.classList.toggle("has-selection", on);
+    mirrorBoardEl.classList.toggle("has-selection", vsMode && selP[1]!==null);
+  }
+
+  function tileButton(tile, i, rot, isSel, side, fresh){
+    var el = document.createElement("button");
+    el.type = "button";
+    if(tile.used){
+      el.className = "tile used";
+      el.disabled = true;
+      el.setAttribute("aria-label", "Použitý dílek");
+      return el;
+    }
+    el.className = "tile" + (isSel ? " selected" : "");
+    if(fresh){ el.classList.add("fresh"); el.style.animationDelay = (i*40)+"ms"; }
+    el.setAttribute("aria-label", "Dílek, rohy: " + cornersLabel(rotated(tile.corners, rot)) +
+      (isSel ? ". Vybraný, ťuknutím otočíš." : ". Ťuknutím vybereš."));
+    el.innerHTML = '<span class="inner" style="transform:rotate('+(rot*90)+'deg)">' +
+      tile.corners.map(function(c,k){
+        return '<span class="stone c'+c+' t'+k+'"><span class="sym" style="transform:rotate('+(-rot*90)+'deg)">'+COLORS[c].sym+'</span></span>';
+      }).join("") + '</span>';
+    el.addEventListener("click", function(e){ tapTile(i, e, side); });
+    return el;
   }
 
   function renderOffer(){
     offerEl.innerHTML = "";
+    if(vsMode){
+      // oba hráči mají stejnou pětici, každý si ji otáčí sám; první polovina patří hráči 2
+      var halves = [document.createElement("div"), document.createElement("div")];
+      halves.forEach(function(h){ h.className = "offer-half"; offerEl.appendChild(h); });
+      var fresh = tiles.map(function(t){ var f = !!t.fresh; t.fresh = false; return f; });
+      [1,0].forEach(function(side, h){
+        tiles.forEach(function(tile, i){
+          if(!tile.rp) tile.rp = [tile.rot, tile.rot];
+          var el = tileButton(tile, i, tile.rp[side], selP[side]===i, side, fresh[i]);
+          if(side === 0) tile.el = el;
+          halves[h].appendChild(el);
+        });
+      });
+      return;
+    }
     tiles.forEach(function(tile, i){
-      var el = document.createElement("button");
-      el.type = "button";
-      if(tile.used){
-        el.className = "tile used";
-        el.disabled = true;
-        el.setAttribute("aria-label", "Použitý dílek");
-      } else {
-        el.className = "tile" + (selected===i ? " selected" : "");
-        if(tile.fresh){ el.classList.add("fresh"); el.style.animationDelay = (i*40)+"ms"; tile.fresh = false; }
-        el.setAttribute("aria-label", "Dílek, rohy: " + cornersLabel(rotated(tile.corners, tile.rot)) +
-          (selected===i ? ". Vybraný, ťuknutím otočíš." : ". Ťuknutím vybereš."));
-        el.innerHTML = '<span class="inner" style="transform:rotate('+(tile.rot*90)+'deg)">' +
-          tile.corners.map(function(c,k){
-            return '<span class="stone c'+c+' t'+k+'"><span class="sym" style="transform:rotate('+(-tile.rot*90)+'deg)">'+COLORS[c].sym+'</span></span>';
-          }).join("") + '</span>';
-        el.addEventListener("click", function(){ tapTile(i); });
-      }
+      var fresh = !!tile.fresh; tile.fresh = false;
+      var el = tileButton(tile, i, tile.rot, selected===i, null, fresh);
       tile.el = el;
       offerEl.appendChild(el);
     });
@@ -1051,8 +1205,9 @@
       document.getElementById("remLbl").innerHTML = "cíl<br>bodů";
     } else {
       document.getElementById("remaining").textContent = cells.filter(function(c){ return c.empty && c.placedBy===null; }).length;
-      document.getElementById("remLbl").innerHTML = "volných<br>míst";
+      document.getElementById("remLbl").innerHTML = vsMode ? "1 proti<br>1" : "volných<br>míst";
     }
+    document.getElementById("remainingTop").textContent = document.getElementById("remaining").textContent;
     [1,2].forEach(function(n){
       var panel = document.getElementById("panel"+n);
       panel.classList.toggle("active", !over && turn===n-1);
@@ -1120,8 +1275,17 @@
   });
 
   /* ---------- hra ---------- */
-  function tapTile(i){
+  function tapTile(i, e, side){
     if(over || tiles[i].used) return;
+    if(vsMode){
+      var t = tiles[i];
+      if(!t.rp) t.rp = [t.rot, t.rot];
+      if(selP[side] === i){ t.rp[side] = (t.rp[side] + 1) % 4; sfx("rotate"); }
+      else { selP[side] = i; sfx("select"); }
+      renderOffer(); updateGhosts();
+      setStatus("<b>Hráč "+(side+1)+"</b> vybral dílek. Ťuknutím na něj ho otočíš, pak klikni na prázdné místo.");
+      return;
+    }
     if(selected === i){
       rotateSelected();
     } else {
@@ -1157,8 +1321,53 @@
     }
   }
 
-  function place(cellIndex, el){
+  function placeVs(cellIndex, el, e, boardNo){
+    var side;
+    if(boardNo === 1) side = 1;
+    else if(mirrorShown()) side = 0;
+    else {
+      var owners = [0,1].filter(function(s2){ return selP[s2] !== null; });
+      side = owners.length === 1 ? owners[0] : sideOf(e && e.clientX !== undefined ? e.clientX : 0);
+    }
+    var idx = selP[side];
+    if(idx === null){
+      setStatus("<b>Hráč "+(side+1)+"</b>, nejdřív vyber dílek na své straně.");
+      tone(330,.1,0,"sine",.07);
+      return;
+    }
+    var tile = tiles[idx], cell = cells[cellIndex];
+    if(!(cell.empty && cell.placedBy===null)) return;
+    var shown = rotated(tile.corners, tile.rp ? tile.rp[side] : tile.rot);
+    if(eq(shown, cell.pattern)){
+      cell.placedBy = side;
+      var refilled = goalPoints ? refillCell(cellIndex) : null;
+      selP = [null, null];
+      reshuffleAll(idx, refilled);
+      if(shuffleFieldsOn) shuffleFields();
+      filled++;
+      scores[side] += 1;
+      sfx("good");
+      renderBoard(); renderOffer();
+      if(cells[cellIndex].el) cells[cellIndex].el.classList.add("pop");
+      if(cells[cellIndex].mel) cells[cellIndex].mel.classList.add("pop");
+      burst(cellIndex);
+      var done = goalPoints ? scores[side] >= goalPoints : filled >= EMPTY_COUNT;
+      if(done){ endGame(side, true); return; }
+      renderScore(side);
+      setStatus('<span class="good">Správně! +1 bod</span> pro hráče '+(side+1)+'.');
+    } else {
+      scores[side] -= 1;
+      selP[side] = null;
+      sfx("bad");
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      renderOffer(); updateGhosts(); renderScore(side);
+      setStatus('<span class="bad">To nesedí. −1 bod</span> pro hráče '+(side+1)+'.');
+    }
+  }
+
+  function place(cellIndex, el, e, boardNo){
     if(over) return;
+    if(vsMode){ placeVs(cellIndex, el, e, boardNo); return; }
     if(selected===null){
       setStatus("<b>Hráč "+(turn+1)+"</b>, nejdřív vyber dílek z nabídky pod deskou.");
       tone(330,.1,0,"sine",.07);
@@ -1172,7 +1381,7 @@
 
     if(eq(shown, cell.pattern)){
       cell.placedBy = me;
-      var refilled = goalPoints ? refillCell() : null;
+      var refilled = goalPoints ? refillCell(cellIndex) : null;
       reshuffleAll(selIdx, refilled);
       if(shuffleFieldsOn) shuffleFields();
       filled++;
@@ -1186,6 +1395,7 @@
       sfx("good");
       renderBoard(); renderOffer();
       cell.el.classList.add("pop");
+      if(cell.mel) cell.mel.classList.add("pop");
       burst(cellIndex);
       var done = goalPoints ? scores[me] >= goalPoints : filled >= EMPTY_COUNT;
       if(done){ endGame(me, true); return; }
@@ -1229,7 +1439,7 @@
   function newGame(){
     gameId++;
     generate();
-    selected = null; turn = 0; scores = [0,0]; filled = 0; over = false;
+    selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false;
     overlay.classList.remove("show");
     document.getElementById("trophy").style.color = "";
     renderBoard(); renderOffer(); renderScore(-1);
@@ -1256,7 +1466,7 @@
       var tag=document.querySelector("#panel"+n+" .turn-tag");
       if(!tag) continue;
       var active = !over && turn===n-1;
-      tag.textContent = "Na tahu";
+      tag.textContent = vsMode ? (n===1 ? "Levá strana" : "Pravá strana") : "Na tahu";
     }
     var clock = document.getElementById("clock");
     if(clock) clock.textContent = (!over && timeLimit && timerId) ? turnLeft+" s" : "";
@@ -1333,6 +1543,20 @@
       newGame();
     });
   });
+  document.querySelectorAll("[data-vs]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      vsMode = btn.getAttribute("data-vs") === "1";
+      setGroupActive(btn);
+      sfx("select");
+      document.getElementById("vsDivider").hidden = !vsMode;
+      document.documentElement.classList.toggle("vs-on", vsMode);
+      placeTools();
+      scheduleFit();
+      newGame();
+      if(vsMode && !isFull()) enterFull();
+      if(vsMode) setStatus("<b>1 proti 1:</b> oba hráči hrají najednou. Levá strana patří hráči 1, pravá hráči 2.");
+    });
+  });
   document.querySelectorAll("[data-shuffle]").forEach(function(btn){
     btn.addEventListener("click", function(){
       shuffleFieldsOn = btn.getAttribute("data-shuffle") === "1";
@@ -1388,6 +1612,19 @@
     document.documentElement.classList.add("maximized");
     syncFull();
   }
+  function lockPortrait(){
+    if(!IS_PHONE) return;
+    try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function(){}); }catch(e){}
+  }
+  function enterFull(){
+    var el = document.documentElement;
+    try{
+      var p = el.requestFullscreen && el.requestFullscreen();
+      if(p && p.then) p.then(lockPortrait, maximizeFallback);
+      else if(p && p.catch) p.catch(maximizeFallback);
+      else if(!p) maximizeFallback();
+    }catch(e){ maximizeFallback(); }
+  }
   fullBtn.addEventListener("click", function(){
     var el = document.documentElement;
     if(document.fullscreenElement){
@@ -1401,13 +1638,50 @@
     }
     try{
       var p = el.requestFullscreen && el.requestFullscreen();
-      if(p && p.catch) p.catch(maximizeFallback);
+      if(p && p.then) p.then(lockPortrait, maximizeFallback);
       else if(!p) maximizeFallback();
     }catch(e){ maximizeFallback(); }
   });
-  document.addEventListener("fullscreenchange", syncFull);
+  document.addEventListener("fullscreenchange", function(){ syncFull(); scheduleFit(); });
+
+  // fit the boards to the real screen height (portrait only)
+  function fitBoards(){
+    var frames = [document.querySelector(".board-frame:not(.mirror)")];
+    if(mirrorShown()) frames.push(document.getElementById("mirrorFrame"));
+    var all = document.querySelectorAll(".board-frame");
+    var portrait = window.innerHeight >= window.innerWidth;
+    if(!portrait || !vsMode){ all.forEach(function(f){ f.style.removeProperty("width"); }); return; }
+    var wrap = document.querySelector(".wrap");
+    var cs = getComputedStyle(wrap);
+    var maxW = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    if(vsMode) maxW = Math.min(maxW, 520);
+    for(var k=0; k<3; k++){
+      var cur = frames[0].getBoundingClientRect().width;
+      var free = window.innerHeight - wrap.getBoundingClientRect().height - 2;
+      var w = Math.floor(Math.max(140, Math.min(maxW, cur + free / frames.length)));
+      if(Math.abs(w - cur) < 1) break;
+      all.forEach(function(f){ f.style.setProperty("width", w + "px", "important"); });
+    }
+  }
+  var fitPending = false;
+  function scheduleFit(){
+    if(fitPending) return;
+    fitPending = true;
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fitPending = false; fitBoards(); }); });
+  }
+  window.addEventListener("resize", scheduleFit);
+  window.addEventListener("orientationchange", scheduleFit);
+
+  function placeTools(){
+    var tools = document.querySelector(".head-tools");
+    var rem = document.querySelector(".remaining");
+    var nowEl = document.getElementById("remaining");
+    if(vsMode){ rem.insertBefore(tools, nowEl); }
+    else { document.querySelector("header").appendChild(tools); }
+  }
 
   newGame();
+  scheduleFit();
 })();
 </script>
 </body>
