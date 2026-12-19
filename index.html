@@ -1,0 +1,1414 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" id="themeColor" content="#0a1128" />
+<link rel="icon" href="data:," />
+<title>Čtyři rohy — hra pro dva</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  /* ============================================================
+     TÉMATA — celé UI se řídí proměnnými podle data-theme na <html>
+     ============================================================ */
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --bg-grad:
+      radial-gradient(560px 380px at 12% -6%, rgba(61,139,253,.34), transparent 62%),
+      radial-gradient(520px 360px at 92% 4%, rgba(240,86,143,.26), transparent 62%),
+      radial-gradient(640px 460px at 50% 108%, rgba(46,196,166,.20), transparent 64%),
+      radial-gradient(420px 300px at 96% 72%, rgba(242,193,78,.14), transparent 62%),
+      linear-gradient(180deg,#0d1633 0%, #0a1128 46%, #070d20 100%);
+    --ink:#f4f1e8; --muted:#a9b2cc; --accent:#f2c14e;
+    --p1:#3d8bfd; --p2:#f0568f;
+    --font:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+    --heading-font:var(--font); --heading-transform:none; --heading-spacing:.01em; --heading-shadow:none;
+    --panel-grad:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+    --panel-border:rgba(255,255,255,.10); --panel-ink:var(--ink); --panel-active:rgba(255,255,255,.13);
+    --remaining-bg:rgba(255,255,255,.05); --remaining-border:rgba(255,255,255,.09);
+    --status-ink:#e8e4d8; --good:#5eead4; --bad:#fda4af;
+    --frame-grad:linear-gradient(160deg,#28335c,#1c2440 55%,#141b33);
+    --frame-border:transparent;
+    --frame-shadow:0 24px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.22), inset 0 -2px 6px rgba(0,0,0,.5);
+    --board-grad:radial-gradient(120% 120% at 30% 20%, #fbf3df, #f7ecd7 55%, #efe0c4);
+    --board-shadow:inset 0 2px 10px rgba(120,90,40,.35), inset 0 -1px 0 rgba(255,255,255,.8);
+    --cell-border:rgba(146,116,66,.28);
+    --filled-grad:linear-gradient(145deg, rgba(255,255,255,.5), rgba(214,188,140,.28) 60%, rgba(190,158,102,.34));
+    --filled-shadow:inset 0 1px 0 rgba(255,255,255,.75), inset 0 -3px 6px rgba(146,116,66,.22);
+    --empty-grad:linear-gradient(180deg,#fffdf6,#f3e8cf);
+    --empty-border:rgba(146,116,66,.55);
+    --empty-shadow:inset 0 4px 10px rgba(120,90,40,.38), inset 0 -1px 0 rgba(255,255,255,.9);
+    --plus-color:rgba(146,116,66,.6);
+    --placed-grad:linear-gradient(150deg,#fffaf0,#f6ead2);
+    --placed-shadow:0 4px 10px rgba(120,90,40,.35), inset 0 1px 0 #fff;
+    --tile-grad:linear-gradient(150deg,#fffaf0,#f7ecd7 60%,#ecd9b4);
+    --tile-border:rgba(146,116,66,.35);
+    --tile-shadow:0 7px 16px rgba(0,0,0,.42), inset 0 1px 0 #fff, inset 0 -3px 6px rgba(146,116,66,.25);
+    --used-border:rgba(255,255,255,.18); --used-shadow:inset 0 3px 10px rgba(0,0,0,.35);
+    --btn-grad:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.05));
+    --btn-border:rgba(255,255,255,.16); --btn-ink:var(--ink);
+    --btn-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);
+    --primary-grad:linear-gradient(180deg,#4a9bff,#2569d8); --primary-ink:#fff;
+    --primary-shadow:0 8px 22px rgba(61,139,253,.4), inset 0 1px 0 rgba(255,255,255,.35);
+    --gold-grad:linear-gradient(180deg,#ffd873,#eda916); --gold-ink:#4a3200;
+    --rules-bg:rgba(255,255,255,.045); --rules-border:rgba(255,255,255,.09); --rules-ink:#cfd6ea;
+    --overlay-bg:rgba(8,12,28,.62);
+    --card-grad:linear-gradient(180deg,#232e52,#171f3c); --card-border:rgba(255,255,255,.16); --card-ink:#fff;
+    --radius-lg:24px; --radius-md:16px; --radius-sm:14px;
+    --stone-radius:30%; --stone-gloss:.75;
+    --stone-shadow:inset 0 2px 3px rgba(255,255,255,.55), inset 0 -3px 5px rgba(0,0,0,.28), 0 3px 6px rgba(60,40,10,.35);
+  }
+
+  html[data-theme="light"]{
+    color-scheme:light;
+    --bg-grad:
+      radial-gradient(540px 360px at 8% -4%, rgba(125,211,192,.45), transparent 62%),
+      radial-gradient(520px 340px at 94% 2%, rgba(255,183,197,.5), transparent 62%),
+      radial-gradient(620px 440px at 50% 110%, rgba(165,199,255,.45), transparent 64%),
+      linear-gradient(180deg,#f8fbff 0%, #eef4fd 55%, #e7f0fb 100%);
+    --ink:#22304a; --muted:#64748f; --accent:#e8930c;
+    --p1:#2f7de1; --p2:#ec5f92;
+    --font:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+    --heading-font:var(--font); --heading-transform:none; --heading-spacing:.01em; --heading-shadow:none;
+    --panel-grad:linear-gradient(180deg,#ffffff,#f2f7ff);
+    --panel-border:#dbe6f5; --panel-ink:var(--ink); --panel-active:#ffffff;
+    --remaining-bg:rgba(255,255,255,.8); --remaining-border:#dbe6f5;
+    --status-ink:#33415e; --good:#0d9488; --bad:#e11d48;
+    --frame-grad:linear-gradient(160deg,#ffffff,#e6eefb 60%,#d9e6f8);
+    --frame-border:#d3e0f2;
+    --frame-shadow:0 20px 42px rgba(70,100,160,.20), inset 0 1px 0 #fff;
+    --board-grad:radial-gradient(120% 120% at 30% 20%, #ffffff, #fdf6e9 60%, #f7ecd7);
+    --board-shadow:inset 0 2px 10px rgba(160,130,80,.20), inset 0 -1px 0 #fff;
+    --cell-border:rgba(170,150,110,.30);
+    --filled-grad:linear-gradient(145deg, rgba(255,255,255,.75), rgba(240,225,195,.35) 60%, rgba(225,205,165,.4));
+    --filled-shadow:inset 0 1px 0 #fff, inset 0 -3px 6px rgba(170,140,90,.18);
+    --empty-grad:linear-gradient(180deg,#ffffff,#fdf3df);
+    --empty-border:rgba(180,150,100,.55);
+    --empty-shadow:inset 0 4px 10px rgba(170,140,90,.28), inset 0 -1px 0 #fff;
+    --plus-color:rgba(160,130,85,.65);
+    --placed-grad:linear-gradient(150deg,#ffffff,#fbf1dc);
+    --placed-shadow:0 4px 10px rgba(160,130,80,.30), inset 0 1px 0 #fff;
+    --tile-grad:linear-gradient(150deg,#ffffff,#fdf6e9 60%,#f3e4c6);
+    --tile-border:rgba(190,165,120,.45);
+    --tile-shadow:0 7px 16px rgba(90,115,170,.20), inset 0 1px 0 #fff, inset 0 -3px 6px rgba(190,160,110,.22);
+    --used-border:rgba(120,140,175,.35); --used-shadow:inset 0 3px 10px rgba(90,115,170,.15);
+    --btn-grad:linear-gradient(180deg,#ffffff,#eef4fd);
+    --btn-border:#d3e0f2; --btn-ink:var(--ink);
+    --btn-shadow:0 6px 16px rgba(90,115,170,.18), inset 0 1px 0 #fff;
+    --primary-grad:linear-gradient(180deg,#4a9bff,#2569d8); --primary-ink:#fff;
+    --primary-shadow:0 8px 22px rgba(47,125,225,.35), inset 0 1px 0 rgba(255,255,255,.4);
+    --gold-grad:linear-gradient(180deg,#ffd873,#eda916); --gold-ink:#4a3200;
+    --rules-bg:rgba(255,255,255,.72); --rules-border:#dbe6f5; --rules-ink:#43536f;
+    --overlay-bg:rgba(60,80,120,.45);
+    --card-grad:linear-gradient(180deg,#ffffff,#f2f7ff); --card-border:#dbe6f5; --card-ink:var(--ink);
+    --radius-lg:24px; --radius-md:16px; --radius-sm:14px;
+    --stone-radius:32%; --stone-gloss:.8;
+    --stone-shadow:inset 0 2px 3px rgba(255,255,255,.6), inset 0 -3px 5px rgba(0,0,0,.22), 0 3px 6px rgba(90,70,30,.28);
+  }
+
+  html[data-theme="retro"]{
+    color-scheme:dark;
+    --bg-grad:
+      radial-gradient(600px 400px at 50% -10%, rgba(124,58,237,.28), transparent 62%),
+      radial-gradient(520px 340px at 95% 90%, rgba(0,229,255,.14), transparent 62%),
+      radial-gradient(520px 340px at 5% 85%, rgba(255,47,214,.12), transparent 62%),
+      linear-gradient(180deg,#0a0a16 0%, #050508 55%, #000000 100%);
+    --ink:#f2fff2; --muted:#8fd8b0; --accent:#ffe600;
+    --p1:#00e5ff; --p2:#ff2fd6;
+    --font:"Courier New",ui-monospace,Menlo,Consolas,monospace;
+    --heading-font:"Courier New",ui-monospace,Menlo,Consolas,monospace;
+    --heading-transform:uppercase; --heading-spacing:.1em;
+    --heading-shadow:0 0 6px rgba(0,229,255,.85), 0 0 18px rgba(0,229,255,.45), 2px 2px 0 rgba(255,47,214,.65);
+    --panel-grad:linear-gradient(180deg,rgba(10,16,24,.92),rgba(4,6,10,.92));
+    --panel-border:rgba(0,229,255,.35); --panel-ink:var(--ink); --panel-active:rgba(0,229,255,.14);
+    --remaining-bg:rgba(0,0,0,.65); --remaining-border:rgba(255,230,0,.45);
+    --status-ink:#d8ffe2; --good:#39ff6a; --bad:#ff4d6d;
+    --frame-grad:linear-gradient(160deg,#12121f,#07070d 60%,#000);
+    --frame-border:#00e5ff;
+    --frame-shadow:0 0 0 2px rgba(0,229,255,.25), 0 0 26px rgba(0,229,255,.45), 0 0 60px rgba(255,47,214,.22), inset 0 0 24px rgba(0,229,255,.12);
+    --board-grad:radial-gradient(120% 120% at 50% 40%, #10101e, #07070f 65%, #030308);
+    --board-shadow:inset 0 0 30px rgba(0,229,255,.14);
+    --cell-border:rgba(0,229,255,.20);
+    --filled-grad:linear-gradient(145deg, rgba(0,229,255,.07), rgba(255,47,214,.05) 70%);
+    --filled-shadow:inset 0 0 12px rgba(0,229,255,.08);
+    --empty-grad:linear-gradient(180deg,#0b0b16,#05050a);
+    --empty-border:rgba(0,229,255,.55);
+    --empty-shadow:inset 0 0 14px rgba(0,229,255,.22);
+    --plus-color:rgba(0,229,255,.8);
+    --placed-grad:linear-gradient(150deg,#14142a,#0a0a18);
+    --placed-shadow:0 0 14px rgba(0,229,255,.35), inset 0 0 12px rgba(255,255,255,.06);
+    --tile-grad:linear-gradient(150deg,#15152a,#0a0a16 65%,#05050c);
+    --tile-border:rgba(0,229,255,.45);
+    --tile-shadow:0 0 12px rgba(0,229,255,.28), inset 0 0 14px rgba(0,229,255,.10);
+    --used-border:rgba(143,216,176,.35); --used-shadow:inset 0 0 12px rgba(0,0,0,.8);
+    --btn-grad:linear-gradient(180deg,#14142a,#07070f);
+    --btn-border:rgba(0,229,255,.55); --btn-ink:#c8f7ff;
+    --btn-shadow:0 0 12px rgba(0,229,255,.30), inset 0 0 10px rgba(0,229,255,.12);
+    --primary-grad:linear-gradient(180deg,#00c2e0,#0077b6); --primary-ink:#00131a;
+    --primary-shadow:0 0 18px rgba(0,229,255,.55), inset 0 1px 0 rgba(255,255,255,.5);
+    --gold-grad:linear-gradient(180deg,#fff200,#ffb300); --gold-ink:#332600;
+    --rules-bg:rgba(4,10,8,.78); --rules-border:rgba(57,255,106,.35); --rules-ink:#b9f5cd;
+    --overlay-bg:rgba(0,0,0,.72);
+    --card-grad:linear-gradient(180deg,#12122a,#07070f); --card-border:#ff2fd6; --card-ink:#fff;
+    --radius-lg:10px; --radius-md:8px; --radius-sm:6px;
+    --stone-radius:16%; --stone-gloss:.25;
+    --stone-shadow:inset 0 0 6px rgba(255,255,255,.45), 0 0 10px var(--c2), 0 0 20px color-mix(in srgb, var(--c2) 55%, transparent);
+  }
+
+  html[data-theme="wood"]{
+    color-scheme:dark;
+    --bg-grad:
+      radial-gradient(900px 600px at 50% 30%, rgba(255,214,150,.16), transparent 65%),
+      repeating-linear-gradient(90deg, rgba(40,20,5,.16) 0 2px, transparent 2px 118px),
+      repeating-linear-gradient(0deg, rgba(255,230,190,.05) 0 3px, transparent 3px 9px),
+      repeating-linear-gradient(0deg, #96683c 0 54px, #86592f 54px 108px, #7c5029 108px 162px),
+      linear-gradient(180deg,#8a5a33,#6f4525);
+    --ink:#fff7e8; --muted:#e8cf9f; --accent:#ffd873;
+    --p1:#1f7a8c; --p2:#c4502e;
+    --font:Georgia,"Times New Roman",serif;
+    --heading-font:Georgia,"Times New Roman",serif;
+    --heading-transform:none; --heading-spacing:.02em;
+    --heading-shadow:0 2px 3px rgba(40,20,5,.65);
+    --panel-grad:linear-gradient(180deg,#fdf6e3,#f3e3c2);
+    --panel-border:#c9a86a; --panel-ink:#43301a; --panel-active:#fffaf0;
+    --remaining-bg:rgba(67,48,26,.55); --remaining-border:rgba(255,216,115,.5);
+    --status-ink:#fff3da; --good:#a7e8b0; --bad:#ffb4a2;
+    --frame-grad:
+      repeating-linear-gradient(90deg, rgba(30,16,4,.20) 0 2px, transparent 2px 96px),
+      linear-gradient(160deg,#6b4423,#4e2f16 55%,#3c2410);
+    --frame-border:#2e1c0b;
+    --frame-shadow:0 24px 44px rgba(30,16,4,.55), inset 0 2px 0 rgba(255,220,170,.35), inset 0 -3px 8px rgba(0,0,0,.55);
+    --board-grad:radial-gradient(120% 120% at 30% 20%, #fbf0d8, #f4e3c0 58%, #ecd3a4);
+    --board-shadow:inset 0 2px 12px rgba(110,75,35,.40), inset 0 -1px 0 rgba(255,255,255,.7);
+    --cell-border:rgba(140,105,60,.35);
+    --filled-grad:linear-gradient(145deg, rgba(255,255,255,.45), rgba(220,190,140,.30) 60%, rgba(195,160,105,.38));
+    --filled-shadow:inset 0 1px 0 rgba(255,255,255,.7), inset 0 -3px 6px rgba(140,105,60,.25);
+    --empty-grad:linear-gradient(180deg,#fffaf0,#f6e7c8);
+    --empty-border:rgba(140,105,60,.6);
+    --empty-shadow:inset 0 4px 10px rgba(110,75,35,.40), inset 0 -1px 0 rgba(255,255,255,.9);
+    --plus-color:rgba(140,105,60,.65);
+    --placed-grad:linear-gradient(150deg,#fffaf0,#f7ead0);
+    --placed-shadow:0 4px 10px rgba(110,75,35,.40), inset 0 1px 0 #fff;
+    --tile-grad:linear-gradient(150deg,#fffaf0,#f7ecd7 60%,#ecd9b4);
+    --tile-border:#c9a86a;
+    --tile-shadow:0 7px 16px rgba(40,22,6,.48), inset 0 1px 0 #fff, inset 0 -3px 6px rgba(160,120,70,.30);
+    --used-border:rgba(255,240,210,.4); --used-shadow:inset 0 3px 10px rgba(40,22,6,.45);
+    --btn-grad:linear-gradient(180deg,#fdf6e3,#efdcba);
+    --btn-border:#c9a86a; --btn-ink:#43301a;
+    --btn-shadow:0 6px 16px rgba(40,22,6,.42), inset 0 1px 0 #fff;
+    --primary-grad:linear-gradient(180deg,#2a93a8,#1f7a8c); --primary-ink:#fff;
+    --primary-shadow:0 8px 22px rgba(20,80,95,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    --gold-grad:linear-gradient(180deg,#ffd873,#e0a52e); --gold-ink:#4a3200;
+    --rules-bg:rgba(253,246,227,.94); --rules-border:#c9a86a; --rules-ink:#54401f;
+    --overlay-bg:rgba(46,28,11,.62);
+    --card-grad:linear-gradient(180deg,#fdf6e3,#f3e3c2); --card-border:#c9a86a; --card-ink:#43301a;
+    --radius-lg:20px; --radius-md:14px; --radius-sm:12px;
+    --stone-radius:50%; --stone-gloss:.55;
+    --stone-shadow:inset 0 2px 3px rgba(255,255,255,.55), inset 0 0 0 2px rgba(255,255,255,.30), inset 0 -3px 5px rgba(0,0,0,.30), 0 3px 6px rgba(60,40,10,.45);
+  }
+
+  html{ }
+  body{
+    margin:0; min-height:100dvh; color:var(--ink);
+    font-family:var(--font);
+    background:var(--bg-grad);
+    background-attachment:fixed;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+    transition:background .3s ease, color .3s ease;
+  }
+  /* CRT scanlines jen pro Retro Atari */
+  html[data-theme="retro"] body::after{
+    content:""; position:fixed; inset:0; z-index:60; pointer-events:none;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px),
+      radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.5) 100%);
+  }
+  .wrap{ max-width:600px; margin:0 auto; padding:14px 14px 12px; position:relative; z-index:1; }
+
+  /* ---------- header ---------- */
+  header{ display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:2px 2px 10px; }
+  h1{
+    margin:0; font-family:var(--heading-font); font-size:clamp(26px,7vw,36px);
+    letter-spacing:var(--heading-spacing); line-height:1; font-weight:800;
+    text-transform:var(--heading-transform); text-shadow:var(--heading-shadow);
+  }
+  h1 .accent{ color:var(--accent); }
+  html[data-theme="retro"] h1 .accent{ text-shadow:0 0 8px rgba(255,230,0,.9), 0 0 20px rgba(255,230,0,.5); }
+  .brand{ font-size:12px; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+  .brand b{ color:var(--ink); }
+  html[data-theme="wood"] .brand{ text-shadow:0 1px 2px rgba(40,20,5,.7); }
+
+  /* ---------- přepínač stylu ---------- */
+  .theme-switch{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:2px 0 14px; }
+  .theme-btn{
+    appearance:none; font:inherit; cursor:pointer; min-height:54px; padding:8px 4px 7px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    border-radius:var(--radius-sm); border:2px solid var(--panel-border);
+    background:var(--panel-grad); color:var(--panel-ink); opacity:.68;
+    font-size:12.5px; font-weight:800; line-height:1.15; text-align:center;
+    box-shadow:var(--btn-shadow);
+    transition:transform .12s, border-color .2s, color .2s, background .2s, opacity .2s;
+  }
+  .theme-btn:active{ transform:translateY(2px); }
+  .theme-btn .swatches{ display:flex; gap:3px; }
+  .theme-btn .swatches i{ width:11px; height:11px; border-radius:3px; display:block; box-shadow:inset 0 1px 2px rgba(255,255,255,.5), 0 1px 2px rgba(0,0,0,.3); }
+  html[data-theme="retro"] .theme-btn .swatches i{ border-radius:2px; }
+  html[data-theme="wood"] .theme-btn .swatches i{ border-radius:50%; }
+  .theme-btn.active{ color:var(--panel-ink); opacity:1; border-color:var(--accent); background:var(--panel-active); }
+  html[data-theme="retro"] .theme-btn.active{ box-shadow:0 0 14px rgba(255,230,0,.5), inset 0 0 10px rgba(255,230,0,.15); }
+  .theme-btn:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+
+  .head-tools{ display:flex; gap:8px; align-items:center; flex-shrink:0; }
+  .icon-btn{
+    appearance:none; display:grid; place-items:center; width:44px; height:44px; padding:0; cursor:pointer;
+    border-radius:var(--radius-sm); border:1px solid var(--btn-border); background:var(--btn-grad);
+    color:var(--btn-ink); box-shadow:var(--btn-shadow); transition:transform .12s, border-color .2s;
+  }
+  .icon-btn svg{ width:22px; height:22px; }
+  .icon-btn:active{ transform:translateY(2px); }
+  .icon-btn[aria-expanded="true"]{ border-color:var(--accent); }
+  .icon-btn:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+  .settings{ margin:0 0 12px; padding:12px 12px 4px; border-radius:var(--radius-md); background:var(--rules-bg); border:1px solid var(--rules-border); }
+  .settings[hidden]{ display:none; }
+  .settings .controls{ margin:0 0 8px; gap:6px; }
+  .settings .controls .btn{ min-height:34px; padding:5px 12px; font-size:13px; }
+  .settings .controls .btn.icon{ min-width:40px; padding:5px 8px; }
+  .limit-switch{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
+  .limit-switch .theme-btn{ min-height:34px; padding:5px 4px; font-size:12px; gap:0; }
+  .settings{ position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:16px; margin:0; border:0; border-radius:0; background:var(--overlay-bg); backdrop-filter:blur(3px); }
+  .settings[hidden]{ display:none; }
+  .settings-card{ width:100%; max-width:440px; max-height:calc(100dvh - 32px); overflow:auto; padding:14px 16px 8px; border-radius:var(--radius-lg); background:var(--card-grad); border:2px solid var(--card-border); color:var(--card-ink); box-shadow:0 20px 44px rgba(0,0,0,.45); animation:pop .4s cubic-bezier(.2,1.5,.4,1); }
+  .settings-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; }
+  .settings-head h2{ margin:0; font-size:20px; font-family:var(--heading-font); text-transform:var(--heading-transform); letter-spacing:var(--heading-spacing); color:var(--card-ink); }
+  .settings .rules{ margin:0 0 12px; }
+  .settings-rules .rules h2{ margin-top:0; }
+  .settings-rules{ margin:0 0 8px; }
+  .goal-note{ margin:-2px 2px 8px; font-size:12.5px; color:var(--muted); }
+  .settings-rules .btn{ width:100%; min-height:34px; padding:5px 12px; font-size:13px; }
+  .rules-modal{ position:fixed; inset:0; z-index:60; display:grid; place-items:center; padding:16px; background:var(--overlay-bg); backdrop-filter:blur(3px); }
+  .rules-modal[hidden]{ display:none; }
+  .rules-modal, .settings{ overscroll-behavior:contain; }
+  html.modal-open, html.modal-open body{ overflow:hidden; }
+  .rules-card{ width:100%; max-width:440px; max-height:calc(100dvh - 32px); overflow:auto; padding:14px 16px 12px; border-radius:var(--radius-lg); background:var(--card-grad); border:2px solid var(--card-border); color:var(--card-ink); box-shadow:0 20px 44px rgba(0,0,0,.45); animation:pop .4s cubic-bezier(.2,1.5,.4,1); }
+  .rules-card .rules{ margin:0; }
+  .rules-sum{ cursor:pointer; list-style:none; font-weight:800; font-size:14px; padding:6px 2px; color:var(--card-ink); font-family:var(--heading-font); }
+  .rules-sum::-webkit-details-marker{ display:none; }
+  .rules-sum::before{ content:"▸ "; }
+  .rules-fold[open] > .rules-sum::before{ content:"▾ "; }
+  .settings .label{ margin:0 2px 5px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .maximized .wrap, html:fullscreen .wrap{ max-width:none; }
+  .maximized .board-frame, html:fullscreen .board-frame{ width:min(100%, calc(100vh - 300px)); margin:28px auto 0; }
+
+  /* ---------- score ---------- */
+  .scorebar{ display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:stretch; }
+  .player{
+    position:relative; border-radius:var(--radius-md); padding:10px 14px 9px;
+    background:var(--panel-grad); color:var(--panel-ink);
+    border:2px solid var(--panel-border);
+    transition:border-color .25s, box-shadow .25s, transform .25s;
+  }
+  .player .who{ font-size:13px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; display:flex; align-items:center; gap:7px; }
+  .player .dot{ width:11px; height:11px; border-radius:4px; box-shadow:inset 0 2px 2px rgba(255,255,255,.55), 0 2px 4px rgba(0,0,0,.4); }
+  html[data-theme="retro"] .player .dot{ border-radius:2px; }
+  html[data-theme="wood"] .player .dot{ border-radius:50%; }
+  .player.p1 .dot{ background:var(--p1); } .player.p2 .dot{ background:var(--p2); }
+  .player .pts{ font-size:34px; font-weight:800; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .player .pts small{ font-size:13px; font-weight:700; color:var(--muted); margin-left:4px; }
+  html[data-theme="wood"] .player .pts small{ color:#8a6d3f; }
+  .player .turn-tag{
+    position:absolute; top:-9px; right:10px; font-size:10.5px; font-weight:800; letter-spacing:.08em;
+    text-transform:uppercase; padding:2px 8px; border-radius:999px; color:#fff; opacity:0; transform:translateY(3px);
+    transition:opacity .25s, transform .25s;
+  }
+  html[data-theme="retro"] .player .turn-tag{ border-radius:3px; color:#000; }
+  .player.p1 .turn-tag{ background:var(--p1); } .player.p2 .turn-tag{ background:var(--p2); }
+  .player.active{ transform:translateY(-2px); }
+  .player.p1.active{ border-color:var(--p1); box-shadow:0 8px 24px color-mix(in srgb, var(--p1) 40%, transparent); }
+  .player.p2.active{ border-color:var(--p2); box-shadow:0 8px 24px color-mix(in srgb, var(--p2) 40%, transparent); }
+  .player.active .turn-tag{ opacity:1; transform:none; }
+  .player.bump .pts{ animation:bump .45s ease; }
+  @keyframes bump{ 35%{ transform:scale(1.28); } }
+  .remaining{
+    align-self:center; text-align:center; min-width:58px; padding:4px 4px; border-radius:var(--radius-sm);
+    background:var(--remaining-bg); border:1px solid var(--remaining-border);
+  }
+  .remaining .n{ font-size:18px; font-weight:800; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; }
+  html[data-theme="retro"] .remaining .n{ text-shadow:0 0 10px rgba(255,230,0,.8); }
+  .remaining .clock{ font-size:13px; font-weight:800; line-height:1.1; color:var(--accent); margin-top:4px; font-variant-numeric:tabular-nums; }
+  .remaining .clock:empty{ display:none; }
+  .remaining .lbl{ font-size:10px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--muted); margin-top:3px; line-height:1.25; }
+
+  .status{
+    min-height:44px; display:grid; place-items:center; text-align:center;
+    margin:10px 2px 12px; font-size:15.5px; line-height:1.35; color:var(--status-ink);
+  }
+  html[data-theme="wood"] .status{ text-shadow:0 1px 3px rgba(40,20,5,.75); }
+  .status b{ color:inherit; }
+  .status .good{ color:var(--good); font-weight:800; }
+  .status .bad{ color:var(--bad); font-weight:800; }
+  .status{ display:none; }
+  .board-frame{ margin-top:28px; }
+
+  /* ---------- board ---------- */
+  .board-frame{
+    position:relative; border-radius:var(--radius-lg); padding:clamp(14px,4vw,22px);
+    background:var(--frame-grad);
+    border:2px solid var(--frame-border);
+    box-shadow:var(--frame-shadow);
+  }
+  .board{
+    position:relative; aspect-ratio:1; border-radius:calc(var(--radius-lg) - 10px); container-type:inline-size;
+    background:var(--board-grad);
+    box-shadow:var(--board-shadow);
+  }
+  .cells{ position:absolute; inset:0; display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(5,1fr); }
+  .cell{ position:relative; border:1px solid var(--cell-border); }
+  .cell.filled{ background:var(--filled-grad); box-shadow:var(--filled-shadow); }
+  button.cell{ appearance:none; font:inherit; cursor:pointer; padding:0; background:transparent; min-height:0; }
+  button.cell.empty::before{
+    content:""; position:absolute; inset:7%;
+    border-radius:14%; border:2px dashed var(--empty-border);
+    background:var(--empty-grad);
+    box-shadow:var(--empty-shadow);
+    transition:border-color .2s, box-shadow .2s;
+  }
+  html[data-theme="retro"] button.cell.empty::before{ border-radius:6%; }
+  html[data-theme="wood"] button.cell.empty::before{ border-radius:18%; }
+  button.cell.empty .plus{
+    position:absolute; inset:0; display:grid; place-items:center;
+    font-size:6.5cqw; font-weight:300; color:var(--plus-color); pointer-events:none;
+    transition:opacity .15s;
+  }
+  .board.has-selection button.cell.empty::before{ animation:pulse 1.15s ease-in-out infinite; }
+  @keyframes pulse{
+    0%,100%{ border-color:var(--empty-border); box-shadow:var(--empty-shadow), 0 0 0 0 transparent; }
+    50%{ border-color:var(--turn); box-shadow:var(--empty-shadow), 0 0 0 3px color-mix(in srgb, var(--turn) 45%, transparent); }
+  }
+  button.cell.empty:focus-visible{ outline:3px solid var(--turn); outline-offset:-3px; border-radius:8px; }
+  button.cell.empty.shake{ animation:shake .45s ease; }
+  button.cell.empty.shake::before{ border-color:#e63946; background:linear-gradient(180deg,#ffe3e6,#ffd0d6); }
+  html[data-theme="retro"] button.cell.empty.shake::before{ background:linear-gradient(180deg,#3a0a16,#22060f); box-shadow:0 0 16px rgba(255,45,85,.7); }
+  @keyframes shake{ 15%{transform:translateX(-5px)} 35%{transform:translateX(5px)} 55%{transform:translateX(-4px)} 75%{transform:translateX(3px)} }
+  .cell.placed{ display:grid; place-items:center; }
+  .cell.placed::before{
+    content:""; position:absolute; inset:5%; border-radius:14%;
+    background:var(--placed-grad);
+    box-shadow:var(--placed-shadow);
+    border:2px solid var(--placed-by,#999);
+  }
+  html[data-theme="retro"] .cell.placed::before{ border-radius:6%; box-shadow:0 0 16px color-mix(in srgb, var(--placed-by,#999) 65%, transparent); }
+  html[data-theme="wood"] .cell.placed::before{ border-radius:18%; }
+  .cell.placed .badge{
+    position:relative; z-index:1; width:34%; aspect-ratio:1; border-radius:50%;
+    display:grid; place-items:center; color:#fff; font-size:4.6cqw; font-weight:800;
+    background:var(--placed-by,#999);
+    box-shadow:inset 0 2px 3px rgba(255,255,255,.5), 0 3px 6px rgba(0,0,0,.28);
+  }
+  html[data-theme="retro"] .cell.placed .badge{ border-radius:18%; color:#000; box-shadow:0 0 12px var(--placed-by,#999); }
+  .cell.placed.pop{ animation:pop .5s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop{ 0%{ transform:scale(.55); } 60%{ transform:scale(1.1); } 100%{ transform:scale(1); } }
+
+  /* ghost preview of the selected tile */
+  .ghost{ position:absolute; inset:5%; opacity:0; transition:opacity .15s; pointer-events:none; z-index:2; }
+  .ghost .stone{ position:absolute; width:34%; aspect-ratio:1; }
+  .ghost .g0{ top:0; left:0; } .ghost .g1{ top:0; right:0; }
+  .ghost .g2{ bottom:0; right:0; } .ghost .g3{ bottom:0; left:0; }
+  .board.has-selection button.cell.empty:hover .ghost,
+  .board.has-selection button.cell.empty:focus-visible .ghost{ opacity:.62; }
+  .board.has-selection button.cell.empty:hover .plus{ opacity:0; }
+
+  /* intersection stones */
+  .pegs{ position:absolute; inset:0; pointer-events:none; z-index:3; }
+  .pegs .stone{ position:absolute; width:8.6%; aspect-ratio:1; transform:translate(-50%,-50%); }
+
+  /* particles */
+  .particles{ position:absolute; inset:0; pointer-events:none; z-index:4; overflow:visible; }
+  .particle{
+    position:absolute; width:9px; height:9px; border-radius:3px; margin:-4px;
+    animation:burst .75s cubic-bezier(.15,.8,.4,1) forwards;
+  }
+  html[data-theme="wood"] .particle{ border-radius:50%; }
+  html[data-theme="retro"] .particle{ border-radius:1px; box-shadow:0 0 8px currentColor; }
+  @keyframes burst{
+    0%{ transform:translate(0,0) rotate(0) scale(1); opacity:1; }
+    100%{ transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.35); opacity:0; }
+  }
+
+  /* end overlay */
+  .overlay{
+    position:absolute; inset:0; z-index:6; display:none; place-items:center; border-radius:var(--radius-lg);
+    background:var(--overlay-bg); backdrop-filter:blur(3px); padding:20px; text-align:center;
+  }
+  .overlay.show{ display:grid; animation:fadein .35s ease; }
+  @keyframes fadein{ from{ opacity:0; } }
+  .overlay .card{
+    background:var(--card-grad); border:2px solid var(--card-border); color:var(--card-ink);
+    border-radius:calc(var(--radius-lg) - 4px); padding:26px 30px 22px;
+    box-shadow:0 20px 44px rgba(0,0,0,.45);
+    animation:pop .5s cubic-bezier(.2,1.5,.4,1); max-width:340px; width:100%;
+  }
+  html[data-theme="retro"] .overlay .card{ box-shadow:0 0 30px rgba(255,47,214,.5), inset 0 0 20px rgba(255,47,214,.12); }
+  .overlay .trophy{ font-size:46px; line-height:1; color:var(--accent); text-shadow:0 4px 18px color-mix(in srgb, var(--accent) 55%, transparent); }
+  .overlay h2{ margin:10px 0 4px; font-size:27px; font-family:var(--heading-font); text-transform:var(--heading-transform); letter-spacing:var(--heading-spacing); }
+  .overlay p{ margin:0 0 18px; color:var(--muted); font-size:15px; }
+  html[data-theme="wood"] .overlay p, html[data-theme="light"] .overlay p{ color:#7a6742; }
+  html[data-theme="light"] .overlay p{ color:var(--muted); }
+  .overlay p b{ color:var(--card-ink); }
+
+  /* ---------- stones ---------- */
+  .stone{
+    display:grid; place-items:center; border-radius:var(--stone-radius);
+    background:linear-gradient(150deg, var(--c1), var(--c2) 72%);
+    box-shadow:var(--stone-shadow);
+    position:relative;
+  }
+  html[data-theme="wood"] .stone{
+    background:radial-gradient(circle at 32% 28%, var(--c1), var(--c2) 78%);
+  }
+  .stone::before{
+    content:""; position:absolute; left:14%; right:14%; top:7%; height:34%;
+    border-radius:50%;
+    background:linear-gradient(180deg,rgba(255,255,255,var(--stone-gloss)),rgba(255,255,255,0));
+    pointer-events:none;
+  }
+  .stone .sym{
+    position:relative; color:var(--sym,#fff); line-height:1; font-weight:700;
+    text-shadow:0 1px 2px rgba(0,0,0,.45);
+    transform:rotate(var(--counter,0deg)); transition:transform .35s ease;
+  }
+  .pegs .sym{ font-size:3.4cqw; }
+  /* původní velikost bodů, jen s tenkým bílým obrysem */
+  .pegs .stone{ box-shadow:0 0 0 2px rgba(255,255,255,.9), 0 2px 4px rgba(0,0,0,.35); }
+  /* při výběru dílku: rohy prázdných polí svítí, ostatní body ztlumené */
+  .board.has-selection .pegs .stone{ opacity:.45; transition:opacity .2s; }
+  .board.has-selection .pegs .stone.corner{ opacity:1; box-shadow:0 0 0 3px #fff, 0 0 10px rgba(255,255,255,.85), 0 2px 4px rgba(0,0,0,.35); }
+  .ghost .sym{ font-size:3cqw; }
+  /* barvy kamenů — ve všech tématech rozeznatelné, mění se jen efekt */
+  .c0{ --c1:#ff6b74; --c2:#d92b38; } /* červená */
+  .c1{ --c1:#8fce4e; --c2:#4c941f; } /* zelená */
+  .c2{ --c1:#a394f2; --c2:#6a55d6; } /* fialová */
+  .c3{ --c1:#4fe0c3; --c2:#14a58a; } /* tyrkysová */
+  .c4{ --c1:#ffd873; --c2:#eda916; --sym:#5a3d00; } /* žlutá */
+  .c5{ --c1:#ffab4a; --c2:#e06f00; } /* oranžová */
+  .c6{ --c1:#5ea8ff; --c2:#1f6ad6; } /* modrá */
+  .c7{ --c1:#ffb0c8; --c2:#ec5f92; } /* růžová */
+  html[data-theme="light"] .c0{ --c1:#ff8a91; --c2:#e63946; }
+  html[data-theme="light"] .c1{ --c1:#a5dd72; --c2:#5aa832; }
+  html[data-theme="light"] .c2{ --c1:#b8aef5; --c2:#7c6bd9; }
+  html[data-theme="light"] .c3{ --c1:#6fe8d2; --c2:#1fbfa5; }
+  html[data-theme="light"] .c5{ --c1:#ffb877; --c2:#f08c1e; }
+  html[data-theme="light"] .c6{ --c1:#7dbcff; --c2:#2f7de1; }
+  html[data-theme="light"] .c7{ --c1:#ffc2d6; --c2:#ef7aa5; }
+  html[data-theme="retro"] .c0{ --c1:#ff5c7a; --c2:#ff0033; }
+  html[data-theme="retro"] .c1{ --c1:#c6ff5e; --c2:#39ff14; --sym:#123d00; }
+  html[data-theme="retro"] .c2{ --c1:#c77dff; --c2:#8a2be2; }
+  html[data-theme="retro"] .c3{ --c1:#5effe0; --c2:#00e5c7; --sym:#003d33; }
+  html[data-theme="retro"] .c4{ --c1:#fff75e; --c2:#ffe600; --sym:#4a3d00; }
+  html[data-theme="retro"] .c5{ --c1:#ffb35e; --c2:#ff7b00; --sym:#4a2400; }
+  html[data-theme="retro"] .c6{ --c1:#5ec8ff; --c2:#0080ff; }
+  html[data-theme="retro"] .c7{ --c1:#ff8ae2; --c2:#ff2fd6; }
+  html[data-theme="wood"] .c0{ --c1:#e88a8a; --c2:#b03030; }
+  html[data-theme="wood"] .c1{ --c1:#a8c686; --c2:#5c7a3a; }
+  html[data-theme="wood"] .c2{ --c1:#b3a6d9; --c2:#6a55a8; }
+  html[data-theme="wood"] .c3{ --c1:#8fd0c2; --c2:#2e8b7a; }
+  html[data-theme="wood"] .c4{ --c1:#f7dc8f; --c2:#d9a62e; --sym:#5a3d00; }
+  html[data-theme="wood"] .c5{ --c1:#f2b880; --c2:#c96a1e; }
+  html[data-theme="wood"] .c6{ --c1:#8fb8dd; --c2:#33689e; }
+  html[data-theme="wood"] .c7{ --c1:#f2b8c6; --c2:#d16a8a; }
+
+  /* ---------- controls ---------- */
+  .controls{ display:flex; gap:10px; margin:14px 0 4px; }
+  .btn{
+    appearance:none; font:inherit; font-weight:800; font-size:15px; cursor:pointer;
+    border-radius:var(--radius-sm); padding:12px 16px; min-height:48px; color:var(--btn-ink);
+    background:var(--btn-grad);
+    border:1px solid var(--btn-border);
+    box-shadow:var(--btn-shadow);
+    transition:transform .12s, opacity .2s, box-shadow .2s;
+  }
+  html[data-theme="retro"] .btn{ text-transform:uppercase; letter-spacing:.06em; font-size:13.5px; }
+  .btn:active{ transform:translateY(2px); }
+  .btn.primary{ flex:1; background:var(--primary-grad); color:var(--primary-ink); border-color:rgba(255,255,255,.3); }
+  .btn.primary:disabled{ opacity:.38; cursor:default; box-shadow:none; }
+  .btn.primary:not(:disabled){ box-shadow:var(--primary-shadow); }
+  .btn.gold{ background:var(--gold-grad); color:var(--gold-ink); border-color:rgba(255,255,255,.4); }
+  .btn.icon{ min-width:52px; padding:12px 10px; }
+  .btn.icon.off{ opacity:.45; }
+  .btn:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+
+  /* ---------- offer ---------- */
+  .offer-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:16px 2px 10px; }
+  .offer-head h2{ margin:0; font-size:17px; font-family:var(--heading-font); text-transform:var(--heading-transform); letter-spacing:var(--heading-spacing); text-shadow:var(--heading-shadow); }
+  html[data-theme="retro"] .offer-head h2{ font-size:15px; }
+  .offer-head span{ font-size:12.5px; color:var(--muted); text-align:right; }
+  html[data-theme="wood"] .offer-head span{ text-shadow:0 1px 2px rgba(40,20,5,.7); }
+  .offer{ display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-top:22px; }
+  .site-foot{ margin-top:28px; padding-top:12px; border-top:1px solid var(--rules-border); text-align:center; font-size:13px; color:var(--muted); }
+  .site-foot a{ color:var(--accent); font-weight:800; text-decoration:none; }
+  .site-foot a:hover, .site-foot a:focus-visible{ text-decoration:underline; }
+  .site-foot .site-ver{ font-size:12px; opacity:.8; white-space:nowrap; }
+  .tile{
+    appearance:none; font:inherit; cursor:pointer; padding:11%; aspect-ratio:1; min-height:0;
+    border-radius:16%; container-type:inline-size; position:relative;
+    background:var(--tile-grad);
+    border:2px solid var(--tile-border);
+    box-shadow:var(--tile-shadow);
+    transition:transform .16s ease, box-shadow .16s ease, border-color .16s;
+  }
+  html[data-theme="retro"] .tile{ border-radius:8%; }
+  html[data-theme="wood"] .tile{ border-radius:12%; }
+  .tile:hover{ transform:translateY(-3px); }
+  .tile.selected{
+    transform:translateY(-5px) scale(1.05); border-color:var(--turn);
+    box-shadow:0 14px 26px rgba(0,0,0,.35), 0 0 0 3px color-mix(in srgb, var(--turn) 55%, transparent), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  html[data-theme="retro"] .tile.selected{ box-shadow:0 0 20px color-mix(in srgb, var(--turn) 75%, transparent), 0 0 0 2px var(--turn); }
+  .tile:focus-visible{ outline:3px solid var(--turn); outline-offset:2px; }
+  .tile .inner{
+    display:block; position:relative; width:100%; height:100%;
+    transition:transform .35s cubic-bezier(.3,1.3,.5,1);
+  }
+  .tile .stone{ position:absolute; width:40%; aspect-ratio:1; }
+  .tile .t0{ top:0; left:0; } .tile .t1{ top:0; right:0; }
+  .tile .t2{ bottom:0; right:0; } .tile .t3{ bottom:0; left:0; }
+  .tile .sym{ font-size:17cqw; }
+  .tile.used{
+    cursor:default; background:transparent; border:2px dashed var(--used-border);
+    box-shadow:var(--used-shadow);
+  }
+  .tile.used:hover{ transform:none; }
+  .tile.fresh{ animation:flipin .3s cubic-bezier(.2,1.2,.4,1) both; }
+  @keyframes flipin{ 0%{ transform:rotateY(90deg) scale(.8); opacity:0; } 100%{ transform:none; opacity:1; } }
+
+  /* ---------- rules ---------- */
+  .rules{
+    margin-top:22px; padding:16px 18px; border-radius:var(--radius-md); font-size:14.5px; line-height:1.55;
+    color:var(--rules-ink); background:var(--rules-bg); border:1px solid var(--rules-border);
+  }
+  html[data-theme="wood"] .rules{ box-shadow:0 10px 24px rgba(40,22,6,.4); }
+  html[data-theme="light"] .rules{ box-shadow:0 8px 20px rgba(90,115,170,.14); }
+  .rules h2{ margin:0 0 6px; font-size:15px; color:var(--card-ink); font-family:var(--heading-font); text-transform:var(--heading-transform); letter-spacing:var(--heading-spacing); }
+  html[data-theme="dark"] .rules h2{ color:#fff; }
+  .rules p{ margin:0; }
+  .rules b{ color:var(--card-ink); }
+  html[data-theme="dark"] .rules b{ color:#fff; }
+  .legend{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:12px; }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:var(--muted); }
+  html[data-theme="wood"] .legend span{ color:#7a6742; }
+  .legend .stone{ width:18px; height:18px; border-radius:6px; }
+  html[data-theme="wood"] .legend .stone{ border-radius:50%; }
+  html[data-theme="retro"] .legend .stone{ border-radius:3px; }
+  .legend .sym{ font-size:10px; }
+
+  @media (max-width:380px){
+    .wrap{ padding:10px 10px 10px; }
+    .offer{ gap:7px; }
+    .theme-switch{ gap:6px; }
+    .theme-btn{ font-size:11.5px; min-height:50px; padding:7px 2px 6px; }
+    .player .pts{ font-size:29px; }
+    .remaining{ min-width:54px; }
+    .status{ font-size:14.5px; }
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Čtyři <span class="accent">rohy</span></h1>
+    <div class="brand"><b>FLYers</b> Games</div>
+    <div class="head-tools">
+      <button class="icon-btn" id="fullBtn" type="button" aria-label="Celá obrazovka" title="Celá obrazovka"><svg id="fullIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Nastavení" aria-expanded="false" aria-controls="settings" title="Nastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </header>
+
+  <section class="settings" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="settings-card">
+    <div class="settings-head">
+      <h2 id="settingsTitle">Nastavení</h2>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="Zavřít nastavení" title="Zavřít">✕</button>
+    </div>
+    <p class="label">Grafický styl</p>
+    <nav class="theme-switch" aria-label="Grafický styl">
+    <button class="theme-btn active" type="button" data-theme-btn="dark" aria-pressed="true">
+      <span class="swatches" aria-hidden="true"><i style="background:#0d1633"></i><i style="background:#3d8bfd"></i><i style="background:#f7ecd7"></i></span>
+      Tmavý
+    </button>
+    <button class="theme-btn" type="button" data-theme-btn="light" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#eef4fd"></i><i style="background:#7dd3c0"></i><i style="background:#ffb7c5"></i></span>
+      Světlý
+    </button>
+    <button class="theme-btn" type="button" data-theme-btn="retro" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#00e5ff"></i><i style="background:#ff2fd6"></i></span>
+      Retro Atari
+    </button>
+    <button class="theme-btn" type="button" data-theme-btn="wood" aria-pressed="false">
+      <span class="swatches" aria-hidden="true"><i style="background:#8a5a33"></i><i style="background:#f7ecd7"></i><i style="background:#c4502e"></i></span>
+      Dřevěná deskovka
+    </button>
+    </nav>
+    <p class="label">Hra a zvuk</p>
+    <div class="controls">
+      <button class="btn" id="newBtn" type="button">Nová hra</button>
+      <button class="btn icon" id="soundBtn" type="button" aria-label="Vypnout zvuk" aria-pressed="true">♪</button>
+    </div>
+    <p class="label">Čas na tah</p>
+    <div class="limit-switch" role="group" aria-label="Čas na tah">
+      <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true">Bez limitu</button>
+      <button class="theme-btn" type="button" data-limit="10" aria-pressed="false">10 s</button>
+      <button class="theme-btn" type="button" data-limit="15" aria-pressed="false">15 s</button>
+      <button class="theme-btn" type="button" data-limit="20" aria-pressed="false">20 s</button>
+    </div>
+    <p class="label">Počet míst</p>
+    <div class="limit-switch" role="group" aria-label="Počet míst">
+      <button class="theme-btn" type="button" data-places="8" aria-pressed="false">8 míst</button>
+      <button class="theme-btn" type="button" data-places="10" aria-pressed="false">10 míst</button>
+      <button class="theme-btn" type="button" data-places="12" aria-pressed="false">12 míst</button>
+      <button class="theme-btn active" type="button" data-places="14" aria-pressed="true">14 míst</button>
+    </div>
+    <p class="label">Konec hry</p>
+    <div class="limit-switch" role="group" aria-label="Konec hry">
+      <button class="theme-btn active" type="button" data-goal="0" aria-pressed="true">Podle míst</button>
+      <button class="theme-btn" type="button" data-goal="10" aria-pressed="false">10 bodů</button>
+      <button class="theme-btn" type="button" data-goal="15" aria-pressed="false">15 bodů</button>
+      <button class="theme-btn" type="button" data-goal="20" aria-pressed="false">20 bodů</button>
+    </div>
+    <p class="goal-note" id="goalNote" hidden>Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.</p>
+    <p class="label">Změna polí po tahu</p>
+    <div class="limit-switch" role="group" aria-label="Změna polí po tahu">
+      <button class="theme-btn active" type="button" data-shuffle="0" aria-pressed="true">Vypnuto</button>
+      <button class="theme-btn" type="button" data-shuffle="1" aria-pressed="false">Zapnuto</button>
+    </div>
+    <div class="settings-rules">
+      <button class="btn" id="rulesBtn" type="button" aria-haspopup="dialog" aria-controls="rulesModal">Pravidla</button>
+    </div>
+    </div>
+  </section>
+
+  <div class="scorebar">
+    <div class="player p1 active" id="panel1">
+      <span class="turn-tag">Na tahu</span>
+      <div class="who"><span class="dot"></span>Hráč 1</div>
+      <div class="pts"><span id="score1">0</span><small id="unit1">bodů</small></div>
+    </div>
+    <div class="remaining">
+      <div class="n" id="remaining">6</div>
+      <div class="lbl" id="remLbl">volných<br>míst</div>
+      <div class="clock" id="clock"></div>
+    </div>
+    <div class="player p2" id="panel2">
+      <span class="turn-tag">Na tahu</span>
+      <div class="who"><span class="dot"></span>Hráč 2</div>
+      <div class="pts"><span id="score2">0</span><small id="unit2">bodů</small></div>
+    </div>
+  </div>
+
+  <p class="status" id="status" aria-live="polite"></p>
+
+  <div class="board-frame">
+    <div class="board" id="board">
+      <div class="cells" id="cells"></div>
+      <div class="pegs" id="pegs"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="card">
+        <div class="trophy" id="trophy">★</div>
+        <h2 id="endTitle">Konec hry</h2>
+        <p id="endText"></p>
+        <button class="btn gold" id="againBtn" type="button">Hrát znovu</button>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="offer" id="offer"></div>
+
+  <footer class="site-foot">
+    <p>Navštivte naši stránku <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.03</span></p>
+  </footer>
+
+</div>
+
+<section class="rules-modal" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="rules-card">
+    <div class="settings-head">
+      <h2 id="rulesTitle">Pravidla</h2>
+      <button class="icon-btn" id="closeRules" type="button" aria-label="Zavřít pravidla" title="Zavřít">✕</button>
+    </div>
+    <section class="rules">
+    
+    <p>Hráči se střídají. Vyber dílek z nabídky, otoč ho tak, aby všechny čtyři rohy
+    seděly s barvami kamenů kolem prázdného místa, a klikni na to místo.
+    Správné položení dává <b>+1 bod</b>, chybné <b>−1 bod</b> a dílek se vrací do nabídky.
+    Tah v obou případech přechází na soupeře. V nabídce je i několik falešných dílků,
+    které nepasují nikam. Hra končí zaplněním všech míst, nebo když některý hráč dosáhne zvoleného cíle bodů. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus +2 body. Vyhrává hráč s více body.</p>
+    <div class="legend" id="legend"></div>
+      </section>
+  </div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+  var COLORS = [
+    { name:"červená",   sym:"●", hex:"#e63946" },
+    { name:"zelená",    sym:"▲", hex:"#5aa832" },
+    { name:"fialová",   sym:"◆", hex:"#7c6bd9" },
+    { name:"tyrkysová", sym:"■", hex:"#1fbfa5" },
+    { name:"žlutá",     sym:"★", hex:"#f2c14e" },
+    { name:"oranžová",  sym:"✦", hex:"#f08c1e" },
+    { name:"modrá",     sym:"✚", hex:"#2f7de1" },
+    { name:"růžová",    sym:"♥", hex:"#ef7aa5" }
+  ];
+  var PLAYER_HEX_BY_THEME = {
+    dark:  ["#3d8bfd", "#f0568f"],
+    light: ["#2f7de1", "#ec5f92"],
+    retro: ["#00e5ff", "#ff2fd6"],
+    wood:  ["#1f7a8c", "#c4502e"]
+  };
+  var THEME_BAR = { dark:"#0a1128", light:"#eef4fd", retro:"#000000", wood:"#6f4525" };
+  var theme = "dark";
+  function playerHex(i){ return PLAYER_HEX_BY_THEME[theme][i]; }
+  var EMPTY_COUNT = 14, placesChoice = 14, goalPoints = 0, shuffleFieldsOn = false;
+  function effectiveEmpties(){ return placesChoice; }
+
+  var boardEl = document.getElementById("board");
+  var cellsEl = document.getElementById("cells");
+  var pegsEl  = document.getElementById("pegs");
+  var offerEl = document.getElementById("offer");
+  var statusEl = document.getElementById("status");
+  var overlay = document.getElementById("overlay");
+
+  var pegs, cells, tiles, selected, turn, scores, filled, over, soundOn = true;
+  var timeLimit = 0, turnLeft = 0, timerId = null, timerTurn = -1, timerGameId = 0, gameId = 0;
+
+  function rnd(n){ return Math.floor(Math.random()*n); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function eq(a,b){ return a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3]; }
+  /* corners are [levý horní, pravý horní, pravý dolní, levý dolní]; rot = otočení po směru hodin */
+  function rotated(corners, rot){
+    var out=[]; for(var i=0;i<4;i++) out.push(corners[(i-rot+8)%4]); return out;
+  }
+  function fitsSomewhere(corners, patterns){
+    for(var p=0;p<patterns.length;p++)
+      for(var r=0;r<4;r++)
+        if(eq(rotated(corners,r), patterns[p])) return true;
+    return false;
+  }
+
+  var VISIBLE = 10, stack = [];
+  function correctIn(list){ return list.filter(function(t){ return !t.fake; }).length; }
+  function ensureCorrect(){
+    if(correctIn(tiles) > 0 || correctIn(stack) === 0) return;
+    var fi = -1, ci = -1, i, j;
+    for(i=0;i<tiles.length;i++) if(tiles[i].fake){ fi = i; break; }
+    for(j=0;j<stack.length;j++) if(!stack[j].fake){ ci = j; break; }
+    if(fi < 0 || ci < 0) return;
+    var tmp = tiles[fi]; tiles[fi] = stack[ci]; stack[ci] = tmp;
+  }
+  function refillSlot(i){
+    if(stack.length){ tiles[i] = stack.shift(); tiles[i].fresh = true; } else tiles.splice(i,1);
+    ensureCorrect();
+  }
+
+  function dealTray(all){
+    var corr = all.filter(function(t){ return !t.fake; });
+    var fake = all.filter(function(t){ return t.fake; });
+    shuffle(corr); shuffle(fake);
+    var k = Math.min(corr.length, 1 + rnd(3));
+    var nf = Math.min(fake.length, VISIBLE - k);
+    var vis = corr.splice(0, k).concat(fake.splice(0, nf));
+    shuffle(vis);
+    tiles = vis;
+    stack = shuffle(corr.concat(fake));
+    tiles.forEach(function(t){ t.fresh = true; });
+  }
+
+  function reshuffleAll(idx, extra){
+    tiles.splice(idx, 1);
+    var pool = tiles.concat(stack);
+    if(extra) pool.push(extra);
+    dealTray(pool);
+  }
+
+  /* při hře na body: náhodné políčko se znovu stane prázdným a dostane svůj správný dílek;
+     vybere se jen místo, kde nový vzor nepasuje na jiná prázdná pole ani na falešné dílky */
+  function refillCell(){
+    var cand = [];
+    cells.forEach(function(c,i){ if(!c.empty || c.placedBy!==null) cand.push(i); });
+    shuffle(cand);
+    var fakes = tiles.concat(stack).filter(function(t){ return t.fake; });
+    var others = cells.filter(function(c){ return c.empty && c.placedBy===null; }).map(function(c){ return c.pattern; });
+    for(var k=0; k<cand.length && k<40; k++){
+      var i = cand[k], r = Math.floor(i/5), col = i%5;
+      var pat = [pegs[r*6+col], pegs[r*6+col+1], pegs[(r+1)*6+col+1], pegs[(r+1)*6+col]];
+      if(others.some(function(o){ return fitsSomewhere(pat,[o]); })) continue;
+      if(fakes.some(function(f){ return fitsSomewhere(f.corners,[pat]); })) continue;
+      cells[i].empty = true; cells[i].placedBy = null; cells[i].pattern = pat; cells[i].cluster = undefined;
+      return { corners: pat.slice(), rot: rnd(4), used: false, fake: false, cellRef: i };
+    }
+    return null;
+  }
+
+  /* po správném tahu prohodí vzory zbývajících prázdných polí a přepočítá správné dílky;
+     pokud by některý dílek začal pasovat jinam, zkusí se jiné pořadí */
+  function shuffleFields(){
+    var open = [];
+    cells.forEach(function(c,i){ if(c.empty && c.placedBy===null) open.push(i); });
+    if(open.length < 2) return;
+    var oldPats = open.map(function(i){ return cells[i].pattern; });
+    var all = tiles.concat(stack);
+    var corrs = all.filter(function(t){ return !t.fake; });
+    var fakes = all.filter(function(t){ return t.fake; });
+    for(var attempt=0; attempt<200; attempt++){
+      var perm = shuffle(oldPats.map(function(_,k){ return k; }));
+      var newPat = {};
+      open.forEach(function(ci,k){ newPat[ci] = oldPats[perm[k]]; });
+      var ok = true;
+      corrs.forEach(function(t){
+        if(!ok) return;
+        var mine = newPat[t.cellRef];
+        if(!mine) { ok = false; return; }
+        open.forEach(function(ci){
+          if(ci!==t.cellRef && fitsSomewhere(mine, [newPat[ci]])) ok = false;
+        });
+      });
+      fakes.forEach(function(t){
+        if(!ok) return;
+        open.forEach(function(ci){
+          if(fitsSomewhere(t.corners, [newPat[ci]])) ok = false;
+        });
+      });
+      if(!ok) continue;
+      open.forEach(function(ci){ cells[ci].pattern = newPat[ci]; });
+      corrs.forEach(function(t){ t.corners = newPat[t.cellRef].slice(); });
+      return;
+    }
+  }
+
+  function generate(){
+    var patterns, empties, tries=0;
+    do{
+      tries++;
+      pegs = [];
+      for(var i=0;i<36;i++) pegs.push(rnd(8));
+      var idx = shuffle([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]);
+      empties = idx.slice(0, EMPTY_COUNT);
+      patterns = empties.map(function(c){
+        var r=Math.floor(c/5), col=c%5;
+        return [pegs[r*6+col], pegs[r*6+col+1], pegs[(r+1)*6+col+1], pegs[(r+1)*6+col]];
+      });
+      /* každý správný dílek smí pasovat jen na své místo */
+      var ok = true;
+      for(var a=0;a<patterns.length && ok;a++)
+        for(var b=0;b<patterns.length && ok;b++)
+          if(a!==b && fitsSomewhere(patterns[a], [patterns[b]])) ok=false;
+    } while(!ok && tries<500);
+
+    cells = [];
+    for(var c2=0;c2<25;c2++){
+      var ei = empties.indexOf(c2);
+      cells.push(ei>=0 ? { empty:true, pattern:patterns[ei], placedBy:null }
+                       : { empty:false, pattern:null, placedBy:null });
+    }
+
+    var cid = 0;
+    for(var q=0;q<25;q++){
+      if(!cells[q].empty || cells[q].cluster!==undefined) continue;
+      var flood = [q];
+      cells[q].cluster = cid;
+      while(flood.length){
+        var cur = flood.pop(), rr = Math.floor(cur/5), cc = cur%5;
+        [[rr-1,cc],[rr+1,cc],[rr,cc-1],[rr,cc+1]].forEach(function(p){
+          if(p[0]<0||p[0]>4||p[1]<0||p[1]>4) return;
+          var ni = p[0]*5+p[1];
+          if(cells[ni].empty && cells[ni].cluster===undefined){ cells[ni].cluster = cid; flood.push(ni); }
+        });
+      }
+      cid++;
+    }
+
+    tiles = patterns.map(function(p,k){ return { corners:p.slice(), rot:rnd(4), used:false, fake:false, cellRef:empties[k] }; });
+
+    var guard=0;
+    while(tiles.length < EMPTY_COUNT + 10 && guard++ < 4000){
+      var base = patterns[rnd(patterns.length)].slice();
+      var changes = 1 + rnd(2), usedPos = {};
+      for(var k=0;k<changes;k++){
+        var pos; do{ pos=rnd(4); }while(usedPos[pos]); usedPos[pos]=true;
+        var nc; do{ nc=rnd(8); }while(nc===base[pos]); base[pos]=nc;
+      }
+      if(fitsSomewhere(base, patterns)) continue;               /* falešný nesmí pasovat nikam */
+      var dup=false;
+      for(var t=0;t<tiles.length;t++) if(fitsSomewhere(base,[tiles[t].corners]) && fitsSomewhere(tiles[t].corners,[base])) dup=true;
+      if(dup) continue;
+      tiles.push({ corners:base, rot:rnd(4), used:false, fake:true });
+    }
+    dealTray(tiles);
+  }
+
+  function stoneHTML(colorIdx, cls){
+    return '<span class="stone c'+colorIdx+(cls?" "+cls:"")+'"><span class="sym">'+COLORS[colorIdx].sym+'</span></span>';
+  }
+  function cornersLabel(corners){
+    return corners.map(function(c){ return COLORS[c].name; }).join(", ");
+  }
+
+  function renderBoard(){
+    cellsEl.innerHTML = "";
+    cells.forEach(function(cell, i){
+      var el;
+      if(cell.empty && cell.placedBy===null){
+        el = document.createElement("button");
+        el.type = "button";
+        el.className = "cell empty";
+        el.setAttribute("aria-label", "Prázdné místo, rohy: " + cornersLabel(cell.pattern));
+        el.innerHTML = '<span class="plus">+</span><span class="ghost"></span>';
+        el.addEventListener("click", function(){ place(i, el); });
+      } else if(cell.empty){
+        el = document.createElement("div");
+        el.className = "cell placed";
+        el.style.setProperty("--placed-by", playerHex(cell.placedBy));
+        el.innerHTML = '<span class="badge">✓</span>';
+        el.setAttribute("aria-label", "Zaplněno hráčem " + (cell.placedBy+1));
+      } else {
+        el = document.createElement("div");
+        el.className = "cell filled";
+      }
+      cell.el = el;
+      cellsEl.appendChild(el);
+    });
+    pegsEl.innerHTML = "";
+    pegs.forEach(function(color, i){
+      var r = Math.floor(i/6), c = i%6;
+      var s = document.createElement("span");
+      var isCorner = false;
+      for(var dr=-1; dr<=0; dr++) for(var dc=-1; dc<=0; dc++){
+        var cr = r+dr, cc = c+dc;
+        if(cr<0||cr>4||cc<0||cc>4) continue;
+        var cl = cells[cr*5+cc];
+        if(cl && cl.empty && cl.placedBy===null) isCorner = true;
+      }
+      s.className = "stone c"+color+(isCorner?" corner":"");
+      s.style.left = (c*20)+"%"; s.style.top = (r*20)+"%";
+      s.innerHTML = '<span class="sym">'+COLORS[color].sym+'</span>';
+      pegsEl.appendChild(s);
+    });
+    updateGhosts();
+  }
+
+  function updateGhosts(){
+    var ghosts = cellsEl.querySelectorAll(".ghost");
+    var shown = (selected!==null && !over) ? rotated(tiles[selected].corners, tiles[selected].rot) : null;
+    ghosts.forEach(function(g){
+      g.innerHTML = shown ? shown.map(function(c,i){ return stoneHTML(c,"g"+i); }).join("") : "";
+    });
+    boardEl.classList.toggle("has-selection", !!shown);
+  }
+
+  function renderOffer(){
+    offerEl.innerHTML = "";
+    tiles.forEach(function(tile, i){
+      var el = document.createElement("button");
+      el.type = "button";
+      if(tile.used){
+        el.className = "tile used";
+        el.disabled = true;
+        el.setAttribute("aria-label", "Použitý dílek");
+      } else {
+        el.className = "tile" + (selected===i ? " selected" : "");
+        if(tile.fresh){ el.classList.add("fresh"); el.style.animationDelay = (i*40)+"ms"; tile.fresh = false; }
+        el.setAttribute("aria-label", "Dílek, rohy: " + cornersLabel(rotated(tile.corners, tile.rot)) +
+          (selected===i ? ". Vybraný, ťuknutím otočíš." : ". Ťuknutím vybereš."));
+        el.innerHTML = '<span class="inner" style="transform:rotate('+(tile.rot*90)+'deg)">' +
+          tile.corners.map(function(c,k){
+            return '<span class="stone c'+c+' t'+k+'"><span class="sym" style="transform:rotate('+(-tile.rot*90)+'deg)">'+COLORS[c].sym+'</span></span>';
+          }).join("") + '</span>';
+        el.addEventListener("click", function(){ tapTile(i); });
+      }
+      tile.el = el;
+      offerEl.appendChild(el);
+    });
+  }
+
+  function pointsWord(n){
+    var a = Math.abs(n);
+    return a===1 ? "bod" : (a>=2 && a<=4 ? "body" : "bodů");
+  }
+  function renderScore(bumpPlayer){
+    document.getElementById("score1").textContent = scores[0];
+    document.getElementById("score2").textContent = scores[1];
+    document.getElementById("unit1").textContent = pointsWord(scores[0]);
+    document.getElementById("unit2").textContent = pointsWord(scores[1]);
+    if(goalPoints){
+      document.getElementById("remaining").textContent = goalPoints;
+      document.getElementById("remLbl").innerHTML = "cíl<br>bodů";
+    } else {
+      document.getElementById("remaining").textContent = cells.filter(function(c){ return c.empty && c.placedBy===null; }).length;
+      document.getElementById("remLbl").innerHTML = "volných<br>míst";
+    }
+    [1,2].forEach(function(n){
+      var panel = document.getElementById("panel"+n);
+      panel.classList.toggle("active", !over && turn===n-1);
+      if(bumpPlayer===n-1){
+        panel.classList.remove("bump"); void panel.offsetWidth; panel.classList.add("bump");
+      }
+    });
+    document.documentElement.style.setProperty("--turn", playerHex(turn));
+    syncTimer();
+  }
+
+  function setStatus(html){ statusEl.innerHTML = "<span>" + html + "</span>"; }
+  function turnPrompt(){
+    return "<b>Hráč "+(turn+1)+"</b> je na tahu. Vyber dílek z nabídky a klikni na prázdné místo.";
+  }
+
+  /* ---------- zvuk ---------- */
+  var actx = null;
+  function tone(freq, dur, delay, type, vol){
+    if(!soundOn) return;
+    try{
+      if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+      if(actx.state === "suspended") actx.resume();
+      var t = actx.currentTime + (delay||0);
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type||"sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol||0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+      o.connect(g); g.connect(actx.destination);
+      o.start(t); o.stop(t+dur+0.02);
+    }catch(e){}
+  }
+  function sfx(name){
+    if(name==="select") tone(660,.09,0,"sine",.08);
+    else if(name==="rotate"){ tone(520,.07,0,"triangle",.09); tone(780,.09,.06,"triangle",.09); }
+    else if(name==="good"){ tone(659,.14,0,"triangle",.13); tone(880,.16,.1,"triangle",.13); tone(1318,.24,.2,"sine",.11); }
+    else if(name==="bad"){ tone(220,.22,0,"sawtooth",.06); tone(165,.3,.12,"sawtooth",.06); }
+    else if(name==="end"){ [523,659,784,1046].forEach(function(f,i){ tone(f,.3,i*.14,"triangle",.13); }); }
+  }
+
+  /* ---------- přepínání stylu (bez ztráty rozehrané partie) ---------- */
+  function setTheme(name){
+    if(!PLAYER_HEX_BY_THEME[name]) return;
+    theme = name;
+    document.documentElement.setAttribute("data-theme", name);
+    var meta = document.getElementById("themeColor");
+    if(meta) meta.setAttribute("content", THEME_BAR[name]);
+    document.querySelectorAll("[data-theme-btn]").forEach(function(btn){
+      var active = btn.getAttribute("data-theme-btn") === name;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+    if(cells){ /* překreslit jen barvy hráčů, stav partie zůstává */
+      renderBoard(); renderOffer(); renderScore(-1);
+      if(over && scores[0] !== scores[1]){
+        document.getElementById("trophy").style.color = playerHex(scores[0] > scores[1] ? 0 : 1);
+      }
+    }
+  }
+  document.querySelectorAll("[data-theme-btn]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if(btn.getAttribute("data-theme-btn") !== theme) sfx("select");
+      setTheme(btn.getAttribute("data-theme-btn"));
+    });
+  });
+
+  /* ---------- hra ---------- */
+  function tapTile(i){
+    if(over || tiles[i].used) return;
+    if(selected === i){
+      rotateSelected();
+    } else {
+      selected = i;
+      sfx("select");
+      renderOffer(); updateGhosts();
+      setStatus("<b>Hráč "+(turn+1)+"</b> vybral dílek. Ťuknutím na něj ho otočíš, pak klikni na prázdné místo.");
+    }
+  }
+  function rotateSelected(){
+    if(selected===null || over) return;
+    tiles[selected].rot = (tiles[selected].rot + 1) % 4;
+    sfx("rotate");
+    renderOffer(); updateGhosts();
+  }
+
+  function burst(cellIndex){
+    var box = document.getElementById("particles");
+    var r = Math.floor(cellIndex/5), c = cellIndex%5;
+    var cx = (c+0.5)*20, cy = (r+0.5)*20;
+    for(var i=0;i<18;i++){
+      var p = document.createElement("span");
+      p.className = "particle";
+      p.style.left = cx+"%"; p.style.top = cy+"%";
+      p.style.background = COLORS[rnd(8)].hex;
+      p.style.color = p.style.background;
+      var ang = Math.random()*Math.PI*2, dist = 46 + Math.random()*70;
+      p.style.setProperty("--dx", Math.cos(ang)*dist+"px");
+      p.style.setProperty("--dy", Math.sin(ang)*dist+"px");
+      p.style.setProperty("--rot", (rnd(360)-180)+"deg");
+      box.appendChild(p);
+      (function(el){ setTimeout(function(){ el.remove(); }, 800); })(p);
+    }
+  }
+
+  function place(cellIndex, el){
+    if(over) return;
+    if(selected===null){
+      setStatus("<b>Hráč "+(turn+1)+"</b>, nejdřív vyber dílek z nabídky pod deskou.");
+      tone(330,.1,0,"sine",.07);
+      return;
+    }
+    var tile = tiles[selected], cell = cells[cellIndex];
+    var shown = rotated(tile.corners, tile.rot);
+    var me = turn;
+    var selIdx = selected;
+    selected = null;
+
+    if(eq(shown, cell.pattern)){
+      cell.placedBy = me;
+      var refilled = goalPoints ? refillCell() : null;
+      reshuffleAll(selIdx, refilled);
+      if(shuffleFieldsOn) shuffleFields();
+      filled++;
+      scores[me] += 1;
+      var bonusNote = "";
+      var myCluster = cell.cluster;
+      if(!goalPoints && cells.every(function(c){ return !c.empty || c.cluster!==myCluster || c.placedBy!==null; })){
+        scores[me] += 2;
+        bonusNote = ' <b>Oblast dokončena: +2 body.</b>';
+      }
+      sfx("good");
+      renderBoard(); renderOffer();
+      cell.el.classList.add("pop");
+      burst(cellIndex);
+      var done = goalPoints ? scores[me] >= goalPoints : filled >= EMPTY_COUNT;
+      if(done){ endGame(me, true); return; }
+      turn = 1 - turn;
+      renderScore(me);
+      setStatus('<span class="good">Správně! +1 bod</span> pro hráče '+(me+1)+'. Na tahu je <b>Hráč '+(turn+1)+'</b>.'+bonusNote);
+    } else {
+      scores[me] -= 1;
+      /* chybný dílek zůstane na svém místě v nabídce, nic se nezamíchá */
+      sfx("bad");
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      turn = 1 - turn;
+      renderOffer(); updateGhosts(); renderScore(me);
+      setStatus('<span class="bad">To nesedí. −1 bod</span> pro hráče '+(me+1)+', dílek se vrací do nabídky. Na tahu je <b>Hráč '+(turn+1)+'</b>.');
+    }
+  }
+
+  function endGame(lastPlayer, lastWasGood){
+    over = true;
+    renderScore(lastPlayer);
+    var title, text;
+    if(scores[0] === scores[1]){
+      title = "Remíza!";
+      text = "Oba hráči mají <b>"+scores[0]+" "+pointsWord(scores[0])+"</b>.";
+      document.getElementById("trophy").textContent = "✦";
+      document.getElementById("trophy").style.color = "";
+    } else {
+      var w = scores[0] > scores[1] ? 0 : 1;
+      title = "Vyhrává Hráč " + (w+1) + "!";
+      text = "Konečné skóre <b>"+scores[0]+" : "+scores[1]+"</b>.";
+      document.getElementById("trophy").textContent = "★";
+      document.getElementById("trophy").style.color = playerHex(w);
+    }
+    document.getElementById("endTitle").textContent = title;
+    document.getElementById("endText").innerHTML = text;
+    setStatus("<b>Konec hry.</b> " + title + " Skóre " + scores[0] + " : " + scores[1] + ".");
+    sfx("end");
+    setTimeout(function(){ overlay.classList.add("show"); }, 650);
+  }
+
+  function newGame(){
+    gameId++;
+    generate();
+    selected = null; turn = 0; scores = [0,0]; filled = 0; over = false;
+    overlay.classList.remove("show");
+    document.getElementById("trophy").style.color = "";
+    renderBoard(); renderOffer(); renderScore(-1);
+    setStatus("<b>Hráč 1 začíná.</b> Vyber dílek z nabídky a klikni na prázdné místo.");
+  }
+  document.getElementById("newBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
+  document.getElementById("againBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
+  var soundBtn = document.getElementById("soundBtn");
+  soundBtn.addEventListener("click", function(){
+    soundOn = !soundOn;
+    soundBtn.classList.toggle("off", !soundOn);
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    soundBtn.setAttribute("aria-label", soundOn ? "Vypnout zvuk" : "Zapnout zvuk");
+    if(soundOn) sfx("select");
+  });
+
+  document.getElementById("legend").innerHTML = COLORS.map(function(c,i){
+    return '<span><span class="stone c'+i+'"><span class="sym">'+c.sym+'</span></span>'+c.name+'</span>';
+  }).join("");
+
+  /* ---------- časový limit na tah ---------- */
+  function showTimer(){
+    for(var n=1;n<=2;n++){
+      var tag=document.querySelector("#panel"+n+" .turn-tag");
+      if(!tag) continue;
+      var active = !over && turn===n-1;
+      tag.textContent = "Na tahu";
+    }
+    var clock = document.getElementById("clock");
+    if(clock) clock.textContent = (!over && timeLimit && timerId) ? turnLeft+" s" : "";
+  }
+  function stopTimer(){
+    clearInterval(timerId); timerId=null; turnLeft=0; showTimer();
+  }
+  function startTurnTimer(){
+    clearInterval(timerId);
+    turnLeft = timeLimit;
+    timerId = setInterval(tick, 1000);
+    showTimer();
+  }
+  function tick(){
+    if(over){ stopTimer(); return; }
+    if(!settingsEl.hidden) return;
+    turnLeft--;
+    showTimer();
+    if(turnLeft<=0) timeout();
+  }
+  function timeout(){
+    stopTimer();
+    if(over) return;
+    var me = turn;
+    selected = null;
+    turn = 1 - turn;
+    sfx("bad");
+    renderOffer(); updateGhosts(); renderScore(me);
+    setStatus('<span class="bad">Čas vypršel.</span> Na tahu je <b>Hráč '+(turn+1)+'</b>.');
+  }
+  function syncTimer(){
+    if(over || !timeLimit){ stopTimer(); return; }
+    if(timerId && timerTurn===turn && timerGameId===gameId) return;
+    timerTurn = turn; timerGameId = gameId;
+    startTurnTimer();
+  }
+  document.querySelectorAll("[data-limit]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      timeLimit = parseInt(btn.getAttribute("data-limit"), 10) || 0;
+      document.querySelectorAll("[data-limit]").forEach(function(b){
+        var on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+      sfx("select");
+      timerTurn = -1;
+      syncTimer();
+    });
+  });
+
+  function setGroupActive(btn){
+    btn.parentElement.querySelectorAll("button").forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  document.querySelectorAll("[data-places]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      placesChoice = parseInt(btn.getAttribute("data-places"), 10) || 6;
+      EMPTY_COUNT = effectiveEmpties();
+      setGroupActive(btn);
+      sfx("select");
+      newGame();
+    });
+  });
+  document.querySelectorAll("[data-goal]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      goalPoints = parseInt(btn.getAttribute("data-goal"), 10) || 0;
+      EMPTY_COUNT = effectiveEmpties();
+      setGroupActive(btn);
+      document.getElementById("goalNote").hidden = !goalPoints;
+      sfx("select");
+      newGame();
+    });
+  });
+  document.querySelectorAll("[data-shuffle]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      shuffleFieldsOn = btn.getAttribute("data-shuffle") === "1";
+      setGroupActive(btn);
+      sfx("select");
+    });
+  });
+
+  /* ---------- nastavení a celá obrazovka ---------- */
+  var settingsBtn = document.getElementById("settingsBtn");
+  var settingsEl = document.getElementById("settings");
+  function syncModalLock(){
+    var any = !settingsEl.hidden || !document.getElementById("rulesModal").hidden;
+    document.documentElement.classList.toggle("modal-open", any);
+  }
+  function setSettings(open){
+    settingsEl.hidden = !open;
+    syncModalLock();
+    settingsBtn.setAttribute("aria-expanded", String(open));
+    if(open) document.getElementById("closeSettings").focus();
+  }
+  settingsBtn.addEventListener("click", function(){ setSettings(settingsEl.hidden); });
+  document.getElementById("closeSettings").addEventListener("click", function(){ setSettings(false); settingsBtn.focus(); });
+  settingsEl.addEventListener("click", function(e){ if(e.target===settingsEl) setSettings(false); });
+  var rulesEl = document.getElementById("rulesModal");
+  var rulesBtn = document.getElementById("rulesBtn");
+  var closeRulesBtn = document.getElementById("closeRules");
+  function setRules(open){
+    rulesEl.hidden = !open;
+    syncModalLock();
+    if(open) closeRulesBtn.focus(); else rulesBtn.focus();
+  }
+  rulesBtn.addEventListener("click", function(){ setRules(true); });
+  closeRulesBtn.addEventListener("click", function(){ setRules(false); });
+  rulesEl.addEventListener("click", function(e){ if(e.target===rulesEl) setRules(false); });
+  document.addEventListener("keydown", function(e){
+    if(e.key!=="Escape") return;
+    if(!rulesEl.hidden) setRules(false);
+    else if(!settingsEl.hidden) setSettings(false);
+  });
+  var fullBtn = document.getElementById("fullBtn");
+  var fullPath = document.querySelector("#fullIcon path");
+  var EXPAND_D = "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5";
+  var SHRINK_D = "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5";
+  function isFull(){ return !!document.fullscreenElement || document.documentElement.classList.contains("maximized"); }
+  function syncFull(){
+    var on = isFull();
+    fullPath.setAttribute("d", on ? SHRINK_D : EXPAND_D);
+    fullBtn.setAttribute("aria-label", on ? "Zmenšit" : "Celá obrazovka");
+    fullBtn.title = on ? "Zmenšit" : "Celá obrazovka";
+  }
+  function maximizeFallback(){
+    document.documentElement.classList.add("maximized");
+    syncFull();
+  }
+  fullBtn.addEventListener("click", function(){
+    var el = document.documentElement;
+    if(document.fullscreenElement){
+      try{ document.exitFullscreen().catch(function(){}); }catch(e){}
+      return;
+    }
+    if(el.classList.contains("maximized")){
+      el.classList.remove("maximized");
+      syncFull();
+      return;
+    }
+    try{
+      var p = el.requestFullscreen && el.requestFullscreen();
+      if(p && p.catch) p.catch(maximizeFallback);
+      else if(!p) maximizeFallback();
+    }catch(e){ maximizeFallback(); }
+  });
+  document.addEventListener("fullscreenchange", syncFull);
+
+  newGame();
+})();
+</script>
+</body>
+</html>
