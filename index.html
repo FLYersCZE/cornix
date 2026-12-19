@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark light" />
 <meta name="theme-color" id="themeColor" content="#0a1128" />
 <link rel="icon" href="data:," />
-<title>Cornix — hra pro dva</title>
+<title>Cornix</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -343,6 +343,73 @@
     html.vs-on .remaining .head-tools .icon-btn svg{ width:12px; height:12px; }
     html.vs-on #panel1{ order:4; }
   }
+  /* ---------- titulní obrazovka ---------- */
+  .title-screen{ position:fixed; inset:0; z-index:40; overflow:auto; display:flex; flex-direction:column; align-items:center; gap:14px;
+    padding:max(env(safe-area-inset-top,0px),16px) 16px 16px;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 38%, rgba(140,110,255,.10) 0deg 6deg, transparent 6deg 18deg),
+      radial-gradient(ellipse at 50% 38%, #3a2a9a 0%, #1a1660 38%, #0b0a2e 75%);
+    color:#fff; font-family:inherit; }
+  .title-screen[hidden]{ display:none; }
+  html.on-title, html.on-title body{ overflow:hidden; }
+  .title-top{ width:100%; max-width:560px; display:flex; justify-content:space-between; align-items:center; }
+  .lang-flags{ display:flex; gap:10px; }
+  .flag-btn{ width:52px; height:52px; padding:0; border:0; background:none; border-radius:14px; cursor:pointer; opacity:.6; transition:opacity .15s, transform .15s; color:#fff; font-weight:900; }
+  .flag-btn img{ width:100%; height:100%; object-fit:contain; display:block; }
+  .flag-btn.active{ opacity:1; transform:scale(1.08); filter:drop-shadow(0 0 8px rgba(255,210,80,.8)); }
+  .title-logo{ width:min(92vw,520px); margin:4px 0 2px; text-align:center; }
+  .title-logo img{ width:100%; height:auto; display:block; filter:drop-shadow(0 8px 24px rgba(0,0,0,.45)); }
+  .title-logo-text{ font-size:clamp(56px,18vw,110px); font-weight:900; letter-spacing:.02em; color:#ffd24a; text-shadow:0 4px 0 #b5650d, 0 10px 30px rgba(0,0,0,.5); }
+  .title-logo-text span{ color:#fff; }
+  .title-menu{ width:min(88vw,420px); display:flex; flex-direction:column; align-items:stretch; gap:14px; }
+  .title-menu[hidden]{ display:none; }
+  .title-sub{ margin:0; text-align:center; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#c9c3ff; }
+  .big-btn{ position:relative; display:flex; align-items:center; justify-content:center; gap:12px; min-height:66px; padding:8px 22px;
+    border:4px solid #f2b52a; border-radius:999px; cursor:pointer; font:inherit; font-size:26px; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:#fff;
+    text-shadow:0 2px 0 rgba(0,0,0,.35); box-shadow:inset 0 3px 0 rgba(255,255,255,.45), inset 0 -6px 10px rgba(0,0,0,.25), 0 6px 0 #a8640e, 0 10px 22px rgba(0,0,0,.45);
+    transition:transform .1s, box-shadow .1s; }
+  .big-btn:active{ transform:translateY(4px); box-shadow:inset 0 3px 0 rgba(255,255,255,.45), inset 0 -6px 10px rgba(0,0,0,.25), 0 2px 0 #a8640e, 0 4px 10px rgba(0,0,0,.45); }
+  .big-btn svg{ width:34px; height:34px; flex:none; }
+  .big-btn.gold{ background:linear-gradient(#ffe066,#f7b51c 55%,#e8930c); color:#4a2306; text-shadow:0 1px 0 rgba(255,255,255,.4); }
+  .big-btn.blue{ background:linear-gradient(#4aa8ff,#1a64e0 55%,#0f45b0); }
+  .big-btn.green{ background:linear-gradient(#6ee05a,#2fa52a 55%,#1d7a1e); }
+  .big-btn.purple{ background:linear-gradient(#b67cff,#7b3fe0 55%,#5a24b8); }
+  .big-btn.small{ min-height:48px; font-size:17px; padding:4px 18px; border-width:3px; }
+  .big-btn.small svg{ width:24px; height:24px; }
+  .big-btn.mode{ justify-content:flex-start; min-height:72px; }
+  .mode-txt{ display:flex; flex-direction:column; align-items:flex-start; line-height:1.05; text-align:left; }
+  .mode-txt small{ font-size:12px; font-weight:700; letter-spacing:.02em; text-transform:none; opacity:.9; margin-top:4px; }
+  .big-btn.is-soon{ filter:saturate(.55) brightness(.85); }
+  .soon-badge{ position:absolute; right:14px; top:50%; transform:translateY(-50%) rotate(-6deg); font-style:normal; font-size:12px; font-weight:900; letter-spacing:.06em;
+    background:#ffd24a; color:#4a2306; padding:4px 9px; border-radius:999px; text-shadow:none; box-shadow:0 2px 6px rgba(0,0,0,.35); }
+  .title-note{ min-height:1.2em; margin:0; text-align:center; font-size:14px; font-weight:700; color:#ffd24a; }
+  .back-btn{ align-self:center; display:flex; align-items:center; gap:8px; background:none; border:0; color:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer; padding:4px 8px; }
+  .back-btn img{ width:46px; height:auto; }
+  .title-foot{ margin-top:auto; padding-top:10px; font-size:13px; color:#b9b4e6; text-align:center; }
+  .title-foot a{ color:#ffd24a; font-weight:800; text-decoration:none; }
+  .home-btn[hidden]{ display:none; }
+  html.vs-on #homeBtn{ display:none; }
+  .lang-switch{ display:flex; gap:8px; }
+  .settings-menu{ margin-top:10px; display:flex; justify-content:center; }
+  /* přihlášení */
+  .login-modal{ position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:16px; background:rgba(5,4,30,.7); backdrop-filter:blur(3px); }
+  .login-modal[hidden]{ display:none; }
+  .login-card{ position:relative; width:min(92vw,440px); padding:26px 22px 20px; border-radius:26px; color:#fff;
+    background:linear-gradient(#1a2a8a,#0d1450); border:3px solid #3fd0ff; box-shadow:0 0 24px rgba(63,208,255,.55), inset 0 0 30px rgba(63,208,255,.15);
+    display:flex; flex-direction:column; gap:14px; text-align:center; }
+  .login-card h2{ margin:0; font-size:34px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#ffd24a; text-shadow:0 3px 0 #a8640e; }
+  .login-x{ position:absolute; top:-14px; right:-10px; width:46px; height:46px; border-radius:50%; border:3px solid #fff; background:radial-gradient(#ff5a4e,#c41d14); color:#fff; font-size:22px; font-weight:900; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.45); }
+  .login-opt{ display:flex; align-items:center; justify-content:center; gap:12px; min-height:54px; padding:6px 16px; border-radius:16px; font:inherit; font-size:17px; font-weight:800; cursor:pointer; border:0; }
+  .login-opt.google{ background:#fff; color:#1b1f4a; box-shadow:0 4px 0 #b9c0d8; }
+  .login-opt.mail{ background:linear-gradient(#3a8cff,#1756c9); color:#fff; box-shadow:0 4px 0 #0c3a8f; }
+  .login-opt svg{ width:28px; height:28px; }
+  .g-mark{ font-size:26px; font-weight:900; color:#4285f4; }
+  .login-or{ display:flex; align-items:center; gap:10px; color:#9fb4ff; font-weight:800; text-transform:uppercase; font-size:13px; }
+  .login-or::before, .login-or::after{ content:""; flex:1; height:1px; background:rgba(160,180,255,.45); }
+  .login-signup{ margin:0; font-size:15px; }
+  .link-btn{ background:none; border:0; padding:0; font:inherit; font-weight:800; color:#ffd24a; text-decoration:underline; cursor:pointer; }
+  .login-note{ margin:0; font-size:13px; color:#c9d4ff; opacity:.85; }
+  .login-note.flash{ color:#ffd24a; opacity:1; }
   .vs-divider{ position:fixed; top:0; bottom:0; left:50%; width:0; border-left:2px dashed var(--accent); opacity:.6; pointer-events:none; z-index:4; }
   .vs-divider[hidden]{ display:none; }
   .goal-note{ margin:-2px 2px 8px; font-size:12.5px; color:var(--muted); }
@@ -690,79 +757,125 @@
 </style>
 </head>
 <body>
+<section class="title-screen" id="titleScreen">
+  <div class="title-top">
+    <div class="lang-flags">
+      <button class="flag-btn" type="button" data-lang="cs" aria-label="Čeština"><img data-img="flag-cz.png" alt="CZ"></button>
+      <button class="flag-btn" type="button" data-lang="en" aria-label="English"><img data-img="flag-en.png" alt="EN"></button>
+    </div>
+    <button class="big-btn blue small login-btn" type="button" id="loginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span data-i18n="login">Přihlásit</span></button>
+  </div>
+  <div class="title-logo">
+    <img data-img="logo.png" alt="Cornix" data-fallback="logoText">
+    <div class="title-logo-text" id="logoText" hidden>Corn<span>ix</span></div>
+  </div>
+  <div class="title-menu" id="titleMain">
+    <button class="big-btn gold" type="button" id="playBtn"><span data-i18n="play">Hrát</span></button>
+    <button class="big-btn blue" type="button" id="howtoBtn"><span data-i18n="howto">Pravidla</span></button>
+  </div>
+  <div class="title-menu" id="titleModes" hidden>
+    <p class="title-sub" data-i18n="choose">Vyber režim hry</p>
+    <button class="big-btn blue mode" type="button" id="offlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span class="mode-txt"><b>Offline</b><small data-i18n="offline_sub">Dva hráči, střídají se</small></span></button>
+    <button class="big-btn purple mode" type="button" id="duelBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3"/></svg><span class="mode-txt"><b>Duel match</b><small data-i18n="duel_sub">Dva hráči najednou, kdo dřív</small></span></button>
+    <button class="big-btn green mode is-soon" type="button" id="onlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="9" r="3" fill="currentColor"/><path d="M1.5 20c.6-3.8 3.3-5.8 7-5.8s6.4 2 7 5.8zM14 14.4c3.9-.6 7.4 1.2 8.3 5.6h-5.1c-.4-2.4-1.5-4.3-3.2-5.6z" fill="currentColor"/></svg><span class="mode-txt"><b>Online</b><small data-i18n="online_sub">Hra přes internet</small></span><em class="soon-badge" data-i18n="soon">Brzy</em></button>
+    <p class="title-note" id="titleNote" aria-live="polite"></p>
+    <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
+  </div>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.35</span></p>
+</section>
+
+<section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <button class="login-x" type="button" id="closeLogin" aria-label="Zavřít" data-i18n-aria="close">✕</button>
+    <h2 id="loginTitle" data-i18n="login_title">Přihlášení</h2>
+    <button class="login-opt google" type="button" data-soon><span class="g-mark" aria-hidden="true">G</span><span data-i18n="g_login">Přihlásit se přes Google</span></button>
+    <div class="login-or"><span data-i18n="or">nebo</span></div>
+    <button class="login-opt mail" type="button" data-soon><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg><span data-i18n="e_login">Přihlásit se e-mailem</span></button>
+    <p class="login-signup"><span data-i18n="no_acc">Nemáte účet?</span> <button type="button" class="link-btn" data-soon data-i18n="signup">Zaregistrovat se</button></p>
+    <p class="login-note" id="loginNote" data-i18n="login_note">Přihlášení připravujeme. Bude potřeba pro online hru.</p>
+  </div>
+</section>
+
 <div class="wrap">
   <header>
     <h1>Corn<span class="accent">ix</span></h1>
     <div class="head-tools">
+      <button class="icon-btn home-btn" id="homeBtn" type="button" aria-label="Hlavní menu" title="Hlavní menu" data-i18n-aria="mainmenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button>
       <button class="icon-btn" id="fullBtn" type="button" aria-label="Celá obrazovka" title="Celá obrazovka"><svg id="fullIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Nastavení" aria-expanded="false" aria-controls="settings" title="Nastavení"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="Nastavení" aria-expanded="false" aria-controls="settings" title="Nastavení" data-i18n-aria="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
   </header>
 
   <section class="settings" id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="settings-card">
     <div class="settings-head">
-      <h2 id="settingsTitle">Nastavení</h2>
-      <button class="icon-btn" id="closeSettings" type="button" aria-label="Zavřít nastavení" title="Zavřít">✕</button>
+      <h2 id="settingsTitle" data-i18n="settings">Nastavení</h2>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close">✕</button>
     </div>
-    <p class="label">Grafický styl</p>
+    <p class="label" data-i18n="lbl_lang">Jazyk</p>
+    <div class="limit-switch" role="group" aria-label="Jazyk">
+      <button class="theme-btn" type="button" data-lang="cs" aria-pressed="false">Čeština</button>
+      <button class="theme-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+    <p class="label" data-i18n="lbl_theme">Grafický styl</p>
     <nav class="theme-switch" aria-label="Grafický styl">
     <button class="theme-btn active" type="button" data-theme-btn="dark" aria-pressed="true">
       <span class="swatches" aria-hidden="true"><i style="background:#0d1633"></i><i style="background:#3d8bfd"></i><i style="background:#f7ecd7"></i></span>
-      Tmavý
+      <span data-i18n="th_dark">Tmavý</span>
     </button>
     <button class="theme-btn" type="button" data-theme-btn="light" aria-pressed="false">
       <span class="swatches" aria-hidden="true"><i style="background:#eef4fd"></i><i style="background:#7dd3c0"></i><i style="background:#ffb7c5"></i></span>
-      Světlý
+      <span data-i18n="th_light">Světlý</span>
     </button>
     <button class="theme-btn" type="button" data-theme-btn="retro" aria-pressed="false">
       <span class="swatches" aria-hidden="true"><i style="background:#000"></i><i style="background:#00e5ff"></i><i style="background:#ff2fd6"></i></span>
-      Retro Atari
+      <span data-i18n="th_retro">Retro Atari</span>
     </button>
     <button class="theme-btn" type="button" data-theme-btn="wood" aria-pressed="false">
       <span class="swatches" aria-hidden="true"><i style="background:#8a5a33"></i><i style="background:#f7ecd7"></i><i style="background:#c4502e"></i></span>
-      Dřevěná deskovka
+      <span data-i18n="th_wood">Dřevěná deskovka</span>
     </button>
     </nav>
-    <p class="label">Hra a zvuk</p>
+    <p class="label" data-i18n="lbl_gamesound">Hra a zvuk</p>
     <div class="controls">
-      <button class="btn" id="newBtn" type="button">Nová hra</button>
+      <button class="btn" id="newBtn" type="button" data-i18n="newgame">Nová hra</button>
       <button class="btn icon" id="soundBtn" type="button" aria-label="Vypnout zvuk" aria-pressed="true">♪</button>
     </div>
-    <p class="label">Čas na tah</p>
+    <p class="label" data-i18n="lbl_time">Čas na tah</p>
     <div class="limit-switch" role="group" aria-label="Čas na tah">
-      <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true">Bez limitu</button>
+      <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true" data-i18n="nolimit">Bez limitu</button>
       <button class="theme-btn" type="button" data-limit="10" aria-pressed="false">10 s</button>
       <button class="theme-btn" type="button" data-limit="15" aria-pressed="false">15 s</button>
       <button class="theme-btn" type="button" data-limit="20" aria-pressed="false">20 s</button>
     </div>
-    <p class="label">Počet míst</p>
+    <p class="label" data-i18n="lbl_places">Počet míst</p>
     <div class="limit-switch" role="group" aria-label="Počet míst">
-      <button class="theme-btn" type="button" data-places="8" aria-pressed="false">8 míst</button>
-      <button class="theme-btn" type="button" data-places="10" aria-pressed="false">10 míst</button>
-      <button class="theme-btn" type="button" data-places="12" aria-pressed="false">12 míst</button>
-      <button class="theme-btn active" type="button" data-places="14" aria-pressed="true">14 míst</button>
+      <button class="theme-btn" type="button" data-places="8" aria-pressed="false" data-i18n="places_n" data-n="8">8 míst</button>
+      <button class="theme-btn" type="button" data-places="10" aria-pressed="false" data-i18n="places_n" data-n="10">10 míst</button>
+      <button class="theme-btn" type="button" data-places="12" aria-pressed="false" data-i18n="places_n" data-n="12">12 míst</button>
+      <button class="theme-btn active" type="button" data-places="14" aria-pressed="true" data-i18n="places_n" data-n="14">14 míst</button>
     </div>
-    <p class="label">Konec hry</p>
+    <p class="label" data-i18n="lbl_end">Konec hry</p>
     <div class="limit-switch" role="group" aria-label="Konec hry">
-      <button class="theme-btn active" type="button" data-goal="0" aria-pressed="true">Podle míst</button>
-      <button class="theme-btn" type="button" data-goal="10" aria-pressed="false">10 bodů</button>
-      <button class="theme-btn" type="button" data-goal="15" aria-pressed="false">15 bodů</button>
-      <button class="theme-btn" type="button" data-goal="20" aria-pressed="false">20 bodů</button>
+      <button class="theme-btn active" type="button" data-goal="0" aria-pressed="true" data-i18n="by_places">Podle míst</button>
+      <button class="theme-btn" type="button" data-goal="10" aria-pressed="false" data-i18n="pts_n" data-n="10">10 bodů</button>
+      <button class="theme-btn" type="button" data-goal="15" aria-pressed="false" data-i18n="pts_n" data-n="15">15 bodů</button>
+      <button class="theme-btn" type="button" data-goal="20" aria-pressed="false" data-i18n="pts_n" data-n="20">20 bodů</button>
     </div>
-    <p class="goal-note" id="goalNote" hidden>Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.</p>
-    <p class="label">Vs mód</p>
+    <p class="goal-note" id="goalNote" hidden data-i18n="goal_note">Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.</p>
+    <p class="label" data-i18n="lbl_vs">Duel match</p>
     <div class="limit-switch" role="group" aria-label="Vs mód">
-      <button class="theme-btn active" type="button" data-vs="0" aria-pressed="true">Vypnuto</button>
-      <button class="theme-btn" type="button" data-vs="1" aria-pressed="false">Zapnuto</button>
+      <button class="theme-btn active" type="button" data-vs="0" aria-pressed="true" data-i18n="off">Vypnuto</button>
+      <button class="theme-btn" type="button" data-vs="1" aria-pressed="false" data-i18n="on">Zapnuto</button>
     </div>
-    <p class="label">Změna polí po tahu</p>
+    <p class="label" data-i18n="lbl_shuffle">Změna polí po tahu</p>
     <div class="limit-switch" role="group" aria-label="Změna polí po tahu">
-      <button class="theme-btn active" type="button" data-shuffle="0" aria-pressed="true">Vypnuto</button>
-      <button class="theme-btn" type="button" data-shuffle="1" aria-pressed="false">Zapnuto</button>
+      <button class="theme-btn active" type="button" data-shuffle="0" aria-pressed="true" data-i18n="off">Vypnuto</button>
+      <button class="theme-btn" type="button" data-shuffle="1" aria-pressed="false" data-i18n="on">Zapnuto</button>
     </div>
     <div class="settings-rules">
-      <button class="btn" id="rulesBtn" type="button" aria-haspopup="dialog" aria-controls="rulesModal">Pravidla</button>
+      <button class="btn" id="rulesBtn" type="button" aria-haspopup="dialog" aria-controls="rulesModal" data-i18n="rules">Pravidla</button>
+      <button class="btn" id="menuBtn" type="button" data-i18n="mainmenu">Hlavní menu</button>
     </div>
     </div>
   </section>
@@ -777,7 +890,7 @@
   <div class="scorebar">
     <div class="player p1 active" id="panel1">
       <span class="turn-tag">Na tahu</span>
-      <div class="who"><span class="dot"></span>Hráč 1</div>
+      <div class="who"><span class="dot"></span><span data-i18n="player" data-n="1">Hráč 1</span></div>
       <div class="pts"><span id="score1">0</span><small id="unit1">bodů</small></div>
     </div>
     <div class="remaining">
@@ -788,7 +901,7 @@
     </div>
     <div class="player p2" id="panel2">
       <span class="turn-tag">Na tahu</span>
-      <div class="who"><span class="dot"></span>Hráč 2</div>
+      <div class="who"><span class="dot"></span><span data-i18n="player" data-n="2">Hráč 2</span></div>
       <div class="pts"><span id="score2">0</span><small id="unit2">bodů</small></div>
     </div>
   </div>
@@ -806,7 +919,7 @@
         <div class="trophy" id="trophy">★</div>
         <h2 id="endTitle">Konec hry</h2>
         <p id="endText"></p>
-        <button class="btn gold" id="againBtn" type="button">Hrát znovu</button>
+        <button class="btn gold" id="againBtn" type="button" data-i18n="again">Hrát znovu</button>
       </div>
     </div>
   </div>
@@ -815,7 +928,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p>Navštivte naši stránku <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.34</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.35</span></p>
   </footer>
 
 </div>
@@ -823,26 +936,110 @@
 <section class="rules-modal" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
   <div class="rules-card">
     <div class="settings-head">
-      <h2 id="rulesTitle">Pravidla</h2>
-      <button class="icon-btn" id="closeRules" type="button" aria-label="Zavřít pravidla" title="Zavřít">✕</button>
+      <h2 id="rulesTitle" data-i18n="rules">Pravidla</h2>
+      <button class="icon-btn" id="closeRules" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close">✕</button>
     </div>
     <section class="rules">
-    
-    <p>Hráči se střídají. Vyber dílek z nabídky, otoč ho tak, aby všechny čtyři rohy
-    seděly s barvami kamenů kolem prázdného místa, a klikni na to místo.
-    Správné položení dává <b>+1 bod</b>, chybné <b>−1 bod</b> a dílek se vrací do nabídky.
-    Tah v obou případech přechází na soupeře. V nabídce je i několik falešných dílků,
-    které nepasují nikam. Hra končí zaplněním všech míst, nebo když některý hráč dosáhne zvoleného cíle bodů. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus +2 body. Vyhrává hráč s více body.</p>
+    <div data-i18n="rules_html"></div>
     <div class="legend" id="legend"></div>
       </section>
   </div>
 </section>
 
 <div class="vs-divider" id="vsDivider" hidden></div>
-<div class="rotate-msg" id="rotateMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱↻</div><div>Otočte telefon na výšku</div></div>
+<div class="rotate-msg" id="rotateMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱↻</div><div data-i18n="rotate">Otočte telefon na výšku</div></div>
 <script>
 (function(){
   "use strict";
+  /* ---------- jazyky ---------- */
+  var STR = {
+    cs: {
+      settings:"Nastavení", close:"Zavřít", lbl_theme:"Grafický styl", th_dark:"Tmavý", th_light:"Světlý", th_retro:"Retro Atari", th_wood:"Dřevěná deskovka",
+      lbl_gamesound:"Hra a zvuk", newgame:"Nová hra", lbl_time:"Čas na tah", nolimit:"Bez limitu", lbl_places:"Počet míst", places_n:"{n} míst",
+      lbl_end:"Konec hry", by_places:"Podle míst", pts_n:"{n} bodů",
+      goal_note:"Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.",
+      lbl_vs:"Duel match", off:"Vypnuto", on:"Zapnuto", lbl_shuffle:"Změna polí po tahu", rules:"Pravidla", lbl_lang:"Jazyk", mainmenu:"Hlavní menu",
+      player:"Hráč {n}", turn:"Na tahu", left:"Levá strana", right:"Pravá strana",
+      rem_places:"volných<br>míst", rem_goal:"cíl<br>bodů", rem_vs:"duel",
+      endgame:"Konec hry", again:"Hrát znovu", draw:"Remíza!", draw_text:"Oba hráči mají <b>{s}</b>.", wins:"Vyhrává Hráč {n}!",
+      final:"Konečné skóre <b>{a} : {b}</b>.", st_end:"<b>Konec hry.</b> {t} Skóre {a} : {b}.",
+      st_start:"<b>Hráč 1 začíná.</b> Vyber dílek z nabídky a klikni na prázdné místo.",
+      st_turn:"<b>Hráč {n}</b> je na tahu. Vyber dílek z nabídky a klikni na prázdné místo.",
+      st_picked:"<b>Hráč {n}</b> vybral dílek. Ťuknutím na něj ho otočíš, pak klikni na prázdné místo.",
+      st_pickside:"<b>Hráč {n}</b>, nejdřív vyber dílek na své straně.",
+      st_pickfirst:"<b>Hráč {n}</b>, nejdřív vyber dílek z nabídky pod deskou.",
+      st_good_vs:'<span class="good">Správně! +1 bod</span> pro hráče {n}.',
+      st_bad_vs:'<span class="bad">To nesedí. −1 bod</span> pro hráče {n}.',
+      st_good:'<span class="good">Správně! +1 bod</span> pro hráče {n}. Na tahu je <b>Hráč {t}</b>.{bonus}',
+      st_bad:'<span class="bad">To nesedí. −1 bod</span> pro hráče {n}, dílek se vrací do nabídky. Na tahu je <b>Hráč {t}</b>.',
+      bonus:" <b>Oblast dokončena: +2 body.</b>",
+      st_timeout:'<span class="bad">Čas vypršel.</span> Na tahu je <b>Hráč {t}</b>.',
+      st_vs:"<b>Duel:</b> oba hrají najednou se stejnými dílky. Kdo dřív správně položí, získá bod.",
+      mute:"Vypnout zvuk", unmute:"Zapnout zvuk", full:"Celá obrazovka", shrink:"Zmenšit",
+      a_empty:"Prázdné místo, rohy: {c}", a_filled:"Zaplněno hráčem {n}", a_used:"Použitý dílek", a_tile:"Dílek, rohy: {c}",
+      a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
+      col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
+      rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
+      offline_sub:"Dva hráči, střídají se", duel_sub:"Dva hráči najednou, kdo dřív", online_sub:"Hra přes internet", soon:"Brzy",
+      online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
+      login_title:"Přihlášení", g_login:"Přihlásit se přes Google", or:"nebo", e_login:"Přihlásit se e-mailem",
+      no_acc:"Nemáte účet?", signup:"Zaregistrovat se", login_note:"Přihlášení připravujeme. Bude potřeba pro online hru.",
+      rules_html:'<p><b>Cíl:</b> doplň prázdná místa na desce dílky. Každý dílek má čtyři barevné rohy a pasuje jen tam, kde všechny čtyři rohy sedí s barvami kamenů kolem prázdného místa.</p>'+
+        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>, chybný <b>−1 bod</b> a dílek zůstane v nabídce. Některé dílky jsou falešné a nepasují nikam.</p>'+
+        '<p><b>Offline:</b> hráči se střídají. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus <b>+2 body</b>.</p>'+
+        '<p><b>Duel match:</b> oba hrají najednou, každý na své desce se stejnými dílky. Kdo dřív správně položí, získá bod a oba dostanou novou nabídku.</p>'+
+        '<p><b>Konec:</b> po zaplnění všech míst, nebo když někdo dosáhne zvoleného cíle bodů. Vyhrává hráč s více body.</p>'
+    },
+    en: {
+      settings:"Settings", close:"Close", lbl_theme:"Visual style", th_dark:"Dark", th_light:"Light", th_retro:"Retro Atari", th_wood:"Wooden board",
+      lbl_gamesound:"Game and sound", newgame:"New game", lbl_time:"Time per move", nolimit:"No limit", lbl_places:"Number of places", places_n:"{n} places",
+      lbl_end:"End of game", by_places:"By places", pts_n:"{n} points",
+      goal_note:"In points mode, a new empty place appears at random after every correct placement.",
+      lbl_vs:"Duel match", off:"Off", on:"On", lbl_shuffle:"Change places after a move", rules:"How to play", lbl_lang:"Language", mainmenu:"Main menu",
+      player:"Player {n}", turn:"Your turn", left:"Left side", right:"Right side",
+      rem_places:"places<br>left", rem_goal:"point<br>goal", rem_vs:"duel",
+      endgame:"Game over", again:"Play again", draw:"Draw!", draw_text:"Both players have <b>{s}</b>.", wins:"Player {n} wins!",
+      final:"Final score <b>{a} : {b}</b>.", st_end:"<b>Game over.</b> {t} Score {a} : {b}.",
+      st_start:"<b>Player 1 starts.</b> Pick a tile from the offer and tap an empty place.",
+      st_turn:"<b>Player {n}</b> to move. Pick a tile from the offer and tap an empty place.",
+      st_picked:"<b>Player {n}</b> picked a tile. Tap it to rotate, then tap an empty place.",
+      st_pickside:"<b>Player {n}</b>, pick a tile on your side first.",
+      st_pickfirst:"<b>Player {n}</b>, pick a tile from the offer below the board first.",
+      st_good_vs:'<span class="good">Correct! +1 point</span> for player {n}.',
+      st_bad_vs:'<span class="bad">That does not fit. −1 point</span> for player {n}.',
+      st_good:'<span class="good">Correct! +1 point</span> for player {n}. <b>Player {t}</b> to move.{bonus}',
+      st_bad:'<span class="bad">That does not fit. −1 point</span> for player {n}, the tile goes back to the offer. <b>Player {t}</b> to move.',
+      bonus:" <b>Area completed: +2 points.</b>",
+      st_timeout:'<span class="bad">Time is up.</span> <b>Player {t}</b> to move.',
+      st_vs:"<b>Duel:</b> both play at once with the same tiles. The first correct placement scores.",
+      mute:"Mute", unmute:"Unmute", full:"Full screen", shrink:"Exit full screen",
+      a_empty:"Empty place, corners: {c}", a_filled:"Filled by player {n}", a_used:"Used tile", a_tile:"Tile, corners: {c}",
+      a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
+      col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
+      rotate:"Please turn your phone upright", visit:"Visit our website",
+      play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
+      offline_sub:"Two players, taking turns", duel_sub:"Two players at once, fastest wins", online_sub:"Play over the internet", soon:"Soon",
+      online_soon:"Online play is coming soon. Try offline or duel for now.",
+      login_title:"Login", g_login:"Sign in with Google", or:"or", e_login:"Sign in with e-mail",
+      no_acc:"No account?", signup:"Sign up", login_note:"Sign-in is coming soon. It will be needed for online play.",
+      rules_html:'<p><b>Goal:</b> fill the empty places on the board with tiles. Every tile has four coloured corners and fits only where all four corners match the colours of the stones around the empty place.</p>'+
+        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>, a wrong one <b>−1 point</b> and the tile stays in the offer. Some tiles are fake and fit nowhere.</p>'+
+        '<p><b>Offline:</b> players take turns. Whoever completes a connected group of empty places gets a <b>+2 point</b> bonus.</p>'+
+        '<p><b>Duel match:</b> both play at once, each on their own board with the same tiles. The first correct placement scores and both get a new offer.</p>'+
+        '<p><b>End:</b> when all places are filled, or when someone reaches the chosen point goal. The player with more points wins.</p>'
+    }
+  };
+  var LANG = (function(){
+    try{ var v = localStorage.getItem("cornix-lang"); if(v==="cs"||v==="en") return v; }catch(e){}
+    var n = (navigator.language||"cs").toLowerCase();
+    return (n.indexOf("cs")===0 || n.indexOf("sk")===0) ? "cs" : "en";
+  })();
+  function T(k, p){
+    var s = (STR[LANG] && STR[LANG][k]) || STR.cs[k] || k;
+    if(p) Object.keys(p).forEach(function(x){ s = s.split("{"+x+"}").join(p[x]); });
+    return s;
+  }
   var COLORS = [
     { name:"červená",   sym:"●", hex:"#e63946" },
     { name:"zelená",    sym:"▲", hex:"#5aa832" },
@@ -1071,7 +1268,7 @@
     return '<span class="stone c'+colorIdx+(cls?" "+cls:"")+'"><span class="sym">'+COLORS[colorIdx].sym+'</span></span>';
   }
   function cornersLabel(corners){
-    return corners.map(function(c){ return COLORS[c].name; }).join(", ");
+    return corners.map(function(c){ return T("col"+c); }).join(", ");
   }
 
   function mirrorShown(){
@@ -1085,7 +1282,7 @@
       el = document.createElement("button");
       el.type = "button";
       el.className = "cell empty";
-      el.setAttribute("aria-label", "Prázdné místo, rohy: " + cornersLabel(cell.pattern));
+      el.setAttribute("aria-label", T("a_empty",{c:cornersLabel(cell.pattern)}));
       el.innerHTML = '<span class="plus">+</span><span class="ghost"></span>';
       el.addEventListener("click", function(e){ place(i, el, e, boardNo); });
     } else if(cell.empty){
@@ -1093,7 +1290,7 @@
       el.className = "cell placed";
       el.style.setProperty("--placed-by", playerHex(cell.placedBy));
       el.innerHTML = '<span class="badge">✓</span>';
-      el.setAttribute("aria-label", "Zaplněno hráčem " + (cell.placedBy+1));
+      el.setAttribute("aria-label", T("a_filled",{n:cell.placedBy+1}));
     } else {
       el = document.createElement("div");
       el.className = "cell filled";
@@ -1151,13 +1348,12 @@
     if(tile.used){
       el.className = "tile used";
       el.disabled = true;
-      el.setAttribute("aria-label", "Použitý dílek");
+      el.setAttribute("aria-label", T("a_used"));
       return el;
     }
     el.className = "tile" + (isSel ? " selected" : "");
     if(fresh){ el.classList.add("fresh"); el.style.animationDelay = (i*40)+"ms"; }
-    el.setAttribute("aria-label", "Dílek, rohy: " + cornersLabel(rotated(tile.corners, rot)) +
-      (isSel ? ". Vybraný, ťuknutím otočíš." : ". Ťuknutím vybereš."));
+    el.setAttribute("aria-label", T("a_tile",{c:cornersLabel(rotated(tile.corners, rot))}) + (isSel ? T("a_sel") : T("a_pick")));
     el.innerHTML = '<span class="inner" style="transform:rotate('+(rot*90)+'deg)">' +
       tile.corners.map(function(c,k){
         return '<span class="stone c'+c+' t'+k+'"><span class="sym" style="transform:rotate('+(-rot*90)+'deg)">'+COLORS[c].sym+'</span></span>';
@@ -1193,6 +1389,7 @@
 
   function pointsWord(n){
     var a = Math.abs(n);
+    if(LANG==="en") return a===1 ? "point" : "points";
     return a===1 ? "bod" : (a>=2 && a<=4 ? "body" : "bodů");
   }
   function renderScore(bumpPlayer){
@@ -1202,10 +1399,10 @@
     document.getElementById("unit2").textContent = pointsWord(scores[1]);
     if(goalPoints){
       document.getElementById("remaining").textContent = goalPoints;
-      document.getElementById("remLbl").innerHTML = "cíl<br>bodů";
+      document.getElementById("remLbl").innerHTML = T("rem_goal");
     } else {
       document.getElementById("remaining").textContent = cells.filter(function(c){ return c.empty && c.placedBy===null; }).length;
-      document.getElementById("remLbl").innerHTML = vsMode ? "1 proti<br>1" : "volných<br>míst";
+      document.getElementById("remLbl").innerHTML = vsMode ? T("rem_vs") : T("rem_places");
     }
     document.getElementById("remainingTop").textContent = document.getElementById("remaining").textContent;
     [1,2].forEach(function(n){
@@ -1221,7 +1418,7 @@
 
   function setStatus(html){ statusEl.innerHTML = "<span>" + html + "</span>"; }
   function turnPrompt(){
-    return "<b>Hráč "+(turn+1)+"</b> je na tahu. Vyber dílek z nabídky a klikni na prázdné místo.";
+    return T("st_turn",{n:turn+1});
   }
 
   /* ---------- zvuk ---------- */
@@ -1283,7 +1480,7 @@
       if(selP[side] === i){ t.rp[side] = (t.rp[side] + 1) % 4; sfx("rotate"); }
       else { selP[side] = i; sfx("select"); }
       renderOffer(); updateGhosts();
-      setStatus("<b>Hráč "+(side+1)+"</b> vybral dílek. Ťuknutím na něj ho otočíš, pak klikni na prázdné místo.");
+      setStatus(T("st_picked",{n:side+1}));
       return;
     }
     if(selected === i){
@@ -1292,7 +1489,7 @@
       selected = i;
       sfx("select");
       renderOffer(); updateGhosts();
-      setStatus("<b>Hráč "+(turn+1)+"</b> vybral dílek. Ťuknutím na něj ho otočíš, pak klikni na prázdné místo.");
+      setStatus(T("st_picked",{n:turn+1}));
     }
   }
   function rotateSelected(){
@@ -1331,7 +1528,7 @@
     }
     var idx = selP[side];
     if(idx === null){
-      setStatus("<b>Hráč "+(side+1)+"</b>, nejdřív vyber dílek na své straně.");
+      setStatus(T("st_pickside",{n:side+1}));
       tone(330,.1,0,"sine",.07);
       return;
     }
@@ -1354,14 +1551,14 @@
       var done = goalPoints ? scores[side] >= goalPoints : filled >= EMPTY_COUNT;
       if(done){ endGame(side, true); return; }
       renderScore(side);
-      setStatus('<span class="good">Správně! +1 bod</span> pro hráče '+(side+1)+'.');
+      setStatus(T("st_good_vs",{n:side+1}));
     } else {
       scores[side] -= 1;
       selP[side] = null;
       sfx("bad");
       el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
       renderOffer(); updateGhosts(); renderScore(side);
-      setStatus('<span class="bad">To nesedí. −1 bod</span> pro hráče '+(side+1)+'.');
+      setStatus(T("st_bad_vs",{n:side+1}));
     }
   }
 
@@ -1369,7 +1566,7 @@
     if(over) return;
     if(vsMode){ placeVs(cellIndex, el, e, boardNo); return; }
     if(selected===null){
-      setStatus("<b>Hráč "+(turn+1)+"</b>, nejdřív vyber dílek z nabídky pod deskou.");
+      setStatus(T("st_pickfirst",{n:turn+1}));
       tone(330,.1,0,"sine",.07);
       return;
     }
@@ -1390,7 +1587,7 @@
       var myCluster = cell.cluster;
       if(!goalPoints && cells.every(function(c){ return !c.empty || c.cluster!==myCluster || c.placedBy!==null; })){
         scores[me] += 2;
-        bonusNote = ' <b>Oblast dokončena: +2 body.</b>';
+        bonusNote = T("bonus");
       }
       sfx("good");
       renderBoard(); renderOffer();
@@ -1401,7 +1598,7 @@
       if(done){ endGame(me, true); return; }
       turn = 1 - turn;
       renderScore(me);
-      setStatus('<span class="good">Správně! +1 bod</span> pro hráče '+(me+1)+'. Na tahu je <b>Hráč '+(turn+1)+'</b>.'+bonusNote);
+      setStatus(T("st_good",{n:me+1, t:turn+1, bonus:bonusNote}));
     } else {
       scores[me] -= 1;
       /* chybný dílek zůstane na svém místě v nabídce, nic se nezamíchá */
@@ -1409,7 +1606,7 @@
       el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
       turn = 1 - turn;
       renderOffer(); updateGhosts(); renderScore(me);
-      setStatus('<span class="bad">To nesedí. −1 bod</span> pro hráče '+(me+1)+', dílek se vrací do nabídky. Na tahu je <b>Hráč '+(turn+1)+'</b>.');
+      setStatus(T("st_bad",{n:me+1, t:turn+1}));
     }
   }
 
@@ -1418,20 +1615,20 @@
     renderScore(lastPlayer);
     var title, text;
     if(scores[0] === scores[1]){
-      title = "Remíza!";
-      text = "Oba hráči mají <b>"+scores[0]+" "+pointsWord(scores[0])+"</b>.";
+      title = T("draw");
+      text = T("draw_text",{s:scores[0]+" "+pointsWord(scores[0])});
       document.getElementById("trophy").textContent = "✦";
       document.getElementById("trophy").style.color = "";
     } else {
       var w = scores[0] > scores[1] ? 0 : 1;
-      title = "Vyhrává Hráč " + (w+1) + "!";
-      text = "Konečné skóre <b>"+scores[0]+" : "+scores[1]+"</b>.";
+      title = T("wins",{n:w+1});
+      text = T("final",{a:scores[0], b:scores[1]});
       document.getElementById("trophy").textContent = "★";
       document.getElementById("trophy").style.color = playerHex(w);
     }
     document.getElementById("endTitle").textContent = title;
     document.getElementById("endText").innerHTML = text;
-    setStatus("<b>Konec hry.</b> " + title + " Skóre " + scores[0] + " : " + scores[1] + ".");
+    setStatus(T("st_end",{t:title, a:scores[0], b:scores[1]}));
     sfx("end");
     setTimeout(function(){ overlay.classList.add("show"); }, 650);
   }
@@ -1443,7 +1640,7 @@
     overlay.classList.remove("show");
     document.getElementById("trophy").style.color = "";
     renderBoard(); renderOffer(); renderScore(-1);
-    setStatus("<b>Hráč 1 začíná.</b> Vyber dílek z nabídky a klikni na prázdné místo.");
+    setStatus(T("st_start"));
   }
   document.getElementById("newBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
   document.getElementById("againBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
@@ -1452,13 +1649,16 @@
     soundOn = !soundOn;
     soundBtn.classList.toggle("off", !soundOn);
     soundBtn.setAttribute("aria-pressed", String(soundOn));
-    soundBtn.setAttribute("aria-label", soundOn ? "Vypnout zvuk" : "Zapnout zvuk");
+    soundBtn.setAttribute("aria-label", soundOn ? T("mute") : T("unmute"));
     if(soundOn) sfx("select");
   });
 
-  document.getElementById("legend").innerHTML = COLORS.map(function(c,i){
-    return '<span><span class="stone c'+i+'"><span class="sym">'+c.sym+'</span></span>'+c.name+'</span>';
-  }).join("");
+  function renderLegend(){
+    document.getElementById("legend").innerHTML = COLORS.map(function(c,i){
+      return '<span><span class="stone c'+i+'"><span class="sym">'+c.sym+'</span></span>'+T("col"+i)+'</span>';
+    }).join("");
+  }
+  renderLegend();
 
   /* ---------- časový limit na tah ---------- */
   function showTimer(){
@@ -1466,7 +1666,7 @@
       var tag=document.querySelector("#panel"+n+" .turn-tag");
       if(!tag) continue;
       var active = !over && turn===n-1;
-      tag.textContent = vsMode ? (n===1 ? "Levá strana" : "Pravá strana") : "Na tahu";
+      tag.textContent = vsMode ? (n===1 ? T("left") : T("right")) : T("turn");
     }
     var clock = document.getElementById("clock");
     if(clock) clock.textContent = (!over && timeLimit && timerId) ? turnLeft+" s" : "";
@@ -1495,7 +1695,7 @@
     turn = 1 - turn;
     sfx("bad");
     renderOffer(); updateGhosts(); renderScore(me);
-    setStatus('<span class="bad">Čas vypršel.</span> Na tahu je <b>Hráč '+(turn+1)+'</b>.');
+    setStatus(T("st_timeout",{t:turn+1}));
   }
   function syncTimer(){
     if(over || !timeLimit){ stopTimer(); return; }
@@ -1554,7 +1754,7 @@
       scheduleFit();
       newGame();
       if(vsMode && !isFull()) enterFull();
-      if(vsMode) setStatus("<b>1 proti 1:</b> oba hráči hrají najednou. Levá strana patří hráči 1, pravá hráči 2.");
+      if(vsMode) setStatus(T("st_vs"));
     });
   });
   document.querySelectorAll("[data-shuffle]").forEach(function(btn){
@@ -1605,8 +1805,8 @@
   function syncFull(){
     var on = isFull();
     fullPath.setAttribute("d", on ? SHRINK_D : EXPAND_D);
-    fullBtn.setAttribute("aria-label", on ? "Zmenšit" : "Celá obrazovka");
-    fullBtn.title = on ? "Zmenšit" : "Celá obrazovka";
+    fullBtn.setAttribute("aria-label", on ? T("shrink") : T("full"));
+    fullBtn.title = on ? T("shrink") : T("full");
   }
   function maximizeFallback(){
     document.documentElement.classList.add("maximized");
@@ -1682,6 +1882,111 @@
 
   newGame();
   scheduleFit();
+
+  /* ---------- obrázky z GitHubu (lokálně i online) ---------- */
+  var IMG_ABS = "https://flyerscze.github.io/ctyri-rohy/img/";
+  document.querySelectorAll("img[data-img]").forEach(function(im){
+    var name = im.getAttribute("data-img"), triedAbs = false;
+    im.addEventListener("error", function(){
+      if(!triedAbs){ triedAbs = true; im.src = IMG_ABS + name; return; }
+      var fb = im.getAttribute("data-fallback");
+      if(fb){ im.hidden = true; document.getElementById(fb).hidden = false; }
+    });
+    im.src = "img/" + name;
+  });
+
+  /* ---------- přepínání jazyka ---------- */
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      el.innerHTML = T(el.getAttribute("data-i18n"), { n: el.getAttribute("data-n") });
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var t = T(el.getAttribute("data-i18n-aria"));
+      el.setAttribute("aria-label", t); el.title = t;
+    });
+    document.querySelectorAll("[data-lang]").forEach(function(b){
+      var on = b.getAttribute("data-lang") === LANG;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    renderLegend();
+    syncFull();
+    soundBtn.setAttribute("aria-label", soundOn ? T("mute") : T("unmute"));
+    renderScore(-1);
+    renderBoard(); renderOffer();
+  }
+  function setLang(l){
+    LANG = l;
+    try{ localStorage.setItem("cornix-lang", l); }catch(e){}
+    applyLang();
+    sfx("select");
+  }
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+  });
+
+  /* ---------- titulní obrazovka a menu ---------- */
+  var titleEl = document.getElementById("titleScreen");
+  var titleMain = document.getElementById("titleMain");
+  var titleModes = document.getElementById("titleModes");
+  var titleNote = document.getElementById("titleNote");
+  function showTitle(){
+    titleEl.hidden = false;
+    titleMain.hidden = false; titleModes.hidden = true; titleNote.textContent = "";
+    document.documentElement.classList.add("on-title");
+  }
+  function hideTitle(){
+    titleEl.hidden = true;
+    document.documentElement.classList.remove("on-title");
+    scheduleFit();
+  }
+  document.getElementById("playBtn").addEventListener("click", function(){
+    sfx("select"); titleMain.hidden = true; titleModes.hidden = false; titleNote.textContent = "";
+  });
+  document.getElementById("backBtn").addEventListener("click", function(){
+    sfx("select"); titleModes.hidden = true; titleMain.hidden = false;
+  });
+  document.getElementById("howtoBtn").addEventListener("click", function(){ sfx("select"); setRules(true); });
+  document.getElementById("offlineBtn").addEventListener("click", function(){
+    document.querySelector('[data-vs="0"]').click();
+    hideTitle();
+    setStatus(T("st_start"));
+  });
+  document.getElementById("duelBtn").addEventListener("click", function(){
+    document.querySelector('[data-vs="1"]').click();
+    hideTitle();
+  });
+  document.getElementById("onlineBtn").addEventListener("click", function(){
+    tone(330,.1,0,"sine",.07);
+    titleNote.textContent = T("online_soon");
+  });
+  document.getElementById("homeBtn").addEventListener("click", function(){ sfx("select"); showTitle(); });
+  document.getElementById("menuBtn").addEventListener("click", function(){ setSettings(false); showTitle(); });
+
+  /* přihlášení: zatím jen náhled */
+  var loginEl = document.getElementById("loginModal");
+  function setLogin(open){
+    loginEl.hidden = !open;
+    document.getElementById("loginNote").classList.remove("flash");
+    if(open) document.getElementById("closeLogin").focus();
+  }
+  document.getElementById("loginBtn").addEventListener("click", function(){ sfx("select"); setLogin(true); });
+  document.getElementById("closeLogin").addEventListener("click", function(){ setLogin(false); });
+  loginEl.addEventListener("click", function(e){ if(e.target===loginEl) setLogin(false); });
+  loginEl.querySelectorAll("[data-soon]").forEach(function(b){
+    b.addEventListener("click", function(){
+      tone(330,.1,0,"sine",.07);
+      var n = document.getElementById("loginNote");
+      n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key==="Escape" && !loginEl.hidden) setLogin(false);
+  });
+
+  applyLang();
+  showTitle();
 })();
 </script>
 </body>
