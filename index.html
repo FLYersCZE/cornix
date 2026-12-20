@@ -444,6 +444,36 @@
   html, body, *{ scrollbar-width:none; -ms-overflow-style:none; }
   *::-webkit-scrollbar{ display:none; width:0; height:0; }
   /* solo */
+  /* online: účet a žebříček */
+  .title-top-right{ display:flex; align-items:center; gap:8px; }
+  .trophy-btn{ width:40px; height:36px; padding:0; border:0; background:none; cursor:pointer; }
+  .trophy-btn img{ width:100%; height:100%; object-fit:contain; display:block; }
+  .trophy-btn .tb-fallback{ font-size:24px; }
+  #authOut, #authIn{ display:flex; flex-direction:column; gap:12px; }
+  #authOut[hidden], #authIn[hidden]{ display:none; }
+  .login-card .login-signup{ margin:0; }
+  .auth-form{ display:flex; flex-direction:column; gap:10px; margin:0; }
+  .auth-in{ min-height:46px; padding:8px 14px; border-radius:14px; border:2px solid rgba(160,190,255,.5); background:rgba(5,10,40,.55); color:#fff; font:inherit; font-size:16px; }
+  .auth-in::placeholder{ color:#9fb0d8; }
+  .auth-in[hidden], .captcha-box[hidden]{ display:none; }
+  .captcha-box{ display:flex; justify-content:center; min-height:65px; }
+  .login-who{ margin:0; font-size:16px; }
+  .login-who b{ color:#ffd24a; }
+  .login-note.err{ color:#ff8a80; opacity:1; }
+  .login-note.ok{ color:#9df59a; opacity:1; }
+  .lb-tabs{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .lb-tab, .lb-pl{ border:2px solid rgba(160,190,255,.45); background:rgba(5,10,40,.5); color:#fff; font:inherit; font-weight:800; font-size:13px; padding:6px 10px; border-radius:999px; cursor:pointer; }
+  .lb-tab.active, .lb-pl.active{ border-color:#ffd24a; color:#ffd24a; }
+  .lb-places{ display:flex; gap:6px; justify-content:center; }
+  .lb-places[hidden]{ display:none; }
+  .lb-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; text-align:left; min-height:120px; }
+  .lb-list li{ display:grid; grid-template-columns:30px 1fr auto; gap:8px; align-items:center; padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.06); font-size:15px; }
+  .lb-list li.me{ background:rgba(255,210,74,.18); outline:1px solid rgba(255,210,74,.6); }
+  .lb-list li b{ color:#ffd24a; text-align:right; font-variant-numeric:tabular-nums; }
+  .lb-list li span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lb-list .lb-empty{ display:block; text-align:center; opacity:.8; background:none; }
+  .lb-me{ margin:0; font-size:14px; font-weight:800; color:#ffd24a; min-height:1.2em; }
+  .end-online{ display:block; margin:6px 0 0; font-size:.9em; opacity:.9; }
   .solo-bar{ display:none; }
   html.solo-on .solo-bar{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:10px; margin-bottom:6px; }
   html.solo-on .scorebar{ display:none; }
@@ -829,7 +859,10 @@
       <button class="flag-btn" type="button" data-lang="cs" aria-label="Čeština"><img data-img="flag-cz.png" alt="CZ"></button>
       <button class="flag-btn" type="button" data-lang="en" aria-label="English"><img data-img="flag-en.png" alt="EN"></button>
     </div>
+    <div class="title-top-right">
+    <button class="trophy-btn" type="button" id="trophyBtn" aria-label="Žebříček" data-i18n-aria="lb_title"><img data-img="icon-trophy.png" alt="🏆"></button>
     <button class="big-btn blue small login-btn" type="button" id="loginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span data-i18n="login">Přihlásit</span></button>
+    </div>
   </div>
   <div class="title-logo">
     <img data-img="logo.png" alt="Cornix" data-fallback="logoText">
@@ -856,18 +889,53 @@
     <p class="title-note" id="soloNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.72</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.73</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-card">
     <button class="login-x" type="button" id="closeLogin" aria-label="Zavřít" data-i18n-aria="close">✕</button>
     <h2 id="loginTitle" data-i18n="login_title">Přihlášení</h2>
-    <button class="login-opt google" type="button" data-soon><span class="g-mark" aria-hidden="true">G</span><span data-i18n="g_login">Přihlásit se přes Google</span></button>
-    <div class="login-or"><span data-i18n="or">nebo</span></div>
-    <button class="login-opt mail" type="button" data-soon><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg><span data-i18n="e_login">Přihlásit se e-mailem</span></button>
-    <p class="login-signup"><span data-i18n="no_acc">Nemáte účet?</span> <button type="button" class="link-btn" data-soon data-i18n="signup">Zaregistrovat se</button></p>
-    <p class="login-note" id="loginNote" data-i18n="login_note">Přihlášení připravujeme. Bude potřeba pro online hru.</p>
+    <div id="authOut">
+      <button class="login-opt google" type="button" id="googleBtn"><span class="g-mark" aria-hidden="true">G</span><span data-i18n="g_login">Přihlásit se přes Google</span></button>
+      <div class="login-or"><span data-i18n="or">nebo</span></div>
+      <form class="auth-form" id="authForm" novalidate>
+        <input class="auth-in" id="authNick" type="text" autocomplete="nickname" maxlength="20" data-i18n-ph="ph_nick" placeholder="Přezdívka" hidden>
+        <input class="auth-in" id="authEmail" type="email" autocomplete="email" data-i18n-ph="ph_email" placeholder="E-mail">
+        <input class="auth-in" id="authPass" type="password" autocomplete="current-password" data-i18n-ph="ph_pass" placeholder="Heslo">
+        <div class="captcha-box" id="captchaBox" hidden></div>
+        <button class="login-opt mail" type="submit" id="authSubmit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5l8.5 7 8.5-7"/></svg><span id="authSubmitTxt" data-i18n="e_login">Přihlásit se e-mailem</span></button>
+      </form>
+      <p class="login-signup"><span id="authSwitchLbl" data-i18n="no_acc">Nemáte účet?</span> <button type="button" class="link-btn" id="authSwitch" data-i18n="signup">Zaregistrovat se</button></p>
+      <p class="login-signup"><button type="button" class="link-btn" id="authForgot" data-i18n="forgot">Zapomenuté heslo</button></p>
+      <p class="login-note" data-i18n="shared_acc">Účet je společný s hrou CHAINIQ.</p>
+    </div>
+    <div id="authIn" hidden>
+      <p class="login-who"><span data-i18n="signed_as">Přihlášen jako</span> <b id="authWho">–</b></p>
+      <form class="auth-form" id="nickForm" novalidate>
+        <input class="auth-in" id="nickIn" type="text" maxlength="20" data-i18n-ph="ph_nick" placeholder="Přezdívka">
+        <button class="login-opt mail" type="submit" data-i18n="save_nick">Uložit přezdívku</button>
+      </form>
+      <button class="login-opt google" type="button" id="logoutBtn" data-i18n="logout">Odhlásit se</button>
+    </div>
+    <p class="login-note" id="loginNote" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="login-modal lb-modal" id="lbModal" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="login-card">
+    <button class="login-x" type="button" id="closeLb" aria-label="Zavřít" data-i18n-aria="close">✕</button>
+    <h2 id="lbTitle" data-i18n="lb_title">Žebříček</h2>
+    <div class="lb-tabs" role="tablist">
+      <button type="button" class="lb-tab" data-lb="time" data-i18n="m_time">Na čas</button>
+      <button type="button" class="lb-tab" data-lb="arcade" data-i18n="m_arcade">Arkáda</button>
+      <button type="button" class="lb-tab" data-lb="daily" data-i18n="m_daily">Denní hádanka</button>
+    </div>
+    <div class="lb-places" id="lbPlaces">
+      <button type="button" class="lb-pl" data-lbp="8">8</button><button type="button" class="lb-pl" data-lbp="10">10</button><button type="button" class="lb-pl" data-lbp="12">12</button><button type="button" class="lb-pl" data-lbp="14">14</button>
+    </div>
+    <ol class="lb-list" id="lbList"></ol>
+    <p class="lb-me" id="lbMe"></p>
   </div>
 </section>
 
@@ -1012,7 +1080,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.72</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.73</span></p>
   </footer>
 
 </div>
@@ -1082,6 +1150,17 @@
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
       desktop_mode:"Vypněte v prohlížeči Verzi pro počítač",
+      lb_title:"Žebříček", lb_empty:"Zatím tu nikdo není. Buď první!", lb_me:"Tvoje pořadí: {r}. z {n}", lb_none:"V tomto žebříčku zatím nemáš výsledek.",
+      lb_login:"Přihlas se a tvé výsledky se zapíšou do světového žebříčku.", lb_fail:"Výsledek se nepodařilo zapsat do žebříčku.",
+      account:"Můj účet", signed_as:"Přihlášen jako", save_nick:"Uložit přezdívku", logout:"Odhlásit se", saved:"Uloženo.",
+      do_register:"Zaregistrovat se", do_login:"Přihlásit se", have_acc:"Už máte účet?", forgot:"Zapomenuté heslo",
+      shared_acc:"Účet je společný s hrou CHAINIQ.", ph_nick:"Přezdívka", ph_email:"E-mail", ph_pass:"Heslo", wait:"Načítám…",
+      check_mail:"Účet je vytvořený. Potvrďte registraci odkazem v e-mailu a pak se přihlaste.", reset_sent:"Pokud účet existuje, poslali jsme odkaz na obnovu hesla.",
+      e_badlogin:"Špatný e-mail nebo heslo.", e_confirm:"E-mail ještě není potvrzený. Klikněte na odkaz v e-mailu.", e_captcha:"Potvrďte prosím, že nejste robot.",
+      e_exists:"Tento e-mail už je zaregistrovaný.", e_nick_taken:"Tuto přezdívku už někdo má.", e_nick_bad:"Přezdívka musí mít 2–20 znaků (písmena, čísla, . _ -).",
+      e_pass:"Heslo musí mít aspoň 6 znaků.", e_generic:"Něco se nepovedlo, zkuste to znovu.", e_offline:"Server není dostupný. Zkontrolujte připojení.",
+      e_fill:"Vyplňte e-mail a heslo.", e_fill_email:"Napište e-mail, na který poslat odkaz.",
+      
       solo_sub:"Hra pro jednoho", solo_choose:"Hra pro jednoho", m_time:"Na čas", m_time_sub:"Zaplň desku co nejrychleji",
       m_arcade:"Arkáda", m_arcade_sub:"Hraj, dokud ti nedojde čas", m_daily:"Denní hádanka", m_daily_sub:"Jedna deska denně pro všechny",
       s_time:"Čas", s_left:"Zbývá", s_errors:"Chyby", s_score:"Body", s_best:"Rekord",
@@ -1133,6 +1212,17 @@
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
       desktop_mode:"Turn off Desktop site in your browser",
+      lb_title:"Leaderboard", lb_empty:"Nobody here yet. Be the first!", lb_me:"Your rank: {r} of {n}", lb_none:"You have no result on this leaderboard yet.",
+      lb_login:"Sign in and your results go to the world leaderboard.", lb_fail:"Could not save the result to the leaderboard.",
+      account:"My account", signed_as:"Signed in as", save_nick:"Save nickname", logout:"Sign out", saved:"Saved.",
+      do_register:"Sign up", do_login:"Sign in", have_acc:"Already have an account?", forgot:"Forgot password",
+      shared_acc:"The account is shared with the game CHAINIQ.", ph_nick:"Nickname", ph_email:"E-mail", ph_pass:"Password", wait:"Loading…",
+      check_mail:"Account created. Confirm it with the link in your e-mail, then sign in.", reset_sent:"If the account exists, we sent a password reset link.",
+      e_badlogin:"Wrong e-mail or password.", e_confirm:"E-mail not confirmed yet. Click the link in your e-mail.", e_captcha:"Please confirm you are not a robot.",
+      e_exists:"This e-mail is already registered.", e_nick_taken:"This nickname is taken.", e_nick_bad:"Nickname must have 2–20 characters (letters, digits, . _ -).",
+      e_pass:"Password must have at least 6 characters.", e_generic:"Something went wrong, please try again.", e_offline:"Server unavailable. Check your connection.",
+      e_fill:"Enter e-mail and password.", e_fill_email:"Enter the e-mail to send the link to.",
+      
       solo_sub:"Single player", solo_choose:"Single player", m_time:"Time trial", m_time_sub:"Fill the board as fast as you can",
       m_arcade:"Arcade", m_arcade_sub:"Play until the clock runs out", m_daily:"Daily puzzle", m_daily_sub:"One board a day for everyone",
       s_time:"Time", s_left:"Left", s_errors:"Errors", s_score:"Score", s_best:"Best",
@@ -1854,6 +1944,7 @@
     var pod = document.querySelector('#duelGate [data-pod="'+side+'"]');
     pod.querySelector(".gate-go").hidden = true;
     pod.querySelector(".gate-ok").hidden = !!soloMode;
+    if(soloMode) onlineRunStart();
     if(soloMode || (gateReady[0] && gateReady[1])) runCountdown();
   }
   function runCountdown(){
@@ -2000,6 +2091,7 @@
     }
     document.getElementById("endTitle").textContent = title;
     document.getElementById("endText").innerHTML = text;
+    onlineRunFinish();
     sfx("end");
     setTimeout(function(){ overlay.classList.add("show"); }, 650);
   }
@@ -2333,6 +2425,8 @@
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       el.innerHTML = T(el.getAttribute("data-i18n"), { n: el.getAttribute("data-n") });
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = T(el.getAttribute("data-i18n-ph")); });
+    if(typeof syncLoginBtn === "function") syncLoginBtn();
     document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
       var t = T(el.getAttribute("data-i18n-aria"));
       el.setAttribute("aria-label", t); el.title = t;
@@ -2418,26 +2512,240 @@
   });
   document.getElementById("menuBtn").addEventListener("click", function(){ setSettings(false); showTitle(); });
 
-  /* přihlášení: zatím jen náhled */
+
+  /* ---------- online: účet (společný s CHAINIQ), žebříčky ---------- */
+  var SB_URL = "https://hwumbotbtpzozyuvlytx.supabase.co";
+  var SB_KEY = "sb_publishable_8gVFll4gocVjzKFePrVqHA_V0vXpuVR";
+  var TS_KEY = "0x4AAAAAAGIfjFWNepBJ4EDP";
+  var sb = null, sbUser = null, sbNick = null, sbReady = null;
+  function sbLoad(){
+    if(sbReady) return sbReady;
+    sbReady = import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm").then(function(m){
+      sb = m.createClient(SB_URL, SB_KEY);
+      sb.auth.onAuthStateChange(function(_e, s){ setUser(s && s.user); });
+      return sb.auth.getSession().then(function(r){ setUser(r.data && r.data.session && r.data.session.user); return sb; });
+    }).catch(function(e){ console.warn("Cornix online:", e); sbReady = null; return null; });
+    return sbReady;
+  }
+  function setUser(u){
+    var was = sbUser && sbUser.id;
+    sbUser = u || null;
+    if(!sbUser){ sbNick = null; syncLoginBtn(); return; }
+    if(was === sbUser.id && sbNick) { syncLoginBtn(); return; }
+    sbNick = (sbUser.user_metadata && sbUser.user_metadata.nickname) || null;
+    syncLoginBtn();
+    sb.from("chainiq_profiles").select("nickname").eq("id", sbUser.id).maybeSingle().then(function(r){
+      if(r.data && r.data.nickname){ sbNick = r.data.nickname; syncLoginBtn(); }
+    });
+  }
+  function syncLoginBtn(){
+    var t = document.querySelector("#loginBtn [data-i18n]") || document.querySelector("#loginBtn span");
+    if(!t) return;
+    if(sbUser){ t.removeAttribute("data-i18n"); t.textContent = sbNick || T("player",{n:""}).trim(); }
+    else { t.setAttribute("data-i18n","login"); t.textContent = T("login"); }
+  }
+  function dayStr(){ var p = todayParts(); return p[0] + "-" + (p[1]<10?"0":"") + p[1] + "-" + (p[2]<10?"0":"") + p[2]; }
+  function errText(e){
+    var m = String((e && (e.message || e.error_description)) || e || "").toLowerCase();
+    if(m.indexOf("invalid login") >= 0) return T("e_badlogin");
+    if(m.indexOf("not confirmed") >= 0) return T("e_confirm");
+    if(m.indexOf("captcha") >= 0) return T("e_captcha");
+    if(m.indexOf("already registered") >= 0 || m.indexOf("already been registered") >= 0) return T("e_exists");
+    if(m.indexOf("nickname taken") >= 0) return T("e_nick_taken");
+    if(m.indexOf("nickname") >= 0) return T("e_nick_bad");
+    if(m.indexOf("password") >= 0) return T("e_pass");
+    return T("e_generic");
+  }
+
+  /* přihlášení */
+  var authMode = "login", tsWidget = null, tsToken = null;
+  function note(msg, kind){ var n = document.getElementById("loginNote"); n.textContent = msg || ""; n.className = "login-note" + (kind ? " " + kind : ""); }
+  function loadTurnstile(){
+    if(window.turnstile) return Promise.resolve();
+    return new Promise(function(res, rej){
+      var s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      s.onload = res; s.onerror = rej; document.head.appendChild(s);
+    });
+  }
+  function showCaptcha(){
+    var box = document.getElementById("captchaBox");
+    box.hidden = false;
+    if(tsWidget !== null) return;
+    loadTurnstile().then(function(){
+      if(tsWidget !== null) return;
+      tsWidget = window.turnstile.render(box, { sitekey: TS_KEY,
+        callback: function(t){ tsToken = t; },
+        "expired-callback": function(){ tsToken = null; },
+        "error-callback": function(){ tsToken = null; } });
+    }).catch(function(){});
+  }
+  function resetCaptcha(){ tsToken = null; if(window.turnstile && tsWidget !== null){ try{ window.turnstile.reset(tsWidget); }catch(e){} } }
+  function capOpt(){ return tsToken ? { captchaToken: tsToken } : {}; }
+  function setAuthMode(m){
+    authMode = m;
+    var reg = m === "register";
+    document.getElementById("authNick").hidden = !reg;
+    document.getElementById("authPass").autocomplete = reg ? "new-password" : "current-password";
+    document.getElementById("authSubmitTxt").textContent = reg ? T("do_register") : T("e_login");
+    document.getElementById("authSwitchLbl").textContent = reg ? T("have_acc") : T("no_acc");
+    document.getElementById("authSwitch").textContent = reg ? T("do_login") : T("signup");
+    note("");
+  }
+  function syncAuthView(){
+    document.getElementById("authOut").hidden = !!sbUser;
+    document.getElementById("authIn").hidden = !sbUser;
+    document.getElementById("loginTitle").textContent = sbUser ? T("account") : T("login_title");
+    if(sbUser){ document.getElementById("authWho").textContent = sbNick || (sbUser.email || ""); document.getElementById("nickIn").value = sbNick || ""; }
+  }
   var loginEl = document.getElementById("loginModal");
   function setLogin(open){
     loginEl.hidden = !open;
-    document.getElementById("loginNote").classList.remove("flash");
-    if(open) document.getElementById("closeLogin").focus();
+    if(open){
+      note(""); setAuthMode("login");
+      sbLoad().then(function(c){ if(!c) note(T("e_offline"),"err"); syncAuthView(); });
+      syncAuthView();
+      document.getElementById("closeLogin").focus();
+    }
   }
   document.getElementById("loginBtn").addEventListener("click", function(){ sfx("select"); setLogin(true); });
   document.getElementById("closeLogin").addEventListener("click", function(){ setLogin(false); });
   loginEl.addEventListener("click", function(e){ if(e.target===loginEl) setLogin(false); });
-  loginEl.querySelectorAll("[data-soon]").forEach(function(b){
-    b.addEventListener("click", function(){
-      tone(330,.1,0,"sine",.07);
-      var n = document.getElementById("loginNote");
-      n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash");
+  document.getElementById("authSwitch").addEventListener("click", function(){ setAuthMode(authMode === "login" ? "register" : "login"); });
+  document.getElementById("authEmail").addEventListener("input", showCaptcha);
+  document.getElementById("googleBtn").addEventListener("click", function(){
+    sbLoad().then(function(c){
+      if(!c){ note(T("e_offline"),"err"); return; }
+      c.auth.signInWithOAuth({ provider:"google", options:{ redirectTo: location.origin + location.pathname, scopes:"openid email profile" } })
+        .then(function(r){ if(r.error) note(errText(r.error),"err"); });
     });
+  });
+  document.getElementById("authForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("authEmail").value.trim(), pass = document.getElementById("authPass").value;
+    var nick = document.getElementById("authNick").value.trim();
+    if(!email || !pass){ note(T("e_fill"),"err"); return; }
+    if(authMode === "register" && nick.length < 2){ note(T("e_nick_bad"),"err"); return; }
+    sbLoad().then(function(c){
+      if(!c){ note(T("e_offline"),"err"); return; }
+      note(T("wait"));
+      var p = authMode === "register"
+        ? c.auth.signUp({ email: email, password: pass, options: Object.assign({ data:{ nickname: nick }, emailRedirectTo: location.origin + location.pathname }, capOpt()) })
+        : c.auth.signInWithPassword({ email: email, password: pass, options: capOpt() });
+      p.then(function(r){
+        resetCaptcha();
+        if(r.error){ note(errText(r.error),"err"); return; }
+        if(authMode === "register" && !(r.data && r.data.session)){ note(T("check_mail"),"ok"); return; }
+        document.getElementById("authPass").value = "";
+        setLogin(false);
+      });
+    });
+  });
+  document.getElementById("authForgot").addEventListener("click", function(){
+    var email = document.getElementById("authEmail").value.trim();
+    if(!email){ note(T("e_fill_email"),"err"); showCaptcha(); return; }
+    sbLoad().then(function(c){
+      if(!c) return;
+      c.auth.resetPasswordForEmail(email, Object.assign({ redirectTo: location.origin + location.pathname }, capOpt())).then(function(r){
+        resetCaptcha();
+        note(r.error ? errText(r.error) : T("reset_sent"), r.error ? "err" : "ok");
+      });
+    });
+  });
+  document.getElementById("nickForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var nick = document.getElementById("nickIn").value.trim();
+    sb.rpc("chainiq_set_nickname", { p_nickname: nick }).then(function(r){
+      if(r.error){ note(errText(r.error),"err"); return; }
+      sbNick = nick; syncLoginBtn(); syncAuthView(); note(T("saved"),"ok");
+    });
+  });
+  document.getElementById("logoutBtn").addEventListener("click", function(){
+    sb.auth.signOut().then(function(){ setUser(null); syncAuthView(); setLogin(false); });
   });
   document.addEventListener("keydown", function(e){
     if(e.key==="Escape" && !loginEl.hidden) setLogin(false);
+    if(e.key==="Escape" && !lbEl.hidden) setLb(false);
   });
+
+  /* žebříček */
+  var lbEl = document.getElementById("lbModal"), lbMode = "time", lbPlaces = 14;
+  function fmtLb(row){ return lbMode === "arcade" ? String(row.score) : fmtMs(row.value_ms); }
+  function loadLb(){
+    document.querySelectorAll("[data-lb]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-lb") === lbMode); });
+    document.querySelectorAll("[data-lbp]").forEach(function(b){ b.classList.toggle("active", +b.getAttribute("data-lbp") === lbPlaces); });
+    document.getElementById("lbPlaces").hidden = lbMode !== "time";
+    var list = document.getElementById("lbList"), me = document.getElementById("lbMe");
+    list.innerHTML = '<li class="lb-empty">' + T("wait") + "</li>"; me.textContent = "";
+    sbLoad().then(function(c){
+      if(!c){ list.innerHTML = '<li class="lb-empty">' + T("e_offline") + "</li>"; return; }
+      var args = { p_mode: lbMode, p_places: lbMode === "time" ? lbPlaces : (lbMode === "daily" ? 12 : 14), p_day: lbMode === "daily" ? dayStr() : null };
+      c.rpc("cornix_top", args).then(function(r){
+        if(r.error){ list.innerHTML = '<li class="lb-empty">' + T("e_generic") + "</li>"; return; }
+        if(!r.data || !r.data.length){ list.innerHTML = '<li class="lb-empty">' + T("lb_empty") + "</li>"; return; }
+        list.innerHTML = "";
+        r.data.forEach(function(row){
+          var li = document.createElement("li");
+          if(row.is_me) li.className = "me";
+          var a = document.createElement("em"); a.textContent = row.rk + ".";
+          var n = document.createElement("span"); n.textContent = row.nickname;
+          var v = document.createElement("b"); v.textContent = fmtLb(row);
+          li.appendChild(a); li.appendChild(n); li.appendChild(v); list.appendChild(li);
+        });
+      });
+      if(sbUser){
+        c.rpc("cornix_my_rank", args).then(function(r){
+          if(r.data && r.data.rank) me.textContent = T("lb_me",{r:r.data.rank, n:r.data.total});
+          else me.textContent = T("lb_none");
+        });
+      } else me.textContent = T("lb_login");
+    });
+  }
+  function setLb(open){ lbEl.hidden = !open; if(open){ loadLb(); document.getElementById("closeLb").focus(); } }
+  document.getElementById("trophyBtn").addEventListener("click", function(){ sfx("select"); setLb(true); });
+  document.getElementById("closeLb").addEventListener("click", function(){ setLb(false); });
+  lbEl.addEventListener("click", function(e){ if(e.target===lbEl) setLb(false); });
+  document.querySelectorAll("[data-lb]").forEach(function(b){ b.addEventListener("click", function(){ lbMode = b.getAttribute("data-lb"); loadLb(); }); });
+  document.querySelectorAll("[data-lbp]").forEach(function(b){ b.addEventListener("click", function(){ lbPlaces = +b.getAttribute("data-lbp"); loadLb(); }); });
+
+  /* solo výsledky na server */
+  var runP = null;
+  function onlineRunStart(){
+    runP = null;
+    if(!sbUser || !sb || !soloMode) return;
+    var args = { p_mode: soloMode, p_places: EMPTY_COUNT, p_day: soloMode === "daily" ? dayStr() : null };
+    runP = sb.rpc("cornix_start_run", args).then(function(r){
+      if(r.error){
+        if(String(r.error.message).indexOf("daily_done") >= 0 && soloMode === "daily" && !over){
+          over = true; soloStop();
+          document.getElementById("endTitle").textContent = T("so_daily_played");
+          document.getElementById("endText").textContent = T("so_daily_again");
+          document.getElementById("againBtn").hidden = true;
+          overlay.classList.add("show");
+        }
+        return null;
+      }
+      return r.data;
+    });
+  }
+  function onlineRunFinish(){
+    var box = document.getElementById("endText");
+    if(!soloMode) return;
+    if(!sbUser){
+      box.insertAdjacentHTML("beforeend", '<span class="end-online">' + T("lb_login") + "</span>");
+      return;
+    }
+    var p = runP; runP = null;
+    if(!p) return;
+    p.then(function(id){
+      if(!id) return;
+      return sb.rpc("cornix_finish_run", { p_run: id, p_score: scores[0], p_mistakes: soloMistakes }).then(function(r){
+        var html = r.error ? T("lb_fail") : T("lb_me",{ r: r.data.rank, n: r.data.total });
+        box.insertAdjacentHTML("beforeend", '<span class="end-online">🌍 ' + html + "</span>");
+      });
+    });
+  }
+  sbLoad();
 
   applyLang();
   showTitle();
