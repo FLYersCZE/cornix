@@ -424,11 +424,11 @@
   /* přihlášení */
   .login-modal{ position:fixed; inset:0; z-index:70; display:grid; place-items:center; padding:16px; background:rgba(5,4,30,.7); backdrop-filter:blur(3px); }
   .login-modal[hidden]{ display:none; }
-  .login-card{ position:relative; width:min(92vw,440px); padding:26px 22px 20px; border-radius:26px; color:#fff;
+  .login-card{ position:relative; max-height:calc(100dvh - 40px); overflow-y:auto; width:min(92vw,440px); padding:26px 22px 20px; border-radius:26px; color:#fff;
     background:linear-gradient(#1a2a8a,#0d1450); border:3px solid #3fd0ff; box-shadow:0 0 24px rgba(63,208,255,.55), inset 0 0 30px rgba(63,208,255,.15);
     display:flex; flex-direction:column; gap:14px; text-align:center; }
   .login-card h2{ margin:0; font-size:34px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#ffd24a; text-shadow:0 3px 0 #a8640e; }
-  .login-x{ position:absolute; top:-14px; right:-10px; width:46px; height:46px; border-radius:50%; border:3px solid #fff; background:radial-gradient(#ff5a4e,#c41d14); color:#fff; font-size:22px; font-weight:900; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.45); }
+  .login-x{ position:absolute; top:10px; right:10px; z-index:2; width:40px; height:40px; border-radius:50%; border:3px solid #fff; background:radial-gradient(#ff5a4e,#c41d14); color:#fff; font-size:22px; font-weight:900; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,.45); }
   .login-opt{ display:flex; align-items:center; justify-content:center; gap:12px; min-height:54px; padding:6px 16px; border-radius:16px; font:inherit; font-size:17px; font-weight:800; cursor:pointer; border:0; }
   .login-opt.google{ background:#fff; color:#1b1f4a; box-shadow:0 4px 0 #b9c0d8; }
   .login-opt.mail{ background:linear-gradient(#3a8cff,#1756c9); color:#fff; box-shadow:0 4px 0 #0c3a8f; }
@@ -473,6 +473,28 @@
   .lb-list li span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .lb-list .lb-empty{ display:block; text-align:center; opacity:.8; background:none; }
   .lb-me{ margin:0; font-size:14px; font-weight:800; color:#ffd24a; min-height:1.2em; }
+  .pf-head{ display:flex; align-items:center; gap:14px; text-align:left; }
+  .pf-avatar{ width:64px; height:64px; flex:none; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:linear-gradient(#4aa8ff,#1a64e0); border:3px solid #ffd24a; font-size:28px; font-weight:900; color:#fff; }
+  .pf-avatar img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .pf-avatar img[hidden]{ display:none; }
+  .pf-headtxt{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .pf-headtxt b{ font-size:20px; color:#ffd24a; overflow:hidden; text-overflow:ellipsis; }
+  .pf-headtxt small{ font-size:13px; opacity:.85; }
+  .pf-row{ display:flex; gap:8px; align-items:stretch; }
+  .pf-row > *{ flex:1; min-width:0; }
+  .pf-row .pf-save{ flex:none; padding:6px 14px; min-height:46px; }
+  .pf-upload{ cursor:pointer; }
+  .pf-lbl{ text-align:left; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#9fb4ff; margin-bottom:-4px; }
+  select.auth-in{ appearance:auto; }
+  .pf-stats{ display:grid; grid-template-columns:1fr 1fr; gap:6px; text-align:left; font-size:13px; }
+  .pf-stats div{ padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.06); }
+  .pf-stats b{ display:block; color:#ffd24a; font-size:16px; }
+  .lb-list li{ grid-template-columns:28px 30px 1fr auto; }
+  .lb-av{ width:28px; height:28px; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:#1a64e0; font-size:13px; font-weight:900; }
+  .lb-av img{ width:100%; height:100%; object-fit:cover; }
+  .lb-flag{ margin-left:4px; }
+  .login-btn .lb-av{ width:20px; height:20px; font-size:10px; border:1px solid #fff; }
+  .lb-scope .lb-pl[disabled]{ opacity:.4; }
   .end-online{ display:block; margin:6px 0 0; font-size:.9em; opacity:.9; }
   .solo-bar{ display:none; }
   html.solo-on .solo-bar{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:10px; margin-bottom:6px; }
@@ -861,7 +883,7 @@
     </div>
     <div class="title-top-right">
     <button class="trophy-btn" type="button" id="trophyBtn" aria-label="Žebříček" data-i18n-aria="lb_title"><img data-img="icon-trophy.png" alt="🏆"></button>
-    <button class="big-btn blue small login-btn" type="button" id="loginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span data-i18n="login">Přihlásit</span></button>
+    <button class="big-btn blue small login-btn" type="button" id="loginBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span id="loginTxt" data-i18n="login">Přihlásit</span></button>
     </div>
   </div>
   <div class="title-logo">
@@ -889,7 +911,7 @@
     <p class="title-note" id="soloNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.75</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.76</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -911,11 +933,24 @@
       <p class="login-note" data-i18n="shared_acc">Jeden účet pro všechny hry FLYers Games.</p>
     </div>
     <div id="authIn" hidden>
-      <p class="login-who"><span data-i18n="signed_as">Přihlášen jako</span> <b id="authWho">–</b></p>
+      <div class="pf-head">
+        <div class="pf-avatar" id="pfAvatar"><img id="pfAvatarImg" alt="" hidden><span id="pfAvatarTxt">?</span></div>
+        <div class="pf-headtxt"><b id="authWho">–</b><small id="pfGeoTxt"></small></div>
+      </div>
+      <div class="pf-row">
+        <label class="login-opt mail pf-upload"><input type="file" id="pfFile" accept="image/*" hidden><span data-i18n="pf_icon">Změnit ikonu</span></label>
+        <button class="login-opt google" type="button" id="pfGoogle" data-i18n="pf_google" hidden>Fotka z Google</button>
+      </div>
       <form class="auth-form" id="nickForm" novalidate>
-        <input class="auth-in" id="nickIn" type="text" maxlength="20" data-i18n-ph="ph_nick" placeholder="Přezdívka">
-        <button class="login-opt mail" type="submit" data-i18n="save_nick">Uložit přezdívku</button>
+        <label class="pf-lbl" for="nickIn" data-i18n="ph_nick">Přezdívka</label>
+        <div class="pf-row"><input class="auth-in" id="nickIn" type="text" maxlength="20" data-i18n-ph="ph_nick" placeholder="Přezdívka"><button class="login-opt mail pf-save" type="submit" data-i18n="save">Uložit</button></div>
       </form>
+      <div class="auth-form">
+        <label class="pf-lbl" for="pfCont" data-i18n="pf_country">Země</label>
+        <select class="auth-in" id="pfCont"></select>
+        <div class="pf-row"><select class="auth-in" id="pfCountry"></select><button class="login-opt mail pf-save" type="button" id="pfGeoSave" data-i18n="save">Uložit</button></div>
+      </div>
+      <div class="pf-stats" id="pfStats"></div>
       <button class="login-opt google" type="button" id="logoutBtn" data-i18n="logout">Odhlásit se</button>
     </div>
     <p class="login-note" id="loginNote" aria-live="polite"></p>
@@ -933,6 +968,9 @@
     </div>
     <div class="lb-places" id="lbPlaces">
       <button type="button" class="lb-pl" data-lbp="8">8</button><button type="button" class="lb-pl" data-lbp="10">10</button><button type="button" class="lb-pl" data-lbp="12">12</button><button type="button" class="lb-pl" data-lbp="14">14</button>
+    </div>
+    <div class="lb-places lb-scope" id="lbScope">
+      <button type="button" class="lb-pl" data-scope="world" data-i18n="sc_world">Svět</button><button type="button" class="lb-pl" data-scope="continent" data-i18n="sc_cont">Kontinent</button><button type="button" class="lb-pl" data-scope="country" data-i18n="sc_country">Moje země</button>
     </div>
     <ol class="lb-list" id="lbList"></ol>
     <p class="lb-me" id="lbMe"></p>
@@ -1080,7 +1118,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.75</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.76</span></p>
   </footer>
 
 </div>
@@ -1150,7 +1188,12 @@
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
       desktop_mode:"Vypněte v prohlížeči Verzi pro počítač",
-      lb_title:"Žebříček", lb_empty:"Zatím tu nikdo není. Buď první!", lb_me:"Tvoje pořadí: {r}. z {n}", lb_none:"V tomto žebříčku zatím nemáš výsledek.",
+      lb_title:"Žebříček", pf_icon:"Změnit ikonu", pf_google:"Fotka z Google", pf_country:"Země", save:"Uložit", pf_choose_cont:"Vyber kontinent", pf_no_country:"— bez země —",
+      ct_europe:"Evropa", ct_asia:"Asie", ct_africa:"Afrika", ct_north_america:"Severní Amerika", ct_south_america:"Jižní Amerika", ct_australia:"Austrálie a Oceánie", ct_other:"Jiné",
+      st_games:"Odehrané hry", st_arcade:"Nejlepší Arkáda", st_daily:"Denní hádanky", st_dbest:"Nejlepší denní", st_time:"Na čas, {n} míst",
+      sc_world:"Svět", sc_cont:"Kontinent", sc_country:"Moje země", sc_need_geo:"Pro tento žebříček si v profilu nastavte zemi.",
+      e_img:"Obrázek se nepodařilo nahrát.", e_confirm2:"Nejdřív potvrďte účet odkazem v e-mailu.",
+       lb_empty:"Zatím tu nikdo není. Buď první!", lb_me:"Tvoje pořadí: {r}. z {n}", lb_none:"V tomto žebříčku zatím nemáš výsledek.",
       lb_login:"Přihlas se a tvé výsledky se zapíšou do světového žebříčku.", lb_fail:"Výsledek se nepodařilo zapsat do žebříčku.",
       account:"Můj účet", signed_as:"Přihlášen jako", save_nick:"Uložit přezdívku", logout:"Odhlásit se", saved:"Uloženo.",
       do_register:"Zaregistrovat se", do_login:"Přihlásit se", have_acc:"Už máte účet?", forgot:"Zapomenuté heslo",
@@ -1212,7 +1255,12 @@
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
       desktop_mode:"Turn off Desktop site in your browser",
-      lb_title:"Leaderboard", lb_empty:"Nobody here yet. Be the first!", lb_me:"Your rank: {r} of {n}", lb_none:"You have no result on this leaderboard yet.",
+      lb_title:"Leaderboard", pf_icon:"Change icon", pf_google:"Google photo", pf_country:"Country", save:"Save", pf_choose_cont:"Choose a continent", pf_no_country:"— no country —",
+      ct_europe:"Europe", ct_asia:"Asia", ct_africa:"Africa", ct_north_america:"North America", ct_south_america:"South America", ct_australia:"Australia & Oceania", ct_other:"Other",
+      st_games:"Games played", st_arcade:"Best Arcade", st_daily:"Daily puzzles", st_dbest:"Best daily", st_time:"Time trial, {n} places",
+      sc_world:"World", sc_cont:"Continent", sc_country:"My country", sc_need_geo:"Set your country in the profile to see this leaderboard.",
+      e_img:"Could not upload the picture.", e_confirm2:"Confirm your account with the link in your e-mail first.",
+       lb_empty:"Nobody here yet. Be the first!", lb_me:"Your rank: {r} of {n}", lb_none:"You have no result on this leaderboard yet.",
       lb_login:"Sign in and your results go to the world leaderboard.", lb_fail:"Could not save the result to the leaderboard.",
       account:"My account", signed_as:"Signed in as", save_nick:"Save nickname", logout:"Sign out", saved:"Saved.",
       do_register:"Sign up", do_login:"Sign in", have_acc:"Already have an account?", forgot:"Forgot password",
@@ -2530,19 +2578,22 @@
   function setUser(u){
     var was = sbUser && sbUser.id;
     sbUser = u || null;
-    if(!sbUser){ sbNick = null; syncLoginBtn(); return; }
+    if(!sbUser){ sbNick = null; sbAvatar = null; sbGeo = null; syncLoginBtn(); return; }
     if(was === sbUser.id && sbNick) { syncLoginBtn(); return; }
     sbNick = (sbUser.user_metadata && sbUser.user_metadata.nickname) || null;
     syncLoginBtn();
-    sb.from("chainiq_profiles").select("nickname").eq("id", sbUser.id).maybeSingle().then(function(r){
-      if(r.data && r.data.nickname){ sbNick = r.data.nickname; syncLoginBtn(); }
-    });
+    loadProfileExtras();
   }
   function syncLoginBtn(){
-    var t = document.querySelector("#loginBtn [data-i18n]") || document.querySelector("#loginBtn span");
+    var t = document.getElementById("loginTxt");
     if(!t) return;
-    if(sbUser){ t.removeAttribute("data-i18n"); t.textContent = sbNick || T("player",{n:""}).trim(); }
-    else { t.setAttribute("data-i18n","login"); t.textContent = T("login"); }
+    var btn = document.getElementById("loginBtn"), old = btn.querySelector(".lb-av"), svg = btn.querySelector("svg");
+    if(old) old.remove();
+    if(sbUser){
+      t.removeAttribute("data-i18n"); t.textContent = sbNick || T("player",{n:""}).trim();
+      if(svg) svg.style.display = "none";
+      btn.insertBefore(avatarHTML(sbAvatar, sbNick), t);
+    } else { t.setAttribute("data-i18n","login"); t.textContent = T("login"); if(svg) svg.style.display = ""; }
   }
   function dayStr(){ var p = todayParts(); return p[0] + "-" + (p[1]<10?"0":"") + p[1] + "-" + (p[2]<10?"0":"") + p[2]; }
   function errText(e){
@@ -2596,8 +2647,113 @@
     document.getElementById("authOut").hidden = !!sbUser;
     document.getElementById("authIn").hidden = !sbUser;
     document.getElementById("loginTitle").textContent = sbUser ? T("account") : T("login_title");
-    if(sbUser){ document.getElementById("authWho").textContent = sbNick || (sbUser.email || ""); document.getElementById("nickIn").value = sbNick || ""; }
+    if(sbUser){
+      document.getElementById("authWho").textContent = sbNick || (sbUser.email || "");
+      document.getElementById("nickIn").value = sbNick || "";
+      pfRender();
+    }
   }
+  /* profil: ikona, země, statistiky (sdíleno se všemi hrami FLYers Games) */
+  var sbAvatar = null, sbGeo = null, CONTS = ["europe","asia","africa","north_america","south_america","australia","other"], ctryCache = {};
+  function flagOf(code){ if(!code || code.length !== 2) return ""; return String.fromCodePoint(127397 + code.charCodeAt(0), 127397 + code.charCodeAt(1)); }
+  function avatarHTML(url, name){
+    var d = document.createElement("span"); d.className = "lb-av";
+    if(url){ var im = document.createElement("img"); im.src = url; im.alt = ""; im.loading = "lazy"; d.appendChild(im); }
+    else d.textContent = (name || "?").charAt(0).toUpperCase();
+    return d;
+  }
+  function loadProfileExtras(){
+    if(!sb || !sbUser) return;
+    sb.from("chainiq_profiles").select("nickname,avatar_url").eq("id", sbUser.id).maybeSingle().then(function(r){
+      if(r.data){ if(r.data.nickname) sbNick = r.data.nickname; sbAvatar = r.data.avatar_url || null; syncLoginBtn(); pfRender(); }
+    });
+    sb.from("chainiq_player_geo").select("continent,country").eq("user_id", sbUser.id).maybeSingle().then(function(r){
+      sbGeo = r.data || null; pfRender();
+    });
+  }
+  function fillCountries(cont, sel){
+    var ck = document.getElementById("pfCountry");
+    ck.innerHTML = ""; var o0 = document.createElement("option"); o0.value = ""; o0.textContent = T("pf_no_country"); ck.appendChild(o0);
+    if(!cont || cont === "other"){ ck.disabled = true; return; }
+    ck.disabled = false;
+    var done = function(list){
+      list.forEach(function(rw){ var o = document.createElement("option"); o.value = rw.code; o.textContent = flagOf(rw.code) + " " + (LANG === "en" ? (rw.name_en || rw.name_cs) : rw.name_cs); ck.appendChild(o); });
+      if(sel) ck.value = sel;
+    };
+    if(ctryCache[cont]) return done(ctryCache[cont]);
+    sb.rpc("chainiq_countries_for", { p_continent: cont }).then(function(r){ ctryCache[cont] = r.data || []; done(ctryCache[cont]); });
+  }
+  function pfRender(){
+    if(!sbUser) return;
+    var img = document.getElementById("pfAvatarImg"), txt = document.getElementById("pfAvatarTxt");
+    if(sbAvatar){ img.src = sbAvatar; img.hidden = false; txt.hidden = true; } else { img.hidden = true; txt.hidden = false; txt.textContent = (sbNick || "?").charAt(0).toUpperCase(); }
+    var isGoogle = sbUser.app_metadata && /google/.test(JSON.stringify(sbUser.app_metadata.providers || sbUser.app_metadata.provider || ""));
+    document.getElementById("pfGoogle").hidden = !isGoogle;
+    var cs = document.getElementById("pfCont");
+    if(!cs.options.length){
+      var o = document.createElement("option"); o.value = ""; o.textContent = T("pf_choose_cont"); cs.appendChild(o);
+      CONTS.forEach(function(c){ var x = document.createElement("option"); x.value = c; x.textContent = T("ct_"+c); cs.appendChild(x); });
+    } else { [].forEach.call(cs.options, function(x){ x.textContent = x.value ? T("ct_"+x.value) : T("pf_choose_cont"); }); }
+    if(sbGeo){ cs.value = sbGeo.continent || ""; }
+    fillCountries(cs.value, sbGeo && sbGeo.country);
+    document.getElementById("pfGeoTxt").textContent = sbGeo ? (flagOf(sbGeo.country) + " " + T("ct_" + sbGeo.continent)) : "";
+    sb.rpc("cornix_my_stats").then(function(r){
+      var st = r.data || {}, box = document.getElementById("pfStats"), h = "";
+      function cell(l, v){ h += "<div>" + l + "<b>" + v + "</b></div>"; }
+      cell(T("st_games"), st.games || 0);
+      cell(T("st_arcade"), st.best_arcade != null ? st.best_arcade : "–");
+      cell(T("st_daily"), st.daily_played || 0);
+      cell(T("st_dbest"), st.daily_best != null ? fmtMs(st.daily_best) : "–");
+      if(st.best_time) Object.keys(st.best_time).sort(function(a,b){return a-b;}).forEach(function(k){ cell(T("st_time",{n:k}), fmtMs(st.best_time[k])); });
+      box.innerHTML = h;
+    });
+  }
+  document.getElementById("pfCont").addEventListener("change", function(){ fillCountries(this.value, null); });
+  document.getElementById("pfGeoSave").addEventListener("click", function(){
+    var cont = document.getElementById("pfCont").value, ctry = document.getElementById("pfCountry").value || null;
+    if(!cont){ note(T("pf_choose_cont"),"err"); return; }
+    sb.rpc("chainiq_set_geo", { p_continent: cont, p_country: cont === "other" ? null : ctry }).then(function(r){
+      if(r.error){ note(errText(r.error),"err"); return; }
+      sbGeo = { continent: cont, country: cont === "other" ? null : ctry }; note(T("saved"),"ok"); pfRender();
+    });
+  });
+  document.getElementById("pfGoogle").addEventListener("click", function(){
+    sb.rpc("chainiq_adopt_google_avatar").then(function(r){
+      if(r.error){ note(errText(r.error),"err"); return; }
+      if(r.data && r.data.avatar_url){ sbAvatar = r.data.avatar_url; syncLoginBtn(); pfRender(); note(T("saved"),"ok"); }
+    });
+  });
+  document.getElementById("pfFile").addEventListener("change", function(){
+    var f = this.files && this.files[0]; this.value = "";
+    if(!f) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      var im = new Image();
+      im.onload = function(){
+        var S = 256, c = document.createElement("canvas"); c.width = S; c.height = S;
+        var k = Math.max(S / im.width, S / im.height), w = im.width * k, h = im.height * k;
+        c.getContext("2d").drawImage(im, (S - w) / 2, (S - h) / 2, w, h);
+        c.toBlob(function(blob){
+          if(!blob){ note(T("e_img"),"err"); return; }
+          note(T("wait"));
+          sb.auth.getSession().then(function(rs){
+            var u = rs.data && rs.data.session && rs.data.session.user; if(!u){ note(T("e_generic"),"err"); return; }
+            var path = u.id + "/avatar-" + Date.now() + ".jpg";
+            sb.storage.from("avatars").upload(path, blob, { upsert:false, contentType:"image/jpeg" }).then(function(up){
+              if(up.error){ note(T("e_img"),"err"); return; }
+              var url = sb.storage.from("avatars").getPublicUrl(path).data.publicUrl + "?v=" + Date.now();
+              sb.rpc("chainiq_set_avatar", { p_url: url }).then(function(r){
+                if(r.error){ note(/confirm/.test(r.error.message) ? T("e_confirm2") : T("e_img"),"err"); return; }
+                sbAvatar = url; syncLoginBtn(); pfRender(); note(T("saved"),"ok");
+              });
+            });
+          });
+        }, "image/jpeg", 0.85);
+      };
+      im.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+  });
   var loginEl = document.getElementById("loginModal");
   function setLogin(open){
     loginEl.hidden = !open;
@@ -2669,18 +2825,26 @@
   });
 
   /* žebříček */
-  var lbEl = document.getElementById("lbModal"), lbMode = "time", lbPlaces = 14;
+  var lbEl = document.getElementById("lbModal"), lbMode = "time", lbPlaces = 14, lbScope = "world";
   function fmtLb(row){ return lbMode === "arcade" ? String(row.score) : fmtMs(row.value_ms); }
   function loadLb(){
     document.querySelectorAll("[data-lb]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-lb") === lbMode); });
     document.querySelectorAll("[data-lbp]").forEach(function(b){ b.classList.toggle("active", +b.getAttribute("data-lbp") === lbPlaces); });
     document.getElementById("lbPlaces").hidden = lbMode !== "time";
+    var hasCont = !!(sbGeo && sbGeo.continent), hasCtry = !!(sbGeo && sbGeo.country);
+    if((lbScope === "continent" && !hasCont) || (lbScope === "country" && !hasCtry)) lbScope = "world";
+    document.querySelectorAll("[data-scope]").forEach(function(b){
+      var sc = b.getAttribute("data-scope");
+      b.classList.toggle("active", sc === lbScope);
+      b.disabled = (sc === "continent" && !hasCont) || (sc === "country" && !hasCtry);
+    });
     var list = document.getElementById("lbList"), me = document.getElementById("lbMe");
     list.innerHTML = '<li class="lb-empty">' + T("wait") + "</li>"; me.textContent = "";
     sbLoad().then(function(c){
       if(!c){ list.innerHTML = '<li class="lb-empty">' + T("e_offline") + "</li>"; return; }
-      var args = { p_mode: lbMode, p_places: lbMode === "time" ? lbPlaces : (lbMode === "daily" ? 12 : 14), p_day: lbMode === "daily" ? dayStr() : null };
-      c.rpc("cornix_top", args).then(function(r){
+      var args = { p_mode: lbMode, p_places: lbMode === "time" ? lbPlaces : (lbMode === "daily" ? 12 : 14), p_day: lbMode === "daily" ? dayStr() : null,
+                   p_scope: lbScope, p_area: lbScope === "continent" ? sbGeo.continent : lbScope === "country" ? sbGeo.country : null };
+      c.rpc("cornix_top_geo", args).then(function(r){
         if(r.error){ list.innerHTML = '<li class="lb-empty">' + T("e_generic") + "</li>"; return; }
         if(!r.data || !r.data.length){ list.innerHTML = '<li class="lb-empty">' + T("lb_empty") + "</li>"; return; }
         list.innerHTML = "";
@@ -2689,12 +2853,13 @@
           if(row.is_me) li.className = "me";
           var a = document.createElement("em"); a.textContent = row.rk + ".";
           var n = document.createElement("span"); n.textContent = row.nickname;
+          if(row.country){ var fl = document.createElement("i"); fl.className = "lb-flag"; fl.textContent = flagOf(row.country); n.appendChild(fl); }
           var v = document.createElement("b"); v.textContent = fmtLb(row);
-          li.appendChild(a); li.appendChild(n); li.appendChild(v); list.appendChild(li);
+          li.appendChild(a); li.appendChild(avatarHTML(row.avatar_url, row.nickname)); li.appendChild(n); li.appendChild(v); list.appendChild(li);
         });
       });
       if(sbUser){
-        c.rpc("cornix_my_rank", args).then(function(r){
+        c.rpc("cornix_my_rank_geo", args).then(function(r){
           if(r.data && r.data.rank) me.textContent = T("lb_me",{r:r.data.rank, n:r.data.total});
           else me.textContent = T("lb_none");
         });
@@ -2707,6 +2872,7 @@
   lbEl.addEventListener("click", function(e){ if(e.target===lbEl) setLb(false); });
   document.querySelectorAll("[data-lb]").forEach(function(b){ b.addEventListener("click", function(){ lbMode = b.getAttribute("data-lb"); loadLb(); }); });
   document.querySelectorAll("[data-lbp]").forEach(function(b){ b.addEventListener("click", function(){ lbPlaces = +b.getAttribute("data-lbp"); loadLb(); }); });
+  document.querySelectorAll("[data-scope]").forEach(function(b){ b.addEventListener("click", function(){ lbScope = b.getAttribute("data-scope"); loadLb(); }); });
 
   /* solo výsledky na server */
   var runP = null;
