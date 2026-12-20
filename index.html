@@ -434,6 +434,20 @@
   /* skryté posuvníky (posouvat jde dál) */
   html, body, *{ scrollbar-width:none; -ms-overflow-style:none; }
   *::-webkit-scrollbar{ display:none; width:0; height:0; }
+  /* duel: start a odpočet */
+  .duel-gate{ position:fixed; inset:0; z-index:35; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; background:rgba(5,6,25,.45); }
+  .duel-gate[hidden]{ display:none; }
+  .duel-gate .flip{ display:inline-block; transform:rotate(180deg); }
+  .gate-hint{ margin:0; font-size:20px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#ffd24a; text-shadow:0 2px 6px rgba(0,0,0,.6); }
+  .gate-go{ flex-direction:column; gap:0; min-width:180px; min-height:110px; border-radius:28px; font-size:30px; line-height:1.1; }
+  .gate-count{ display:flex; flex-direction:column; align-items:center; gap:14px; line-height:.95; font-size:96px; font-weight:900; color:#fff; text-shadow:0 4px 0 #a8640e, 0 10px 30px rgba(0,0,0,.6); }
+  .gate-count[hidden]{ display:none; }
+  .gate-go[hidden]{ display:none; }
+  .gate-count.pop span{ animation:gatePop .8s ease-out; }
+  @keyframes gatePop{ from{ transform:scale(1.6); opacity:0; } 25%{ opacity:1; } to{ transform:scale(1); opacity:1; } }
+  .gate-count .flip.pop, .gate-count.pop .flip{ animation-name:gatePopFlip; }
+  @keyframes gatePopFlip{ from{ transform:rotate(180deg) scale(1.6); opacity:0; } 25%{ opacity:1; } to{ transform:rotate(180deg) scale(1); opacity:1; } }
+  html.duel-wait .board-frame, html.duel-wait .offer, html.duel-wait .offer-half{ filter:blur(9px); pointer-events:none; }
   .vs-divider{ position:fixed; top:0; bottom:0; left:50%; width:0; border-left:2px dashed var(--accent); opacity:.6; pointer-events:none; z-index:4; }
   .vs-divider[hidden]{ display:none; }
   .goal-note{ margin:-2px 2px 8px; font-size:12.5px; color:var(--muted); }
@@ -806,7 +820,7 @@
     <p class="title-note" id="titleNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.51</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.54</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -872,8 +886,11 @@
     <div class="limit-switch" role="group" aria-label="Čas na tah">
       <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true" data-i18n="nolimit">Bez limitu</button>
       <button class="theme-btn" type="button" data-limit="10" aria-pressed="false">10 s</button>
-      <button class="theme-btn" type="button" data-limit="15" aria-pressed="false">15 s</button>
       <button class="theme-btn" type="button" data-limit="20" aria-pressed="false">20 s</button>
+      <button class="theme-btn" type="button" data-limit="30" aria-pressed="false">30 s</button>
+      <button class="theme-btn" type="button" data-limit="40" aria-pressed="false">40 s</button>
+      <button class="theme-btn" type="button" data-limit="50" aria-pressed="false">50 s</button>
+      <button class="theme-btn" type="button" data-limit="60" aria-pressed="false">60 s</button>
     </div>
     <p class="label" data-i18n="lbl_places">Počet míst</p>
     <div class="limit-switch" role="group" aria-label="Počet míst">
@@ -886,8 +903,8 @@
     <div class="limit-switch" role="group" aria-label="Konec hry">
       <button class="theme-btn active" type="button" data-goal="0" aria-pressed="true" data-i18n="by_places">Podle míst</button>
       <button class="theme-btn" type="button" data-goal="10" aria-pressed="false" data-i18n="pts_n" data-n="10">10 bodů</button>
-      <button class="theme-btn" type="button" data-goal="15" aria-pressed="false" data-i18n="pts_n" data-n="15">15 bodů</button>
       <button class="theme-btn" type="button" data-goal="20" aria-pressed="false" data-i18n="pts_n" data-n="20">20 bodů</button>
+      <button class="theme-btn" type="button" data-goal="30" aria-pressed="false" data-i18n="pts_n" data-n="30">30 bodů</button>
     </div>
     <p class="goal-note" id="goalNote" hidden data-i18n="goal_note">Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.</p>
     <p class="label" data-i18n="lbl_vs" hidden>Duel match</p>
@@ -951,7 +968,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.51</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.54</span></p>
   </footer>
 
 </div>
@@ -970,6 +987,12 @@
 </section>
 
 <div class="vs-divider" id="vsDivider" hidden></div>
+<div class="duel-gate" id="duelGate" hidden>
+  <div class="gate-half flip"><p class="gate-hint" data-i18n="ready">Připravte se!</p></div>
+  <button class="big-btn gold gate-go" type="button" id="duelGo"><span class="flip">Start</span><span>Start</span></button>
+  <div class="gate-count" id="gateCount" hidden><span class="flip" id="gateNumTop">3</span><span id="gateNum">3</span></div>
+  <div class="gate-half"><p class="gate-hint" data-i18n="ready">Připravte se!</p></div>
+</div>
 <div class="rotate-msg" id="rotateMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱↻</div><div data-i18n="rotate">Otočte telefon na výšku</div></div>
 <script>
 (function(){
@@ -1002,7 +1025,7 @@
       a_empty:"Prázdné místo, rohy: {c}", a_filled:"Zaplněno hráčem {n}", a_used:"Použitý dílek", a_tile:"Dílek, rohy: {c}",
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
-      rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      ready:"Připravte se!", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
       offline_sub:"Dva hráči, střídají se", duel_sub:"Dva hráči najednou, kdo dřív", online_sub:"Hra přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
@@ -1040,7 +1063,7 @@
       a_empty:"Empty place, corners: {c}", a_filled:"Filled by player {n}", a_used:"Used tile", a_tile:"Tile, corners: {c}",
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
-      rotate:"Please turn your phone upright", visit:"Visit our website",
+      ready:"Get ready!", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
       offline_sub:"Two players, taking turns", duel_sub:"Two players at once, fastest wins", online_sub:"Play over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
@@ -1664,6 +1687,39 @@
     document.getElementById("trophy").style.color = "";
     renderBoard(); renderOffer(); renderScore(-1);
     setStatus(T("st_start"));
+    syncDuelGate();
+  }
+
+  /* duel: okno Start a odpočet 3, 2, 1 */
+  var gateTimer = null;
+  function syncDuelGate(){
+    var gate = document.getElementById("duelGate");
+    if(!gate) return;
+    clearTimeout(gateTimer);
+    var wait = !!vsMode;
+    gate.hidden = !wait;
+    document.getElementById("duelGo").hidden = false;
+    document.getElementById("gateCount").hidden = true;
+    document.documentElement.classList.toggle("duel-wait", wait);
+  }
+  function runCountdown(){
+    var go = document.getElementById("duelGo"), cnt = document.getElementById("gateCount");
+    go.hidden = true; cnt.hidden = false;
+    var n = 3;
+    (function step(){
+      if(n === 0){
+        document.getElementById("duelGate").hidden = true;
+        document.documentElement.classList.remove("duel-wait");
+        tone(880,.25,0,"triangle",.09);
+        return;
+      }
+      document.getElementById("gateNum").textContent = n;
+      document.getElementById("gateNumTop").textContent = n;
+      cnt.classList.remove("pop"); void cnt.offsetWidth; cnt.classList.add("pop");
+      tone(520,.12,0,"sine",.08);
+      n--;
+      gateTimer = setTimeout(step, 800);
+    })();
   }
   document.getElementById("newBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
   document.getElementById("againBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
@@ -1915,13 +1971,14 @@
 
   newGame();
   scheduleFit();
+  document.getElementById("duelGo").addEventListener("click", runCountdown);
 
   /* ---------- obrázky z GitHubu (lokálně i online) ---------- */
-  var IMG_ABS = "https://flyerscze.github.io/ctyri-rohy/img/";
+  var IMG_ABS = ["https://flyerscze.github.io/cornix/img/", "https://flyerscze.github.io/ctyri-rohy/img/"];
   document.querySelectorAll("img[data-img]").forEach(function(im){
-    var name = im.getAttribute("data-img"), triedAbs = false;
+    var name = im.getAttribute("data-img"), tries = 0;
     im.addEventListener("error", function(){
-      if(!triedAbs){ triedAbs = true; im.src = IMG_ABS + name; return; }
+      if(tries < IMG_ABS.length){ im.src = IMG_ABS[tries++] + name; return; }
       var fb = im.getAttribute("data-fallback");
       if(fb){ im.hidden = true; document.getElementById(fb).hidden = false; }
     });
