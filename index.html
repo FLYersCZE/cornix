@@ -7,6 +7,11 @@
 <meta name="theme-color" id="themeColor" content="#0a1128" />
 <link rel="icon" href="data:," />
 <title>Cornix</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0a2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
@@ -922,7 +927,7 @@
     <p class="title-note" id="soloNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.78</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.79</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1129,7 +1134,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.78</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.79</span></p>
   </footer>
 
 </div>
@@ -2382,11 +2387,13 @@
     if(!IS_PHONE) return;
     try{ if(screen.orientation && screen.orientation.lock) screen.orientation.lock("portrait").catch(function(){}); }catch(e){}
   }
+  var fsBusy = false;
   function enterFull(){
+    if(fsBusy || document.fullscreenElement) return;
     var el = document.documentElement;
     try{
       var p = el.requestFullscreen && el.requestFullscreen();
-      if(p && p.then) p.then(lockPortrait, maximizeFallback);
+      if(p && p.then){ fsBusy = true; p.then(function(){ fsBusy = false; lockPortrait(); }, function(){ fsBusy = false; maximizeFallback(); }); }
       else if(p && p.catch) p.catch(maximizeFallback);
       else if(!p) maximizeFallback();
     }catch(e){ maximizeFallback(); }
@@ -2924,6 +2931,21 @@
   }
   sbLoad();
 
+  /* celá obrazovka po prvním dotyku (na dotykových zařízeních) */
+  (function(){
+    var coarse = false;
+    try{ coarse = window.matchMedia("(pointer: coarse)").matches; }catch(e){}
+    if(!coarse) return;
+    function first(){
+      document.removeEventListener("pointerdown", first, true);
+      if(!isFull()) enterFull();
+    }
+    document.addEventListener("pointerdown", first, true);
+  })();
+  /* aplikace na ploše: service worker */
+  if("serviceWorker" in navigator && location.protocol === "https:"){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
   applyLang();
   showTitle();
 })();
