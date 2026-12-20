@@ -487,6 +487,33 @@
   .on-resume{ min-height:44px; font-size:14px; }
   .on-resume[hidden], #rematchBtn[hidden]{ display:none; }
   #titleOnline .big-btn.gold.mode{ color:#4a2306; }
+  /* online: celé okno */
+  .title-screen:has(#titleOnline:not([hidden])) .title-logo{ display:none; }
+  .title-screen:has(#titleOnline:not([hidden])){ height:100dvh; box-sizing:border-box; gap:10px; }
+  .title-screen:has(#titleOnline:not([hidden])) .title-foot{ margin:0; }
+  #titleOnline{ margin-top:0; width:min(94vw,440px); gap:8px; flex:1 1 auto; min-height:0; }
+  #titleOnline .big-btn.mode{ min-height:48px; flex:none; }
+  #onMain{ flex:1 1 auto; min-height:0; gap:8px; }
+  #onMain .mode-sec{ margin-top:2px; }
+  .on-card{ flex:none; display:flex; flex-direction:column; gap:6px; padding:8px 10px 10px; border-radius:16px; background:rgba(255,255,255,.08); border:1px solid rgba(201,195,255,.25); }
+  .on-card-h{ margin:0; font-size:13px; font-weight:900; letter-spacing:.08em; color:#c9c3ff; text-transform:uppercase; }
+  .on-row{ display:grid; grid-template-columns:76px 1fr; align-items:center; gap:6px; }
+  .on-row > span{ font-size:13px; font-weight:800; color:#e6e2ff; }
+  .on-chips{ display:flex; gap:5px; }
+  .on-chips button{ flex:1; min-width:0; height:30px; border-radius:10px; border:1px solid rgba(201,195,255,.35); background:rgba(0,0,0,.25); color:#fff; font:inherit; font-size:13px; font-weight:800; cursor:pointer; padding:0 2px; white-space:nowrap; }
+  .on-chips button.active{ background:linear-gradient(#ffe27a,#ffc21a); color:#4a2306; border-color:#ffe9a0; box-shadow:0 0 10px rgba(255,210,80,.45); }
+  .on-create-btn{ min-height:38px; font-size:16px; margin-top:2px; }
+  .on-rooms{ flex:1 1 auto; min-height:60px; max-height:none; overflow-y:auto; gap:5px; }
+  .on-rooms li{ grid-template-columns:28px 1fr auto; padding:4px 6px 4px 8px; min-height:36px; box-sizing:border-box; }
+  .on-rooms .on-who{ display:flex; flex-direction:column; min-width:0; line-height:1.15; }
+  .on-rooms .on-who b{ font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .on-rooms .on-who small{ font-size:11px; font-weight:700; opacity:.8; }
+  .on-rooms li button{ padding:6px 12px; }
+  .on-join{ flex:none; align-items:center; gap:6px; }
+  .on-join-lbl{ font-size:12px; font-weight:800; color:#c9c3ff; white-space:nowrap; }
+  #onCode.on-code-in{ height:34px; min-height:0; padding:0 6px; font-size:15px; letter-spacing:.2em; }
+  .on-join-btn{ height:34px; border:0; border-radius:999px; padding:0 14px; font:inherit; font-size:13px; font-weight:900; background:#3a6fe0; color:#fff; cursor:pointer; }
+  #onBack{ flex:none; }
   /* solo */
   /* online: účet a žebříček */
   .title-top-right{ display:flex; align-items:center; gap:8px; }
@@ -961,13 +988,22 @@
   <div class="title-menu" id="titleOnline" hidden>
     <div id="onMain" class="on-col">
       <button class="big-btn gold mode" type="button" id="onQuick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="mode-txt"><b data-i18n="on_quick">Rychlá hra</b><small data-i18n="on_quick_sub">Najdu ti soupeře</small></span></button>
-      <button class="big-btn green mode" type="button" id="onCreate"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="mode-txt"><b data-i18n="on_create">Vytvořit hru</b><small data-i18n="on_create_sub">Počkej na soupeře nebo pošli kód</small></span></button>
-      <label class="on-priv"><input type="checkbox" id="onPrivate"> <span data-i18n="on_private">Soukromá hra (jen s kódem)</span></label>
+      <div class="on-card">
+        <p class="on-card-h" data-i18n="on_create">Vytvořit hru</p>
+        <div class="on-row"><span data-i18n="on_r_places">Místa</span><div class="on-chips" data-onset="places">
+          <button type="button" data-v="8">8</button><button type="button" data-v="10">10</button><button type="button" data-v="12">12</button><button type="button" data-v="14">14</button></div></div>
+        <div class="on-row"><span data-i18n="on_r_end">Konec</span><div class="on-chips" data-onset="goal">
+          <button type="button" data-v="0" data-i18n="on_g_places">Místa</button><button type="button" data-v="10" data-i18n="on_g_n" data-n="10">10 b.</button><button type="button" data-v="20" data-i18n="on_g_n" data-n="20">20 b.</button><button type="button" data-v="30" data-i18n="on_g_n" data-n="30">30 b.</button></div></div>
+        <div class="on-row"><span data-i18n="on_r_priv">Soukromá</span><div class="on-chips" data-onset="priv">
+          <button type="button" data-v="0" data-i18n="no">Ne</button><button type="button" data-v="1" data-i18n="yes">Ano</button></div></div>
+        <button class="big-btn green small on-create-btn" type="button" id="onCreate" data-i18n="on_create_btn">Vytvořit</button>
+      </div>
       <p class="mode-sec" data-i18n="on_open">Otevřené hry</p>
       <ul class="on-rooms" id="onRooms"></ul>
       <form class="on-join" id="onJoinForm" novalidate>
+        <span class="on-join-lbl" data-i18n="on_have_code">Máš kód?</span>
         <input class="auth-in on-code-in" id="onCode" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" data-i18n-ph="on_code_ph" placeholder="KÓD">
-        <button class="big-btn blue small" type="submit" data-i18n="on_join">Připojit</button>
+        <button class="on-join-btn" type="submit" data-i18n="on_join">Připojit</button>
       </form>
     </div>
     <div id="onWait" class="on-col" hidden>
@@ -981,7 +1017,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.82</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.83</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1191,7 +1227,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.82</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.83</span></p>
   </footer>
 
 </div>
@@ -1262,7 +1298,7 @@
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
       desktop_mode:"Vypněte v prohlížeči Verzi pro počítač",
       lb_title:"Žebříček", on_quick:"Rychlá hra", on_quick_sub:"Najdu ti soupeře", on_private:"Soukromá hra (jen s kódem)", on_open:"Otevřené hry",
-      on_no_rooms:"Teď nikdo nečeká. Vytvořte hru nebo zkuste Rychlou hru.", on_join_short:"Hrát", on_places:"{n} míst",
+      on_no_rooms:"Teď nikdo nečeká. Vytvořte hru nebo zkuste Rychlou hru.", on_join_short:"Přidat se", on_places:"{n} míst", on_rules_goal:"{n} míst · do {g} b.", on_r_places:"Místa", on_r_end:"Konec", on_r_priv:"Soukromá", on_g_places:"Místa", on_g_n:"{n} b.", on_create_btn:"Vytvořit", on_have_code:"Máš kód?",
       on_wait_public:"Hra je v seznamu otevřených her. Můžete také poslat pozvánku.", on_wait_private:"Soukromá hra: pošlete soupeři kód nebo pozvánku.",
       on_resume:"Máš rozehranou online hru – pokračovat", rematch:"Odveta", on_rematch_wait:"Čeká se, jestli soupeř chce odvetu…",
       on_rematch_opp:"Soupeř chce odvetu!", on_rematch_gone:"Soupeř už odešel.",
@@ -1340,7 +1376,7 @@
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
       desktop_mode:"Turn off Desktop site in your browser",
       lb_title:"Leaderboard", on_quick:"Quick game", on_quick_sub:"I will find you an opponent", on_private:"Private game (code only)", on_open:"Open games",
-      on_no_rooms:"Nobody is waiting right now. Create a game or try Quick game.", on_join_short:"Play", on_places:"{n} places",
+      on_no_rooms:"Nobody is waiting right now. Create a game or try Quick game.", on_join_short:"Join", on_places:"{n} places", on_rules_goal:"{n} places · to {g} pts", on_r_places:"Places", on_r_end:"End", on_r_priv:"Private", on_g_places:"Places", on_g_n:"{n} pts", on_create_btn:"Create", on_have_code:"Got a code?",
       on_wait_public:"Your game is in the list of open games. You can also send an invite.", on_wait_private:"Private game: send your opponent the code or an invite.",
       on_resume:"You have an online game in progress – continue", rematch:"Rematch", on_rematch_wait:"Waiting to see if your opponent wants a rematch…",
       on_rematch_opp:"Your opponent wants a rematch!", on_rematch_gone:"Your opponent has left.",
@@ -1431,7 +1467,7 @@
     return f < 1/3 ? 3 : f < 2/3 ? 2 : 1;
   }
   function effectiveEmpties(){ return ON.active ? ON.places : soloMode === "daily" ? 12 : placesChoice; }
-  function refillOn(){ return !ON.active && (soloMode === "arcade" || (!soloMode && goalPoints > 0)); }
+  function refillOn(){ if(ON.active) return ON.goal > 0; return soloMode === "arcade" || (!soloMode && goalPoints > 0); }
 
   var boardEl = document.getElementById("board");
   var cellsEl = document.getElementById("cells");
@@ -1463,7 +1499,7 @@
   function rnd(n){ return Math.floor(RNG()*n); }
   function seeded(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   var soloMode = null;
-  var ON = { active:false, room:null, code:null, seat:0, seed:0, places:14, moves:0, queue:{}, ch:null, hb:null, status:null, started:false, busy:false, players:null };   // null | "time" | "arcade" | "daily"
+  var ON = { active:false, room:null, code:null, seat:0, seed:0, places:14, goal:0, moves:0, queue:{}, ch:null, hb:null, status:null, started:false, busy:false, players:null };   // null | "time" | "arcade" | "daily"
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function eq(a,b){ return a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3]; }
   /* corners are [levý horní, pravý horní, pravý dolní, levý dolní]; rot = otočení po směru hodin */
@@ -1780,8 +1816,9 @@
     document.getElementById("score2").textContent = scores[1];
     document.getElementById("unit1").textContent = pointsWord(scores[0]);
     document.getElementById("unit2").textContent = pointsWord(scores[1]);
-    if(goalPoints && !ON.active){
-      document.getElementById("remaining").textContent = goalPoints;
+    var gp = ON.active ? ON.goal : goalPoints;
+    if(gp){
+      document.getElementById("remaining").textContent = gp;
       document.getElementById("remLbl").innerHTML = T("rem_goal");
     } else {
       document.getElementById("remaining").textContent = cells.filter(function(c){ return c.empty && c.placedBy===null; }).length;
@@ -3035,6 +3072,25 @@
 
   /* ---------- online duel ---------- */
   var titleOnline = document.getElementById("titleOnline");
+  var onSet = { places:14, goal:0, priv:0 };
+  try{ var _os = JSON.parse(localStorage.getItem("cornix_online_set") || "null"); if(_os) onSet = { places:[8,10,12,14].indexOf(_os.places)>=0?_os.places:14, goal:[0,10,20,30].indexOf(_os.goal)>=0?_os.goal:0, priv:_os.priv?1:0 }; }catch(e){}
+  function onSetPaint(){
+    document.querySelectorAll("[data-onset]").forEach(function(g){
+      var k = g.getAttribute("data-onset");
+      g.querySelectorAll("button").forEach(function(b){ b.classList.toggle("active", parseInt(b.getAttribute("data-v"),10) === onSet[k]); });
+    });
+  }
+  document.querySelectorAll("[data-onset] button").forEach(function(b){
+    b.addEventListener("click", function(){
+      sfx("select");
+      onSet[b.parentNode.getAttribute("data-onset")] = parseInt(b.getAttribute("data-v"),10);
+      try{ localStorage.setItem("cornix_online_set", JSON.stringify(onSet)); }catch(e){}
+      onSetPaint();
+    });
+  });
+  onSetPaint();
+  function rulesText(places, goal){ return goal ? T("on_rules_goal",{n:places, g:goal}) : T("on_places",{n:places}); }
+  function onTake(d){ ON.room = d.id; ON.code = d.code; ON.seed = d.seed; ON.places = d.places; ON.goal = d.goal || 0; if("seat" in d) ON.seat = d.seat; if(d.status) ON.status = d.status; }
   function onlineNote(msg, kind){ var n = document.getElementById("onlineNote"); n.innerHTML = msg || ""; n.className = "title-note" + (kind ? " " + kind : ""); }
   function onlineView(v){
     document.getElementById("onMain").hidden = v !== "main";
@@ -3060,8 +3116,8 @@
   });
   document.getElementById("onCreate").addEventListener("click", function(){
     sfx("select"); onlineNote(T("wait"));
-    var priv = document.getElementById("onPrivate").checked;
-    sb.rpc("cornix_duel_create", { p_places: placesChoice, p_private: priv }).then(function(r){
+    var priv = !!onSet.priv;
+    sb.rpc("cornix_duel_create2", { p_places: onSet.places, p_private: priv, p_goal: onSet.goal }).then(function(r){
       if(r.error){ onlineNote(errText(r.error), "err"); return; }
       onlineWaiting(r.data, priv);
     });
@@ -3091,20 +3147,20 @@
     clearInterval(roomsTimer); roomsTimer = setInterval(loadOpenRooms, 5000);
   });
   function onlineWaiting(d, priv){
-    ON.room = d.id; ON.code = d.code; ON.seat = 0; ON.seed = d.seed; ON.places = d.places;
+    onTake(d); ON.seat = 0;
     document.getElementById("onShowCode").textContent = ON.code;
-    document.getElementById("onWaitInfo").textContent = priv ? T("on_wait_private") : T("on_wait_public");
+    document.getElementById("onWaitInfo").textContent = rulesText(ON.places, ON.goal) + " · " + (priv ? T("on_wait_private") : T("on_wait_public"));
     onlineView("wait"); onlineNote("");
     onlineSubscribe();
   }
   function onlineJoined(d){
-    ON.room = d.id; ON.code = d.code; ON.seat = 1; ON.seed = d.seed; ON.places = d.places;
+    onTake(d); ON.seat = 1;
     onlineSubscribe();
     onlineStartGame();
   }
   document.getElementById("onQuick").addEventListener("click", function(){
     sfx("select"); onlineNote(T("wait"));
-    sb.rpc("cornix_duel_quick", { p_places: placesChoice }).then(function(r){
+    sb.rpc("cornix_duel_quick2", { p_places: onSet.places, p_goal: onSet.goal }).then(function(r){
       if(r.error){ onlineNote(errText(r.error), "err"); return; }
       if(r.data.seat === 0) onlineWaiting(r.data, false); else onlineJoined(r.data);
     });
@@ -3112,14 +3168,16 @@
   var roomsTimer = null;
   function loadOpenRooms(){
     if(titleOnline.hidden || document.getElementById("onMain").hidden){ clearInterval(roomsTimer); roomsTimer = null; return; }
-    sb.rpc("cornix_open_rooms").then(function(r){
+    sb.rpc("cornix_open_rooms2").then(function(r){
       var ul = document.getElementById("onRooms"); ul.innerHTML = "";
       var list = r.data || [];
       if(!list.length){ ul.innerHTML = '<li class="on-empty">' + T("on_no_rooms") + "</li>"; return; }
       list.forEach(function(rm){
         var li = document.createElement("li");
-        var nm = document.createElement("span"); nm.textContent = (rm.nickname || "") + " " + flagOf(rm.country);
-        var pl = document.createElement("small"); pl.textContent = T("on_places",{n:rm.places});
+        var nm = document.createElement("span"); nm.className = "on-who";
+        var nb = document.createElement("b"); nb.textContent = (rm.nickname || "") + " " + flagOf(rm.country);
+        var pl = document.createElement("small"); pl.textContent = rulesText(rm.places, rm.goal || 0);
+        nm.appendChild(nb); nm.appendChild(pl);
         var b = document.createElement("button"); b.type = "button"; b.textContent = T("on_join_short");
         b.addEventListener("click", function(){
           sfx("select"); onlineNote(T("wait"));
@@ -3128,7 +3186,7 @@
             onlineJoined(x.data);
           });
         });
-        li.appendChild(avatarHTML(rm.avatar_url, rm.nickname)); li.appendChild(nm); li.appendChild(pl); li.appendChild(b);
+        li.appendChild(avatarHTML(rm.avatar_url, rm.nickname)); li.appendChild(nm); li.appendChild(b);
         ul.appendChild(li);
       });
     });
@@ -3201,7 +3259,8 @@
     ON.moves = m.move_no;
     var cell = cells[m.cell];
     cell.placedBy = m.seat;
-    reshuffleAll(m.tile, null);
+    var refilled = refillOn() ? refillCell(m.cell) : null;
+    reshuffleAll(m.tile, refilled);
     filled++;
     selected = null;
     renderBoard(); renderOffer();
@@ -3293,7 +3352,7 @@
       overlay.classList.remove("show");
       document.getElementById("rematchBtn").hidden = true;
       ON.active = false;
-      ON.room = r.data.id; ON.code = r.data.code; ON.seat = r.data.seat; ON.seed = r.data.seed; ON.places = r.data.places; ON.status = r.data.status;
+      onTake(r.data);
       onlineSubscribe();
       onlineStartGame();
     });
@@ -3311,7 +3370,7 @@
     var d = ON.resume; if(!d) return;
     sfx("select");
     this.hidden = true;
-    ON.room = d.id; ON.code = d.code; ON.seat = d.seat; ON.seed = d.seed; ON.places = d.places; ON.status = d.status;
+    onTake(d);
     onlineSubscribe();
     onlineStartGame();
     if(d.status === "playing"){
