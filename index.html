@@ -310,7 +310,10 @@
   #mirrorFrame{ display:none; }
   .rotate-msg{ display:none; position:fixed; inset:0; z-index:9999; background:var(--bg, #0d1633); color:var(--text, #fff); flex-direction:column; align-items:center; justify-content:center; gap:14px; text-align:center; padding:24px; font-weight:800; font-size:20px; }
   .rotate-msg .rot-icon{ font-size:54px; line-height:1; }
-  @media (orientation: landscape){ html.phone .rotate-msg{ display:flex; } }
+  @media (orientation: landscape){ html.phone .rotate-msg:not(.desktop-msg){ display:flex; } }
+  html.desktop-mode .desktop-msg{ display:flex !important; font-size:6vw; }
+  html.desktop-mode .desktop-msg .rot-icon{ font-size:14vw; }
+  html.desktop-mode #rotateMsg{ display:none !important; }
   .remaining .n-top{ display:none; }
   @media (orientation: portrait){
     html.vs-on .wrap{ display:flex; flex-direction:column; gap:10px; padding-top:max(env(safe-area-inset-top, 0px), 36px); }
@@ -821,7 +824,7 @@
     <p class="title-note" id="titleNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.60</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.63</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -970,7 +973,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.60</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.63</span></p>
   </footer>
 
 </div>
@@ -983,7 +986,7 @@
     </div>
     <section class="rules">
     <div data-i18n="rules_html"></div>
-    <div class="legend" id="legend"></div>
+    <div class="legend" id="legend" hidden style="display:none"></div>
       </section>
   </div>
 </section>
@@ -1004,6 +1007,7 @@
   </div>
 </div>
 </div>
+<div class="rotate-msg desktop-msg" id="desktopMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱🖥️</div><div data-i18n="desktop_mode">Vypněte v prohlížeči Verzi pro počítač</div></div>
 <div class="rotate-msg" id="rotateMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱↻</div><div data-i18n="rotate">Otočte telefon na výšku</div></div>
 <script>
 (function(){
@@ -1036,7 +1040,7 @@
       a_empty:"Prázdné místo, rohy: {c}", a_filled:"Zaplněno hráčem {n}", a_used:"Použitý dílek", a_tile:"Dílek, rohy: {c}",
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
-      restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      desktop_mode:"Vypněte v prohlížeči Verzi pro počítač", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
       offline_sub:"Dva hráči, střídají se", duel_sub:"Dva hráči najednou, kdo dřív", online_sub:"Hra přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
@@ -1074,7 +1078,7 @@
       a_empty:"Empty place, corners: {c}", a_filled:"Filled by player {n}", a_used:"Used tile", a_tile:"Tile, corners: {c}",
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
-      restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
+      desktop_mode:"Turn off Desktop site in your browser", restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
       offline_sub:"Two players, taking turns", duel_sub:"Two players at once, fastest wins", online_sub:"Play over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
@@ -1127,6 +1131,17 @@
   var pegsEl  = document.getElementById("pegs");
   var IS_PHONE = Math.min(window.screen.width, window.screen.height) < 600;
   document.documentElement.classList.toggle("phone", IS_PHONE);
+  /* telefon v režimu "Verze pro počítač": dotyk a okno mnohem širší než displej */
+  function checkDesktopMode(){
+    var coarse = false;
+    try{ coarse = window.matchMedia("(pointer: coarse)").matches || (navigator.maxTouchPoints||0) > 0; }catch(e){}
+    var sw = Math.min(window.screen.width, window.screen.height);
+    var vw = Math.min(window.innerWidth, window.innerHeight);
+    var on = coarse && sw < 600 && vw > sw * 1.5;
+    document.documentElement.classList.toggle("desktop-mode", on);
+  }
+  checkDesktopMode();
+  window.addEventListener("resize", checkDesktopMode);
   var mirrorBoardEl = document.getElementById("mboard");
   var mirrorCellsEl = document.getElementById("mcells");
   var mirrorPegsEl  = document.getElementById("mpegs");
@@ -2102,13 +2117,15 @@
     scheduleFit();
   }
   document.getElementById("playBtn").addEventListener("click", function(){
-    sfx("select"); titleMain.hidden = true; titleModes.hidden = false; titleNote.textContent = "";
+    sfx("select");
+    if(!isFull()) enterFull(); titleMain.hidden = true; titleModes.hidden = false; titleNote.textContent = "";
   });
   document.getElementById("backBtn").addEventListener("click", function(){
     sfx("select"); titleModes.hidden = true; titleMain.hidden = false;
   });
   document.getElementById("howtoBtn").addEventListener("click", function(){ sfx("select"); setRules(true); });
   document.getElementById("offlineBtn").addEventListener("click", function(){
+    if(!isFull()) enterFull();
     document.querySelector('[data-vs="0"]').click();
     hideTitle();
     setStatus(T("st_start"));
