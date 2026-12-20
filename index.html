@@ -855,7 +855,7 @@
     <p class="title-note" id="soloNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.67</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.69</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1011,7 +1011,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.67</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.69</span></p>
   </footer>
 
 </div>
@@ -1085,9 +1085,9 @@
       m_arcade:"Arkáda", m_arcade_sub:"Hraj, dokud ti nedojde čas", m_daily:"Denní hádanka", m_daily_sub:"Jedna deska denně pro všechny",
       s_time:"Čas", s_left:"Zbývá", s_errors:"Chyby", s_score:"Body", s_best:"Rekord",
       share:"Sdílet výsledek", copied:"Výsledek je zkopírovaný, vložte ho kam chcete.",
-      so_start:"Vyber dílek a polož ho. Čas se spustí prvním ťuknutím.",
-      so_start_arc:"Máš 30 s. Každý správný dílek přidá 3 s, chyba 3 s ubere.",
-      so_good:'<span class="good">Správně!</span>', so_bad_time:'<span class="bad">To nesedí. +5 s</span>', so_bad_arc:'<span class="bad">To nesedí. −3 s</span>',
+      so_start:"Čas běží. Vyber dílek a polož ho na správné místo.",
+      so_start_arc:"Máš 2 minuty. Každý správný dílek přidá 10 s, chyba 5 s ubere.",
+      so_good:'<span class="good">Správně!</span>', so_bad_time:'<span class="bad">To nesedí. +5 s</span>', so_bad_arc:'<span class="bad">To nesedí. −5 s</span>',
       so_done:"Hotovo!", so_time_text:"Čas <b>{t}</b>{p}.", so_pen:" (z toho {s} s za chyby: {n})",
       so_best:"Rekord pro {n} míst: <b>{t}</b>", so_record:"Nový rekord!",
       so_timeup:"Čas vypršel!", so_arc_text:"Skóre <b>{s}</b>.", so_arc_best:"Rekord: <b>{s}</b>",
@@ -1136,9 +1136,9 @@
       m_arcade:"Arcade", m_arcade_sub:"Play until the clock runs out", m_daily:"Daily puzzle", m_daily_sub:"One board a day for everyone",
       s_time:"Time", s_left:"Left", s_errors:"Errors", s_score:"Score", s_best:"Best",
       share:"Share result", copied:"Result copied, paste it anywhere you like.",
-      so_start:"Pick a tile and place it. The clock starts with your first tap.",
-      so_start_arc:"You have 30 s. Every correct tile adds 3 s, a mistake takes 3 s.",
-      so_good:'<span class="good">Correct!</span>', so_bad_time:'<span class="bad">That does not fit. +5 s</span>', so_bad_arc:'<span class="bad">That does not fit. −3 s</span>',
+      so_start:"The clock is running. Pick a tile and place it.",
+      so_start_arc:"You have 2 minutes. Every correct tile adds 10 s, a mistake takes 5 s.",
+      so_good:'<span class="good">Correct!</span>', so_bad_time:'<span class="bad">That does not fit. +5 s</span>', so_bad_arc:'<span class="bad">That does not fit. −5 s</span>',
       so_done:"Done!", so_time_text:"Time <b>{t}</b>{p}.", so_pen:" (incl. {s} s for errors: {n})",
       so_best:"Best for {n} places: <b>{t}</b>", so_record:"New record!",
       so_timeup:"Time is up!", so_arc_text:"Score <b>{s}</b>.", so_arc_best:"Best: <b>{s}</b>",
@@ -1625,7 +1625,6 @@
       setStatus(T("st_picked",{n:side+1}));
       return;
     }
-    if(soloMode) soloClockStart();
     if(selected === i){
       rotateSelected();
     } else {
@@ -1806,8 +1805,13 @@
     var mirror = document.getElementById("mirrorFrame");
     var main = document.querySelector(".board-frame:not(.mirror)");
     var pods = { 0: gate.querySelector('[data-pod="0"]'), 1: gate.querySelector('[data-pod="1"]') };
-    var two = mirror && mirror.offsetParent !== null;
     function at(pod, x, y, flip){ pod.style.left = x+"px"; pod.style.top = y+"px"; pod.classList.toggle("flip", flip); }
+    var two = !soloMode && mirror && mirror.offsetParent !== null;
+    if(soloMode){
+      var rs = main.getBoundingClientRect();
+      at(pods[0], rs.left + rs.width/2, rs.top + rs.height/2, false);
+      return;
+    }
     if(two){
       var r0 = main.getBoundingClientRect(), r1 = mirror.getBoundingClientRect();
       at(pods[0], r0.left + r0.width/2, r0.top + r0.height/2, false);
@@ -1822,8 +1826,9 @@
     if(!gate) return;
     clearTimeout(gateTimer);
     gateReady = [false,false];
-    var wait = !!vsMode;
+    var wait = !!vsMode || !!soloMode;
     gate.hidden = !wait;
+    gate.querySelector('[data-pod="1"]').style.display = soloMode ? "none" : "";
     gate.querySelectorAll(".gate-pod").forEach(function(p){
       p.querySelector(".gate-hint").hidden = false;
       p.querySelector(".gate-go").hidden = false;
@@ -1840,8 +1845,8 @@
     sfx("select");
     var pod = document.querySelector('#duelGate [data-pod="'+side+'"]');
     pod.querySelector(".gate-go").hidden = true;
-    pod.querySelector(".gate-ok").hidden = false;
-    if(gateReady[0] && gateReady[1]) runCountdown();
+    pod.querySelector(".gate-ok").hidden = !!soloMode;
+    if(soloMode || (gateReady[0] && gateReady[1])) runCountdown();
   }
   function runCountdown(){
     var pods = document.querySelectorAll("#duelGate .gate-pod");
@@ -1857,6 +1862,7 @@
         document.getElementById("duelGate").hidden = true;
         document.documentElement.classList.remove("duel-wait");
         tone(880,.25,0,"triangle",.09);
+        if(soloMode) soloClockStart();
         return;
       }
       pods.forEach(function(p){
@@ -1871,7 +1877,7 @@
   }
   document.getElementById("newBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
   /* ---------- solo: na čas, arkáda, denní hádanka ---------- */
-  var soloT0 = 0, soloPenalty = 0, soloMistakes = 0, arcLeft = 30000, arcLast = 0, soloTimer = null;
+  var soloT0 = 0, soloPenalty = 0, soloMistakes = 0, arcLeft = 120000, arcLast = 0, soloTimer = null;
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
   function fmtMs(ms){
@@ -1892,7 +1898,7 @@
   function soloStop(){ if(soloTimer){ clearInterval(soloTimer); soloTimer = null; } }
   function soloReset(){
     soloStop();
-    soloT0 = 0; soloPenalty = 0; soloMistakes = 0; arcLeft = 30000; arcLast = 0;
+    soloT0 = 0; soloPenalty = 0; soloMistakes = 0; arcLeft = 120000; arcLast = 0;
     document.getElementById("shareBtn").hidden = true;
     document.getElementById("againBtn").hidden = false;
   }
@@ -1918,11 +1924,11 @@
     document.getElementById("soloLblA").textContent = T("s_time");
     if(soloMode === "arcade"){
       A.textContent = fmtMs(arcLeft);
-      A.classList.toggle("low", arcLeft < 6000);
+      A.classList.toggle("low", arcLeft < 15000);
       document.getElementById("soloLblB").textContent = T("s_score");
       B.textContent = scores[0];
       document.getElementById("soloLblC").textContent = T("s_best");
-      C.textContent = lsGet("cornix-best-arcade") || "–";
+      C.textContent = lsGet("cornix-best-arcade2") || "–";
     } else {
       A.textContent = fmtMs(soloElapsed());
       A.classList.remove("low");
@@ -1934,7 +1940,7 @@
   }
   function soloFlash(id){ var el = document.getElementById(id); el.classList.remove("plus"); void el.offsetWidth; el.classList.add("plus"); }
   function soloGood(){
-    if(soloMode === "arcade"){ arcLeft += 3000; soloFlash("soloA"); }
+    if(soloMode === "arcade"){ arcLeft += 10000; soloFlash("soloA"); }
     setStatus(T("so_good"));
     soloRender();
     if(soloMode !== "arcade" && filled >= EMPTY_COUNT) soloEnd();
@@ -1942,7 +1948,7 @@
   function soloBad(){
     soloMistakes++;
     if(soloMode === "arcade"){
-      arcLeft -= 3000;
+      arcLeft -= 5000;
       setStatus(T("so_bad_arc"));
       if(arcLeft <= 0){ arcLeft = 0; soloRender(); soloEnd(); return; }
     } else {
@@ -1961,9 +1967,9 @@
     trophy.textContent = "★"; trophy.style.color = "";
     if(soloMode === "arcade"){
       var sc = scores[0];
-      best = parseInt(lsGet("cornix-best-arcade") || "0", 10);
+      best = parseInt(lsGet("cornix-best-arcade2") || "0", 10);
       var rec = sc > best;
-      if(rec){ lsSet("cornix-best-arcade", String(sc)); best = sc; }
+      if(rec){ lsSet("cornix-best-arcade2", String(sc)); best = sc; }
       title = rec && sc > 0 ? T("so_record") : T("so_timeup");
       text = T("so_arc_text",{s:sc}) + '<span class="end-best">' + T("so_arc_best",{s:best}) + "</span>";
     } else {
