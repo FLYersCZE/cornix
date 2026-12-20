@@ -473,6 +473,7 @@
   .gate-num.pop{ animation:gatePop .8s ease-out; }
   @keyframes gatePop{ from{ transform:scale(1.7); opacity:0; } 25%{ opacity:1; } to{ transform:scale(1); opacity:1; } }
   html.duel-wait .board-frame, html.duel-wait .offer, html.duel-wait .offer-half{ filter:blur(9px); pointer-events:none; }
+  html.duel-wait .head-tools{ opacity:.35; pointer-events:none; filter:grayscale(.6); }
   .vs-divider{ position:fixed; top:0; bottom:0; left:50%; width:0; border-left:2px dashed var(--accent); opacity:.6; pointer-events:none; z-index:4; }
   .vs-divider[hidden]{ display:none; }
   .goal-note{ margin:-2px 2px 8px; font-size:12.5px; color:var(--muted); }
@@ -855,7 +856,7 @@
     <p class="title-note" id="soloNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.69</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.72</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1011,7 +1012,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.69</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.72</span></p>
   </footer>
 
 </div>
@@ -1190,6 +1191,12 @@
   var vsMode = false, selP = [null, null];
   /* vs mód: tuk na levé polovině patří hráči 1, na pravé hráči 2 */
   function sideOf(x){ return (x < window.innerWidth / 2) ? 0 : 1; }
+  /* solo: postupně těžší, 3 → 2 → 1 správný dílek v nabídce */
+  function soloCorrectTarget(){
+    if(soloMode === "arcade"){ var sc = scores[0]; return sc < 10 ? 3 : sc < 20 ? 2 : 1; }
+    var f = EMPTY_COUNT ? filled / EMPTY_COUNT : 0;
+    return f < 1/3 ? 3 : f < 2/3 ? 2 : 1;
+  }
   function effectiveEmpties(){ return soloMode === "daily" ? 12 : placesChoice; }
   function refillOn(){ return soloMode === "arcade" || (!soloMode && goalPoints > 0); }
 
@@ -1256,7 +1263,7 @@
     var fake = all.filter(function(t){ return t.fake; });
     shuffle(corr); shuffle(fake);
     var show = vsMode ? 5 : VISIBLE;
-    var k = vsMode ? Math.min(corr.length, 2 + rnd(2)) : Math.min(corr.length, 1 + rnd(3));
+    var k = soloMode ? Math.min(corr.length, soloCorrectTarget()) : vsMode ? Math.min(corr.length, 2 + rnd(2)) : Math.min(corr.length, 1 + rnd(3));
     var nf = Math.min(fake.length, show - k);
     var vis = corr.splice(0, k).concat(fake.splice(0, nf));
     shuffle(vis);
@@ -1787,6 +1794,7 @@
     RNG = soloMode === "daily" ? seeded(dailySeed()) : Math.random;
     EMPTY_COUNT = effectiveEmpties();
     soloReset();
+    filled = 0; scores = [0,0];
     generate();
     selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false;
     overlay.classList.remove("show");
