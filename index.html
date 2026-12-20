@@ -383,6 +383,11 @@
   .login-btn.big-btn.small svg{ width:14px; height:14px; }
   #titleMain{ margin-top:64px; width:min(70vw,320px); gap:12px; }
   #titleMain .big-btn{ min-height:52px; font-size:21px; border-width:3px; }
+  #titleSolo{ margin-top:40px; width:min(70vw,320px); gap:12px; }
+  #titleSolo .big-btn.mode{ min-height:52px; font-size:19px; border-width:3px; padding:4px 16px; gap:10px; }
+  #titleSolo .big-btn svg{ width:26px; height:26px; }
+  #titleSolo .mode-txt small{ font-size:10px; margin-top:2px; }
+  .big-btn.orange{ background:linear-gradient(#ffb14a,#f07a16 55%,#c4560a); }
   #titleModes{ margin-top:40px; width:min(70vw,320px); gap:12px; }
   #titleModes .big-btn.mode{ min-height:52px; font-size:21px; border-width:3px; padding:4px 16px; gap:10px; }
   #titleModes .big-btn svg{ width:26px; height:26px; }
@@ -438,6 +443,20 @@
   /* skryté posuvníky (posouvat jde dál) */
   html, body, *{ scrollbar-width:none; -ms-overflow-style:none; }
   *::-webkit-scrollbar{ display:none; width:0; height:0; }
+  /* solo */
+  .solo-bar{ display:none; }
+  html.solo-on .solo-bar{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:10px; margin-bottom:6px; }
+  html.solo-on .scorebar{ display:none; }
+  html.solo-on .turn-tag{ display:none; }
+  .solo-box{ display:flex; flex-direction:column; align-items:center; justify-content:center; padding:8px 6px; border-radius:var(--radius-sm,14px); background:var(--panel-grad); border:2px solid var(--panel-border); color:var(--panel-ink); box-shadow:var(--btn-shadow); }
+  .solo-box small{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; opacity:.8; }
+  .solo-box b{ font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; line-height:1.1; color:var(--accent); }
+  .solo-box b.low{ color:#ff5a4e; }
+  .solo-box b.plus{ animation:soloPlus .5s ease-out; }
+  @keyframes soloPlus{ from{ transform:scale(1.35); } to{ transform:scale(1); } }
+  #shareBtn[hidden], #againBtn[hidden]{ display:none; }
+  .overlay .card .end-menu{ margin-top:10px; }
+  .end-best{ display:block; margin:6px 0 0; font-weight:800; color:var(--accent); }
   /* duel: start a odpočet */
   .duel-gate{ position:fixed; inset:0; z-index:35; background:rgba(5,6,25,.35); pointer-events:none; }
   .duel-gate .gate-pod{ pointer-events:auto; }
@@ -447,6 +466,8 @@
   .gate-hint{ margin:0; font-size:18px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#ffd24a; text-shadow:0 2px 6px rgba(0,0,0,.7); }
   .gate-go{ min-width:170px; min-height:64px; font-size:28px; }
   .gate-go[hidden], .gate-ok[hidden], .gate-num[hidden], .gate-hint[hidden]{ display:none; }
+  .gate-no{ min-width:96px; min-height:38px; padding:4px 16px; border-radius:999px; border:2px solid rgba(255,255,255,.55); background:rgba(10,12,40,.65); color:#fff; font:inherit; font-size:16px; font-weight:800; cursor:pointer; }
+  .gate-no[hidden]{ display:none; }
   .gate-ok{ margin:0; font-size:15px; font-weight:800; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.7); }
   .gate-num{ font-size:110px; line-height:1; font-weight:900; color:#fff; text-shadow:0 4px 0 #a8640e, 0 10px 30px rgba(0,0,0,.6); }
   .gate-num.pop{ animation:gatePop .8s ease-out; }
@@ -819,13 +840,22 @@
   </div>
   <div class="title-menu" id="titleModes" hidden>
     <p class="title-sub" data-i18n="choose">Vyber režim hry</p>
+    <button class="big-btn orange mode" type="button" id="soloBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><span class="mode-txt"><b>Solo</b><small data-i18n="solo_sub">Hra pro jednoho</small></span></button>
     <button class="big-btn blue mode" type="button" id="offlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span class="mode-txt"><b>Offline</b><small data-i18n="offline_sub">Dva hráči, střídají se</small></span></button>
     <button class="big-btn purple mode" type="button" id="duelBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3"/></svg><span class="mode-txt"><b>Duel match</b><small data-i18n="duel_sub">Dva hráči najednou, kdo dřív</small></span></button>
     <button class="big-btn green mode is-soon" type="button" id="onlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="9" r="3" fill="currentColor"/><path d="M1.5 20c.6-3.8 3.3-5.8 7-5.8s6.4 2 7 5.8zM14 14.4c3.9-.6 7.4 1.2 8.3 5.6h-5.1c-.4-2.4-1.5-4.3-3.2-5.6z" fill="currentColor"/></svg><span class="mode-txt"><b>Online</b><small data-i18n="online_sub">Hra přes internet</small></span><em class="soon-badge" data-i18n="soon">Brzy</em></button>
     <p class="title-note" id="titleNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.64</span></p>
+  <div class="title-menu" id="titleSolo" hidden>
+    <p class="title-sub" data-i18n="solo_choose">Hra pro jednoho</p>
+    <button class="big-btn orange mode" type="button" data-solo="time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span class="mode-txt"><b data-i18n="m_time">Na čas</b><small data-i18n="m_time_sub">Zaplň desku co nejrychleji</small></span></button>
+    <button class="big-btn green mode" type="button" data-solo="arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="mode-txt"><b data-i18n="m_arcade">Arkáda</b><small data-i18n="m_arcade_sub">Hraj, dokud ti nedojde čas</small></span></button>
+    <button class="big-btn purple mode" type="button" data-solo="daily"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="mode-txt"><b data-i18n="m_daily">Denní hádanka</b><small data-i18n="m_daily_sub">Jedna deska denně pro všechny</small></span></button>
+    <p class="title-note" id="soloNote" aria-live="polite"></p>
+    <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
+  </div>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.67</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -933,6 +963,11 @@
     </div>
   </div>
 
+  <div class="solo-bar" id="soloBar">
+    <div class="solo-box"><small id="soloLblA">Čas</small><b id="soloA">0:00.0</b></div>
+    <div class="solo-box"><small id="soloLblB">Zbývá</small><b id="soloB">0</b></div>
+    <div class="solo-box"><small id="soloLblC">Chyby</small><b id="soloC">0</b></div>
+  </div>
   <div class="scorebar">
     <div class="player p1 active" id="panel1">
       <span class="turn-tag">Na tahu</span>
@@ -966,6 +1001,8 @@
         <h2 id="endTitle">Konec hry</h2>
         <p id="endText"></p>
         <button class="btn gold" id="againBtn" type="button" data-i18n="again">Hrát znovu</button>
+        <button class="btn gold" id="shareBtn" type="button" data-i18n="share" hidden>Sdílet výsledek</button>
+        <button class="btn end-menu" id="endMenuBtn" type="button" data-i18n="mainmenu">Hlavní menu</button>
       </div>
     </div>
   </div>
@@ -974,7 +1011,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.64</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.67</span></p>
   </footer>
 
 </div>
@@ -995,15 +1032,17 @@
 <div class="vs-divider" id="vsDivider" hidden></div>
 <div class="duel-gate" id="duelGate" hidden>
   <div class="gate-pod" data-pod="1">
-    <p class="gate-hint" data-i18n="ready">Připravte se!</p>
-    <button class="big-btn gold gate-go" type="button" data-go="1">Start</button>
+    <p class="gate-hint" data-i18n="ready_q">Připraven?</p>
+    <button class="big-btn gold gate-go" type="button" data-go="1" data-i18n="yes">Ano</button>
     <p class="gate-ok" data-i18n="waiting" hidden>Čeká se na soupeře…</p>
+    <button class="gate-no" type="button" data-no data-i18n="no">Ne</button>
     <div class="gate-num" hidden>3</div>
   </div>
   <div class="gate-pod" data-pod="0">
-    <p class="gate-hint" data-i18n="ready">Připravte se!</p>
-    <button class="big-btn gold gate-go" type="button" data-go="0">Start</button>
+    <p class="gate-hint" data-i18n="ready_q">Připraven?</p>
+    <button class="big-btn gold gate-go" type="button" data-go="0" data-i18n="yes">Ano</button>
     <p class="gate-ok" data-i18n="waiting" hidden>Čeká se na soupeře…</p>
+    <button class="gate-no" type="button" data-no data-i18n="no">Ne</button>
     <div class="gate-num" hidden>3</div>
   </div>
 </div>
@@ -1041,7 +1080,20 @@
       a_empty:"Prázdné místo, rohy: {c}", a_filled:"Zaplněno hráčem {n}", a_used:"Použitý dílek", a_tile:"Dílek, rohy: {c}",
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
-      desktop_mode:"Vypněte v prohlížeči Verzi pro počítač", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      desktop_mode:"Vypněte v prohlížeči Verzi pro počítač",
+      solo_sub:"Hra pro jednoho", solo_choose:"Hra pro jednoho", m_time:"Na čas", m_time_sub:"Zaplň desku co nejrychleji",
+      m_arcade:"Arkáda", m_arcade_sub:"Hraj, dokud ti nedojde čas", m_daily:"Denní hádanka", m_daily_sub:"Jedna deska denně pro všechny",
+      s_time:"Čas", s_left:"Zbývá", s_errors:"Chyby", s_score:"Body", s_best:"Rekord",
+      share:"Sdílet výsledek", copied:"Výsledek je zkopírovaný, vložte ho kam chcete.",
+      so_start:"Vyber dílek a polož ho. Čas se spustí prvním ťuknutím.",
+      so_start_arc:"Máš 30 s. Každý správný dílek přidá 3 s, chyba 3 s ubere.",
+      so_good:'<span class="good">Správně!</span>', so_bad_time:'<span class="bad">To nesedí. +5 s</span>', so_bad_arc:'<span class="bad">To nesedí. −3 s</span>',
+      so_done:"Hotovo!", so_time_text:"Čas <b>{t}</b>{p}.", so_pen:" (z toho {s} s za chyby: {n})",
+      so_best:"Rekord pro {n} míst: <b>{t}</b>", so_record:"Nový rekord!",
+      so_timeup:"Čas vypršel!", so_arc_text:"Skóre <b>{s}</b>.", so_arc_best:"Rekord: <b>{s}</b>",
+      so_daily_done:"Denní hádanka hotová!", so_daily_played:"Dnešní hádanku už máte za sebou.", so_daily_again:"Nová hádanka bude zítra.",
+      so_daily_title:"Denní hádanka {d}",
+      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
       offline_sub:"Dva hráči, střídají se", duel_sub:"Dva hráči najednou, kdo dřív", online_sub:"Hra přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
@@ -1079,7 +1131,20 @@
       a_empty:"Empty place, corners: {c}", a_filled:"Filled by player {n}", a_used:"Used tile", a_tile:"Tile, corners: {c}",
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
-      desktop_mode:"Turn off Desktop site in your browser", restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
+      desktop_mode:"Turn off Desktop site in your browser",
+      solo_sub:"Single player", solo_choose:"Single player", m_time:"Time trial", m_time_sub:"Fill the board as fast as you can",
+      m_arcade:"Arcade", m_arcade_sub:"Play until the clock runs out", m_daily:"Daily puzzle", m_daily_sub:"One board a day for everyone",
+      s_time:"Time", s_left:"Left", s_errors:"Errors", s_score:"Score", s_best:"Best",
+      share:"Share result", copied:"Result copied, paste it anywhere you like.",
+      so_start:"Pick a tile and place it. The clock starts with your first tap.",
+      so_start_arc:"You have 30 s. Every correct tile adds 3 s, a mistake takes 3 s.",
+      so_good:'<span class="good">Correct!</span>', so_bad_time:'<span class="bad">That does not fit. +5 s</span>', so_bad_arc:'<span class="bad">That does not fit. −3 s</span>',
+      so_done:"Done!", so_time_text:"Time <b>{t}</b>{p}.", so_pen:" (incl. {s} s for errors: {n})",
+      so_best:"Best for {n} places: <b>{t}</b>", so_record:"New record!",
+      so_timeup:"Time is up!", so_arc_text:"Score <b>{s}</b>.", so_arc_best:"Best: <b>{s}</b>",
+      so_daily_done:"Daily puzzle solved!", so_daily_played:"You have already played today's puzzle.", so_daily_again:"A new puzzle comes tomorrow.",
+      so_daily_title:"Daily puzzle {d}",
+      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
       offline_sub:"Two players, taking turns", duel_sub:"Two players at once, fastest wins", online_sub:"Play over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
@@ -1125,7 +1190,8 @@
   var vsMode = false, selP = [null, null];
   /* vs mód: tuk na levé polovině patří hráči 1, na pravé hráči 2 */
   function sideOf(x){ return (x < window.innerWidth / 2) ? 0 : 1; }
-  function effectiveEmpties(){ return placesChoice; }
+  function effectiveEmpties(){ return soloMode === "daily" ? 12 : placesChoice; }
+  function refillOn(){ return soloMode === "arcade" || (!soloMode && goalPoints > 0); }
 
   var boardEl = document.getElementById("board");
   var cellsEl = document.getElementById("cells");
@@ -1153,7 +1219,10 @@
   var pegs, cells, tiles, selected, turn, scores, filled, over, soundOn = true;
   var timeLimit = 0, turnLeft = 0, timerId = null, timerTurn = -1, timerGameId = 0, gameId = 0;
 
-  function rnd(n){ return Math.floor(Math.random()*n); }
+  var RNG = Math.random;
+  function rnd(n){ return Math.floor(RNG()*n); }
+  function seeded(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var soloMode = null;   // null | "time" | "arcade" | "daily"
   function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=rnd(i+1), t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
   function eq(a,b){ return a[0]===b[0]&&a[1]===b[1]&&a[2]===b[2]&&a[3]===b[3]; }
   /* corners are [levý horní, pravý horní, pravý dolní, levý dolní]; rot = otočení po směru hodin */
@@ -1556,6 +1625,7 @@
       setStatus(T("st_picked",{n:side+1}));
       return;
     }
+    if(soloMode) soloClockStart();
     if(selected === i){
       rotateSelected();
     } else {
@@ -1651,14 +1721,14 @@
 
     if(eq(shown, cell.pattern)){
       cell.placedBy = me;
-      var refilled = goalPoints ? refillCell(cellIndex) : null;
+      var refilled = refillOn() ? refillCell(cellIndex) : null;
       reshuffleAll(selIdx, refilled);
-      if(shuffleFieldsOn) shuffleFields();
+      if(shuffleFieldsOn && soloMode !== "daily") shuffleFields();
       filled++;
       scores[me] += 1;
       var bonusNote = "";
       var myCluster = cell.cluster;
-      if(!goalPoints && cells.every(function(c){ return !c.empty || c.cluster!==myCluster || c.placedBy!==null; })){
+      if(!soloMode && !goalPoints && cells.every(function(c){ return !c.empty || c.cluster!==myCluster || c.placedBy!==null; })){
         scores[me] += 2;
         bonusNote = T("bonus");
       }
@@ -1667,6 +1737,7 @@
       cell.el.classList.add("pop");
       if(cell.mel) cell.mel.classList.add("pop");
       burst(cellIndex);
+      if(soloMode){ soloGood(); return; }
       var done = goalPoints ? scores[me] >= goalPoints : filled >= EMPTY_COUNT;
       if(done){ endGame(me, true); return; }
       turn = 1 - turn;
@@ -1677,6 +1748,7 @@
       /* chybný dílek zůstane na svém místě v nabídce, nic se nezamíchá */
       sfx("bad");
       el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      if(soloMode){ soloBad(); renderOffer(); updateGhosts(); return; }
       turn = 1 - turn;
       renderOffer(); updateGhosts(); renderScore(me);
       setStatus(T("st_bad",{n:me+1, t:turn+1}));
@@ -1708,13 +1780,22 @@
 
   function newGame(){
     gameId++;
+    if(soloMode === "daily" && dailyResult()){
+      soloStop(); setSoloMode(null); showTitle();
+      titleMain.hidden = true; titleSolo.hidden = false; showDailyPlayed();
+      return;
+    }
+    RNG = soloMode === "daily" ? seeded(dailySeed()) : Math.random;
+    EMPTY_COUNT = effectiveEmpties();
+    soloReset();
     generate();
     selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false;
     overlay.classList.remove("show");
     document.getElementById("trophy").style.color = "";
     renderBoard(); renderOffer(); renderScore(-1);
-    setStatus(T("st_start"));
+    setStatus(soloMode ? (soloMode === "arcade" ? T("so_start_arc") : T("so_start")) : T("st_start"));
     syncDuelGate();
+    soloRender();
   }
 
   /* duel: dvě tlačítka Start u hráčů, pak odpočet 3, 2, 1 na jejich deskách */
@@ -1748,6 +1829,7 @@
       p.querySelector(".gate-go").hidden = false;
       p.querySelector(".gate-ok").hidden = true;
       p.querySelector(".gate-num").hidden = true;
+      p.querySelector(".gate-no").hidden = false;
     });
     document.documentElement.classList.toggle("duel-wait", wait);
     if(wait) requestAnimationFrame(function(){ requestAnimationFrame(placePods); });
@@ -1766,6 +1848,7 @@
     pods.forEach(function(p){
       p.querySelector(".gate-hint").hidden = true;
       p.querySelector(".gate-ok").hidden = true;
+      p.querySelector(".gate-no").hidden = true;
       p.querySelector(".gate-num").hidden = false;
     });
     var n = 3;
@@ -1787,7 +1870,158 @@
     })();
   }
   document.getElementById("newBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
+  /* ---------- solo: na čas, arkáda, denní hádanka ---------- */
+  var soloT0 = 0, soloPenalty = 0, soloMistakes = 0, arcLeft = 30000, arcLast = 0, soloTimer = null;
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function fmtMs(ms){
+    ms = Math.max(0, Math.round(ms/100)*100);
+    var m = Math.floor(ms/60000), sec = Math.floor(ms/1000) % 60, d = Math.floor(ms/100) % 10;
+    return m + ":" + (sec<10?"0":"") + sec + "." + d;
+  }
+  function todayParts(){ var d = new Date(); return [d.getFullYear(), d.getMonth()+1, d.getDate()]; }
+  function todayKey(){ var p = todayParts(); return "cornix-daily-" + p[0] + "-" + p[1] + "-" + p[2]; }
+  function todayLabel(){ var p = todayParts(); return p[2] + ". " + p[1] + ". " + p[0]; }
+  function dailySeed(){ var p = todayParts(); return p[0]*10000 + p[1]*100 + p[2]; }
+  function dailyResult(){ var v = lsGet(todayKey()); if(!v) return null; try{ return JSON.parse(v); }catch(e){ return null; } }
+  function setSoloMode(m){
+    soloMode = m;
+    document.documentElement.classList.toggle("solo-on", !!m);
+    if(!m){ soloStop(); RNG = Math.random; }
+  }
+  function soloStop(){ if(soloTimer){ clearInterval(soloTimer); soloTimer = null; } }
+  function soloReset(){
+    soloStop();
+    soloT0 = 0; soloPenalty = 0; soloMistakes = 0; arcLeft = 30000; arcLast = 0;
+    document.getElementById("shareBtn").hidden = true;
+    document.getElementById("againBtn").hidden = false;
+  }
+  function soloElapsed(){ return (soloT0 ? performance.now() - soloT0 : 0) + soloPenalty; }
+  function soloClockStart(){
+    if(!soloMode || over || soloT0) return;
+    soloT0 = performance.now(); arcLast = soloT0;
+    if(soloMode === "daily") lsSet(todayKey(), JSON.stringify({ started:1 }));
+    soloTimer = setInterval(soloTick, 100);
+  }
+  function soloTick(){
+    if(!soloMode || over){ soloStop(); return; }
+    if(soloMode === "arcade"){
+      var now = performance.now();
+      arcLeft -= now - arcLast; arcLast = now;
+      if(arcLeft <= 0){ arcLeft = 0; soloRender(); soloEnd(); return; }
+    }
+    soloRender();
+  }
+  function soloRender(){
+    if(!soloMode) return;
+    var A = document.getElementById("soloA"), B = document.getElementById("soloB"), C = document.getElementById("soloC");
+    document.getElementById("soloLblA").textContent = T("s_time");
+    if(soloMode === "arcade"){
+      A.textContent = fmtMs(arcLeft);
+      A.classList.toggle("low", arcLeft < 6000);
+      document.getElementById("soloLblB").textContent = T("s_score");
+      B.textContent = scores[0];
+      document.getElementById("soloLblC").textContent = T("s_best");
+      C.textContent = lsGet("cornix-best-arcade") || "–";
+    } else {
+      A.textContent = fmtMs(soloElapsed());
+      A.classList.remove("low");
+      document.getElementById("soloLblB").textContent = T("s_left");
+      B.textContent = Math.max(0, EMPTY_COUNT - filled);
+      document.getElementById("soloLblC").textContent = T("s_errors");
+      C.textContent = soloMistakes;
+    }
+  }
+  function soloFlash(id){ var el = document.getElementById(id); el.classList.remove("plus"); void el.offsetWidth; el.classList.add("plus"); }
+  function soloGood(){
+    if(soloMode === "arcade"){ arcLeft += 3000; soloFlash("soloA"); }
+    setStatus(T("so_good"));
+    soloRender();
+    if(soloMode !== "arcade" && filled >= EMPTY_COUNT) soloEnd();
+  }
+  function soloBad(){
+    soloMistakes++;
+    if(soloMode === "arcade"){
+      arcLeft -= 3000;
+      setStatus(T("so_bad_arc"));
+      if(arcLeft <= 0){ arcLeft = 0; soloRender(); soloEnd(); return; }
+    } else {
+      soloPenalty += 5000;
+      setStatus(T("so_bad_time"));
+    }
+    soloFlash("soloA");
+    soloRender();
+  }
+  function soloEnd(){
+    if(over) return;
+    over = true;
+    soloStop();
+    var title, text, best;
+    var trophy = document.getElementById("trophy");
+    trophy.textContent = "★"; trophy.style.color = "";
+    if(soloMode === "arcade"){
+      var sc = scores[0];
+      best = parseInt(lsGet("cornix-best-arcade") || "0", 10);
+      var rec = sc > best;
+      if(rec){ lsSet("cornix-best-arcade", String(sc)); best = sc; }
+      title = rec && sc > 0 ? T("so_record") : T("so_timeup");
+      text = T("so_arc_text",{s:sc}) + '<span class="end-best">' + T("so_arc_best",{s:best}) + "</span>";
+    } else {
+      var total = soloElapsed();
+      var pen = soloMistakes ? T("so_pen",{s:soloMistakes*5, n:soloMistakes}) : "";
+      text = T("so_time_text",{t:fmtMs(total), p:pen});
+      if(soloMode === "daily"){
+        lsSet(todayKey(), JSON.stringify({ t:Math.round(total), n:soloMistakes }));
+        title = T("so_daily_done");
+        document.getElementById("againBtn").hidden = true;
+        document.getElementById("shareBtn").hidden = false;
+      } else {
+        var key = "cornix-best-time-" + EMPTY_COUNT;
+        best = parseFloat(lsGet(key) || "0");
+        var recT = !best || total < best;
+        if(recT){ lsSet(key, String(Math.round(total))); best = total; }
+        title = recT ? T("so_record") : T("so_done");
+        text += '<span class="end-best">' + T("so_best",{n:EMPTY_COUNT, t:fmtMs(best)}) + "</span>";
+      }
+    }
+    document.getElementById("endTitle").textContent = title;
+    document.getElementById("endText").innerHTML = text;
+    sfx("end");
+    setTimeout(function(){ overlay.classList.add("show"); }, 650);
+  }
+  function shareDaily(r, noteEl){
+    var msg = T("share_text",{d:todayLabel(), t:fmtMs(r.t), n:r.n}) + "\nhttps://flyerscze.github.io/cornix/";
+    if(navigator.share){ navigator.share({ text: msg }).catch(function(){}); return; }
+    try{
+      navigator.clipboard.writeText(msg).then(function(){ if(noteEl) noteEl.textContent = T("copied"); });
+    }catch(e){ if(noteEl) noteEl.textContent = msg; }
+  }
+  function startSolo(m){
+    setSoloMode(m);
+    document.querySelector('[data-vs="0"]').click();   // přepne rozložení na jednu desku a spustí hru
+  }
+  function showDailyPlayed(){
+    var note = document.getElementById("soloNote");
+    var r = dailyResult();
+    note.innerHTML = T("so_daily_played") + (r && r.t !== undefined ? " " + T("so_time_text",{t:fmtMs(r.t), p:""}) : "") + " " + T("so_daily_again");
+    if(r && r.t !== undefined){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "link-btn"; b.textContent = T("share");
+      b.style.display = "block"; b.style.margin = "6px auto 0";
+      b.addEventListener("click", function(){ shareDaily(r, note); });
+      note.appendChild(b);
+    }
+  }
+  document.getElementById("shareBtn").addEventListener("click", function(){
+    var r = dailyResult(); if(r && r.t !== undefined) shareDaily(r, document.getElementById("endText"));
+  });
+
   document.getElementById("againBtn").addEventListener("click", function(){ sfx("select"); newGame(); });
+  document.getElementById("endMenuBtn").addEventListener("click", function(){
+    sfx("select");
+    overlay.classList.remove("show");
+    showTitle();
+  });
   var soundBtn = document.getElementById("soundBtn");
   soundBtn.addEventListener("click", function(){
     soundOn = !soundOn;
@@ -1851,7 +2085,7 @@
     setStatus(T("st_timeout",{t:turn+1}));
   }
   function syncTimer(){
-    if(over || !timeLimit){ stopTimer(); return; }
+    if(over || !timeLimit || soloMode){ stopTimer(); return; }
     if(timerId && timerTurn===turn && timerGameId===gameId) return;
     timerTurn = turn; timerGameId = gameId;
     startTurnTimer();
@@ -1931,7 +2165,7 @@
     if("goal" in p && p.goal !== goalPoints){ goalPoints = p.goal; changed = true; }
     if("limit" in p && p.limit !== timeLimit){ timeLimit = p.limit; changed = true; }
     if("shuffle" in p && p.shuffle !== shuffleFieldsOn){ shuffleFieldsOn = p.shuffle; changed = true; }
-    if(!changed) return;
+    if(!changed || soloMode === "daily") return;
     EMPTY_COUNT = effectiveEmpties();
     timerTurn = -1;
     newGame();
@@ -2053,6 +2287,15 @@
     b.addEventListener("click", function(){ playerReady(parseInt(b.getAttribute("data-go"),10)); });
   });
   window.addEventListener("resize", placePods);
+  document.querySelectorAll("#duelGate [data-no]").forEach(function(b){
+    b.addEventListener("click", function(){
+      clearTimeout(gateTimer);
+      document.getElementById("duelGate").hidden = true;
+      document.documentElement.classList.remove("duel-wait");
+      sfx("select");
+      showTitle();
+    });
+  });
 
   /* ---------- obrázky z GitHubu (lokálně i online) ---------- */
   var IMG_ABS = ["https://flyerscze.github.io/cornix/img/", "https://flyerscze.github.io/ctyri-rohy/img/"];
@@ -2091,6 +2334,7 @@
     syncHdrSound();
     renderScore(-1);
     renderBoard(); renderOffer();
+    soloRender();
   }
   function setLang(l){
     LANG = l;
@@ -2109,7 +2353,8 @@
   var titleNote = document.getElementById("titleNote");
   function showTitle(){
     titleEl.hidden = false;
-    titleMain.hidden = false; titleModes.hidden = true; titleNote.textContent = "";
+    titleMain.hidden = false; titleModes.hidden = true; titleSolo.hidden = true; titleNote.textContent = "";
+    soloStop();
     document.documentElement.classList.add("on-title");
   }
   function hideTitle(){
@@ -2125,13 +2370,31 @@
     sfx("select"); titleModes.hidden = true; titleMain.hidden = false;
   });
   document.getElementById("howtoBtn").addEventListener("click", function(){ sfx("select"); setRules(true); });
+  var titleSolo = document.getElementById("titleSolo");
+  document.getElementById("soloBtn").addEventListener("click", function(){
+    sfx("select"); titleModes.hidden = true; titleSolo.hidden = false; document.getElementById("soloNote").textContent = "";
+  });
+  document.getElementById("soloBackBtn").addEventListener("click", function(){
+    sfx("select"); titleSolo.hidden = true; titleModes.hidden = false;
+  });
+  document.querySelectorAll("[data-solo]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var m = b.getAttribute("data-solo");
+      if(m === "daily" && dailyResult()){ showDailyPlayed(); return; }
+      if(!isFull()) enterFull();
+      startSolo(m);
+      hideTitle();
+    });
+  });
   document.getElementById("offlineBtn").addEventListener("click", function(){
+    setSoloMode(null);
     if(!isFull()) enterFull();
     document.querySelector('[data-vs="0"]').click();
     hideTitle();
     setStatus(T("st_start"));
   });
   document.getElementById("duelBtn").addEventListener("click", function(){
+    setSoloMode(null);
     document.querySelector('[data-vs="1"]').click();
     hideTitle();
   });
