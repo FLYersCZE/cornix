@@ -287,6 +287,7 @@
   .settings .controls .btn.icon{ min-width:40px; padding:5px 8px; }
   .limit-switch{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:0 0 8px; }
   .limit-switch .theme-btn{ min-height:34px; padding:5px 4px; font-size:12px; gap:0; }
+  .theme-switch .theme-btn{ min-height:40px; padding:5px 4px; gap:3px; }
   .settings{ position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:16px; margin:0; border:0; border-radius:0; background:var(--overlay-bg); backdrop-filter:blur(3px); }
   .settings[hidden]{ display:none; }
   .settings-card{ width:100%; max-width:440px; max-height:calc(100dvh - 32px); overflow:auto; padding:14px 16px 8px; border-radius:var(--radius-lg); background:var(--card-grad); border:2px solid var(--card-border); color:var(--card-ink); box-shadow:0 20px 44px rgba(0,0,0,.45); animation:pop .4s cubic-bezier(.2,1.5,.4,1); }
@@ -435,18 +436,17 @@
   html, body, *{ scrollbar-width:none; -ms-overflow-style:none; }
   *::-webkit-scrollbar{ display:none; width:0; height:0; }
   /* duel: start a odpočet */
-  .duel-gate{ position:fixed; inset:0; z-index:35; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; background:rgba(5,6,25,.45); }
+  .duel-gate{ position:fixed; inset:0; z-index:35; background:rgba(5,6,25,.35); }
   .duel-gate[hidden]{ display:none; }
-  .duel-gate .flip{ display:inline-block; transform:rotate(180deg); }
-  .gate-hint{ margin:0; font-size:20px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#ffd24a; text-shadow:0 2px 6px rgba(0,0,0,.6); }
-  .gate-go{ flex-direction:column; gap:0; min-width:180px; min-height:110px; border-radius:28px; font-size:30px; line-height:1.1; }
-  .gate-count{ display:flex; flex-direction:column; align-items:center; gap:14px; line-height:.95; font-size:96px; font-weight:900; color:#fff; text-shadow:0 4px 0 #a8640e, 0 10px 30px rgba(0,0,0,.6); }
-  .gate-count[hidden]{ display:none; }
-  .gate-go[hidden]{ display:none; }
-  .gate-count.pop span{ animation:gatePop .8s ease-out; }
-  @keyframes gatePop{ from{ transform:scale(1.6); opacity:0; } 25%{ opacity:1; } to{ transform:scale(1); opacity:1; } }
-  .gate-count .flip.pop, .gate-count.pop .flip{ animation-name:gatePopFlip; }
-  @keyframes gatePopFlip{ from{ transform:rotate(180deg) scale(1.6); opacity:0; } 25%{ opacity:1; } to{ transform:rotate(180deg) scale(1); opacity:1; } }
+  .gate-pod{ position:absolute; left:50%; top:50%; width:240px; margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; transform:translate(-50%,-50%); }
+  .gate-pod.flip{ transform:translate(-50%,-50%) rotate(180deg); }
+  .gate-hint{ margin:0; font-size:18px; font-weight:900; letter-spacing:.06em; text-transform:uppercase; color:#ffd24a; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+  .gate-go{ min-width:170px; min-height:64px; font-size:28px; }
+  .gate-go[hidden], .gate-ok[hidden], .gate-num[hidden], .gate-hint[hidden]{ display:none; }
+  .gate-ok{ margin:0; font-size:15px; font-weight:800; color:#fff; text-shadow:0 2px 6px rgba(0,0,0,.7); }
+  .gate-num{ font-size:110px; line-height:1; font-weight:900; color:#fff; text-shadow:0 4px 0 #a8640e, 0 10px 30px rgba(0,0,0,.6); }
+  .gate-num.pop{ animation:gatePop .8s ease-out; }
+  @keyframes gatePop{ from{ transform:scale(1.7); opacity:0; } 25%{ opacity:1; } to{ transform:scale(1); opacity:1; } }
   html.duel-wait .board-frame, html.duel-wait .offer, html.duel-wait .offer-half{ filter:blur(9px); pointer-events:none; }
   .vs-divider{ position:fixed; top:0; bottom:0; left:50%; width:0; border-left:2px dashed var(--accent); opacity:.6; pointer-events:none; z-index:4; }
   .vs-divider[hidden]{ display:none; }
@@ -820,7 +820,7 @@
     <p class="title-note" id="titleNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.54</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.57</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -872,7 +872,7 @@
     </button>
     <button class="theme-btn" type="button" data-theme-btn="wood" aria-pressed="false">
       <span class="swatches" aria-hidden="true"><i style="background:#8a5a33"></i><i style="background:#f7ecd7"></i><i style="background:#c4502e"></i></span>
-      <span data-i18n="th_wood">Dřevěná deskovka</span>
+      <span data-i18n="th_wood">Dřevo</span>
     </button>
     </nav>
     <p class="label" data-i18n="lbl_gamesound">Hra a zvuk</p>
@@ -917,6 +917,7 @@
       <button class="theme-btn active" type="button" data-shuffle="0" aria-pressed="true" data-i18n="off">Vypnuto</button>
       <button class="theme-btn" type="button" data-shuffle="1" aria-pressed="false" data-i18n="on">Zapnuto</button>
     </div>
+    <p class="goal-note settings-note" data-i18n="restart_note">Změny pravidel začnou novou hru po zavření nastavení.</p>
     </div>
   </section>
 
@@ -968,7 +969,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.54</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.57</span></p>
   </footer>
 
 </div>
@@ -988,10 +989,19 @@
 
 <div class="vs-divider" id="vsDivider" hidden></div>
 <div class="duel-gate" id="duelGate" hidden>
-  <div class="gate-half flip"><p class="gate-hint" data-i18n="ready">Připravte se!</p></div>
-  <button class="big-btn gold gate-go" type="button" id="duelGo"><span class="flip">Start</span><span>Start</span></button>
-  <div class="gate-count" id="gateCount" hidden><span class="flip" id="gateNumTop">3</span><span id="gateNum">3</span></div>
-  <div class="gate-half"><p class="gate-hint" data-i18n="ready">Připravte se!</p></div>
+  <div class="gate-pod" data-pod="1">
+    <p class="gate-hint" data-i18n="ready">Připravte se!</p>
+    <button class="big-btn gold gate-go" type="button" data-go="1">Start</button>
+    <p class="gate-ok" data-i18n="waiting" hidden>Čeká se na soupeře…</p>
+    <div class="gate-num" hidden>3</div>
+  </div>
+  <div class="gate-pod" data-pod="0">
+    <p class="gate-hint" data-i18n="ready">Připravte se!</p>
+    <button class="big-btn gold gate-go" type="button" data-go="0">Start</button>
+    <p class="gate-ok" data-i18n="waiting" hidden>Čeká se na soupeře…</p>
+    <div class="gate-num" hidden>3</div>
+  </div>
+</div>
 </div>
 <div class="rotate-msg" id="rotateMsg" role="alert"><div class="rot-icon" aria-hidden="true">📱↻</div><div data-i18n="rotate">Otočte telefon na výšku</div></div>
 <script>
@@ -1000,7 +1010,7 @@
   /* ---------- jazyky ---------- */
   var STR = {
     cs: {
-      settings:"Nastavení", close:"Zavřít", lbl_theme:"Grafický styl", th_dark:"Tmavý", th_light:"Světlý", th_retro:"Retro", th_wood:"Dřevěná deskovka",
+      settings:"Nastavení", close:"Zavřít", lbl_theme:"Grafický styl", th_dark:"Tmavý", th_light:"Světlý", th_retro:"Retro", th_wood:"Dřevo",
       lbl_gamesound:"Hra a zvuk", newgame:"Nová hra", lbl_time:"Čas na tah", nolimit:"Bez limitu", lbl_places:"Počet míst", places_n:"{n} míst",
       lbl_end:"Konec hry", by_places:"Podle míst", pts_n:"{n} bodů",
       goal_note:"Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.",
@@ -1025,7 +1035,7 @@
       a_empty:"Prázdné místo, rohy: {c}", a_filled:"Zaplněno hráčem {n}", a_used:"Použitý dílek", a_tile:"Dílek, rohy: {c}",
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
-      ready:"Připravte se!", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
       offline_sub:"Dva hráči, střídají se", duel_sub:"Dva hráči najednou, kdo dřív", online_sub:"Hra přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
@@ -1038,7 +1048,7 @@
         '<p><b>Konec:</b> po zaplnění všech míst, nebo když někdo dosáhne zvoleného cíle bodů. Vyhrává hráč s více body.</p>'
     },
     en: {
-      settings:"Settings", close:"Close", lbl_theme:"Visual style", th_dark:"Dark", th_light:"Light", th_retro:"Retro", th_wood:"Wooden board",
+      settings:"Settings", close:"Close", lbl_theme:"Visual style", th_dark:"Dark", th_light:"Light", th_retro:"Retro", th_wood:"Wood",
       lbl_gamesound:"Game and sound", newgame:"New game", lbl_time:"Time per move", nolimit:"No limit", lbl_places:"Number of places", places_n:"{n} places",
       lbl_end:"End of game", by_places:"By places", pts_n:"{n} points",
       goal_note:"In points mode, a new empty place appears at random after every correct placement.",
@@ -1063,7 +1073,7 @@
       a_empty:"Empty place, corners: {c}", a_filled:"Filled by player {n}", a_used:"Used tile", a_tile:"Tile, corners: {c}",
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
-      ready:"Get ready!", rotate:"Please turn your phone upright", visit:"Visit our website",
+      restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
       offline_sub:"Two players, taking turns", duel_sub:"Two players at once, fastest wins", online_sub:"Play over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
@@ -1690,21 +1700,57 @@
     syncDuelGate();
   }
 
-  /* duel: okno Start a odpočet 3, 2, 1 */
-  var gateTimer = null;
+  /* duel: dvě tlačítka Start u hráčů, pak odpočet 3, 2, 1 na jejich deskách */
+  var gateTimer = null, gateReady = [false,false];
+  function placePods(){
+    var gate = document.getElementById("duelGate");
+    if(!gate || gate.hidden) return;
+    var mirror = document.getElementById("mirrorFrame");
+    var main = document.querySelector(".board-frame:not(.mirror)");
+    var pods = { 0: gate.querySelector('[data-pod="0"]'), 1: gate.querySelector('[data-pod="1"]') };
+    var two = mirror && mirror.offsetParent !== null;
+    function at(pod, x, y, flip){ pod.style.left = x+"px"; pod.style.top = y+"px"; pod.classList.toggle("flip", flip); }
+    if(two){
+      var r0 = main.getBoundingClientRect(), r1 = mirror.getBoundingClientRect();
+      at(pods[0], r0.left + r0.width/2, r0.top + r0.height/2, false);
+      at(pods[1], r1.left + r1.width/2, r1.top + r1.height/2, true);
+    } else {
+      at(pods[0], window.innerWidth*0.25, window.innerHeight/2, false);
+      at(pods[1], window.innerWidth*0.75, window.innerHeight/2, false);
+    }
+  }
   function syncDuelGate(){
     var gate = document.getElementById("duelGate");
     if(!gate) return;
     clearTimeout(gateTimer);
+    gateReady = [false,false];
     var wait = !!vsMode;
     gate.hidden = !wait;
-    document.getElementById("duelGo").hidden = false;
-    document.getElementById("gateCount").hidden = true;
+    gate.querySelectorAll(".gate-pod").forEach(function(p){
+      p.querySelector(".gate-hint").hidden = false;
+      p.querySelector(".gate-go").hidden = false;
+      p.querySelector(".gate-ok").hidden = true;
+      p.querySelector(".gate-num").hidden = true;
+    });
     document.documentElement.classList.toggle("duel-wait", wait);
+    if(wait) requestAnimationFrame(function(){ requestAnimationFrame(placePods); });
+  }
+  function playerReady(side){
+    if(gateReady[side]) return;
+    gateReady[side] = true;
+    sfx("select");
+    var pod = document.querySelector('#duelGate [data-pod="'+side+'"]');
+    pod.querySelector(".gate-go").hidden = true;
+    pod.querySelector(".gate-ok").hidden = false;
+    if(gateReady[0] && gateReady[1]) runCountdown();
   }
   function runCountdown(){
-    var go = document.getElementById("duelGo"), cnt = document.getElementById("gateCount");
-    go.hidden = true; cnt.hidden = false;
+    var pods = document.querySelectorAll("#duelGate .gate-pod");
+    pods.forEach(function(p){
+      p.querySelector(".gate-hint").hidden = true;
+      p.querySelector(".gate-ok").hidden = true;
+      p.querySelector(".gate-num").hidden = false;
+    });
     var n = 3;
     (function step(){
       if(n === 0){
@@ -1713,9 +1759,11 @@
         tone(880,.25,0,"triangle",.09);
         return;
       }
-      document.getElementById("gateNum").textContent = n;
-      document.getElementById("gateNumTop").textContent = n;
-      cnt.classList.remove("pop"); void cnt.offsetWidth; cnt.classList.add("pop");
+      pods.forEach(function(p){
+        var el = p.querySelector(".gate-num");
+        el.textContent = n;
+        el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop");
+      });
       tone(520,.12,0,"sine",.08);
       n--;
       gateTimer = setTimeout(step, 800);
@@ -1793,15 +1841,13 @@
   }
   document.querySelectorAll("[data-limit]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      timeLimit = parseInt(btn.getAttribute("data-limit"), 10) || 0;
+      markPending("limit", parseInt(btn.getAttribute("data-limit"), 10) || 0);
       document.querySelectorAll("[data-limit]").forEach(function(b){
         var on = b === btn;
         b.classList.toggle("active", on);
         b.setAttribute("aria-pressed", String(on));
       });
       sfx("select");
-      timerTurn = -1;
-      syncTimer();
     });
   });
 
@@ -1814,21 +1860,18 @@
   }
   document.querySelectorAll("[data-places]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      placesChoice = parseInt(btn.getAttribute("data-places"), 10) || 6;
-      EMPTY_COUNT = effectiveEmpties();
+      markPending("places", parseInt(btn.getAttribute("data-places"), 10) || 6);
       setGroupActive(btn);
       sfx("select");
-      newGame();
     });
   });
   document.querySelectorAll("[data-goal]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      goalPoints = parseInt(btn.getAttribute("data-goal"), 10) || 0;
-      EMPTY_COUNT = effectiveEmpties();
+      var g = parseInt(btn.getAttribute("data-goal"), 10) || 0;
+      markPending("goal", g);
       setGroupActive(btn);
-      document.getElementById("goalNote").hidden = !goalPoints;
+      document.getElementById("goalNote").hidden = !g;
       sfx("select");
-      newGame();
     });
   });
   document.querySelectorAll("[data-vs]").forEach(function(btn){
@@ -1847,7 +1890,7 @@
   });
   document.querySelectorAll("[data-shuffle]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      shuffleFieldsOn = btn.getAttribute("data-shuffle") === "1";
+      markPending("shuffle", btn.getAttribute("data-shuffle") === "1");
       setGroupActive(btn);
       sfx("select");
     });
@@ -1860,8 +1903,26 @@
     var any = !settingsEl.hidden || !document.getElementById("rulesModal").hidden;
     document.documentElement.classList.toggle("modal-open", any);
   }
+  /* změny pravidel se projeví až po zavření nastavení, jednou novou hrou */
+  var pend = null;
+  function markPending(k, v){ pend = pend || {}; pend[k] = v; }
+  function applyPending(){
+    if(!pend) return;
+    var p = pend; pend = null;
+    var changed = false;
+    if("places" in p && p.places !== placesChoice){ placesChoice = p.places; changed = true; }
+    if("goal" in p && p.goal !== goalPoints){ goalPoints = p.goal; changed = true; }
+    if("limit" in p && p.limit !== timeLimit){ timeLimit = p.limit; changed = true; }
+    if("shuffle" in p && p.shuffle !== shuffleFieldsOn){ shuffleFieldsOn = p.shuffle; changed = true; }
+    if(!changed) return;
+    EMPTY_COUNT = effectiveEmpties();
+    timerTurn = -1;
+    newGame();
+    syncTimer();
+  }
   function setSettings(open){
     settingsEl.hidden = !open;
+    if(!open) applyPending();
     syncModalLock();
     settingsBtn.setAttribute("aria-expanded", String(open));
     if(open) document.getElementById("closeSettings").focus();
@@ -1956,7 +2017,7 @@
   function scheduleFit(){
     if(fitPending) return;
     fitPending = true;
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fitPending = false; fitBoards(); }); });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ fitPending = false; fitBoards(); placePods(); }); });
   }
   window.addEventListener("resize", scheduleFit);
   window.addEventListener("orientationchange", scheduleFit);
@@ -1971,7 +2032,10 @@
 
   newGame();
   scheduleFit();
-  document.getElementById("duelGo").addEventListener("click", runCountdown);
+  document.querySelectorAll("#duelGate [data-go]").forEach(function(b){
+    b.addEventListener("click", function(){ playerReady(parseInt(b.getAttribute("data-go"),10)); });
+  });
+  window.addEventListener("resize", placePods);
 
   /* ---------- obrázky z GitHubu (lokálně i online) ---------- */
   var IMG_ABS = ["https://flyerscze.github.io/cornix/img/", "https://flyerscze.github.io/ctyri-rohy/img/"];
