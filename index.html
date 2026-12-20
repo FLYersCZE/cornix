@@ -476,6 +476,17 @@
   @keyframes onPulse{ 50%{ opacity:.45; } }
   .title-note.err{ color:#ff8a80; } .title-note.ok{ color:#9df59a; }
   html.online-on .turn-tag{ display:none; }
+  .on-priv{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; color:#d8d4ff; }
+  .on-priv input{ width:18px; height:18px; accent-color:#ffd24a; }
+  .on-rooms{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; max-height:180px; overflow-y:auto; }
+  .on-rooms li{ display:grid; grid-template-columns:28px 1fr auto auto; gap:8px; align-items:center; padding:6px 8px; border-radius:12px; background:rgba(255,255,255,.08); font-size:14px; font-weight:700; }
+  .on-rooms li span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .on-rooms li small{ opacity:.8; font-size:12px; }
+  .on-rooms li button{ border:0; border-radius:999px; padding:5px 12px; font:inherit; font-size:12px; font-weight:900; background:#2fa52a; color:#fff; cursor:pointer; }
+  .on-rooms .on-empty{ display:block; text-align:center; font-weight:600; font-size:13px; opacity:.8; background:none; }
+  .on-resume{ min-height:44px; font-size:14px; }
+  .on-resume[hidden], #rematchBtn[hidden]{ display:none; }
+  #titleOnline .big-btn.gold.mode{ color:#4a2306; }
   /* solo */
   /* online: účet a žebříček */
   .title-top-right{ display:flex; align-items:center; gap:8px; }
@@ -927,6 +938,7 @@
     <div class="title-logo-text" id="logoText" hidden>Corn<span>ix</span></div>
   </div>
   <div class="title-menu" id="titleMain">
+    <button class="big-btn green small on-resume" type="button" id="onResume" hidden data-i18n="on_resume">Máš rozehranou online hru – pokračovat</button>
     <button class="big-btn gold" type="button" id="playBtn"><span data-i18n="play">Hrát</span></button>
     <button class="big-btn blue" type="button" id="howtoBtn"><span data-i18n="howto">Pravidla</span></button>
   </div>
@@ -948,7 +960,11 @@
   </div>
   <div class="title-menu" id="titleOnline" hidden>
     <div id="onMain" class="on-col">
-      <button class="big-btn green mode" type="button" id="onCreate"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="mode-txt"><b data-i18n="on_create">Vytvořit hru</b><small data-i18n="on_create_sub">Pošli kód soupeři</small></span></button>
+      <button class="big-btn gold mode" type="button" id="onQuick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="mode-txt"><b data-i18n="on_quick">Rychlá hra</b><small data-i18n="on_quick_sub">Najdu ti soupeře</small></span></button>
+      <button class="big-btn green mode" type="button" id="onCreate"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="mode-txt"><b data-i18n="on_create">Vytvořit hru</b><small data-i18n="on_create_sub">Počkej na soupeře nebo pošli kód</small></span></button>
+      <label class="on-priv"><input type="checkbox" id="onPrivate"> <span data-i18n="on_private">Soukromá hra (jen s kódem)</span></label>
+      <p class="mode-sec" data-i18n="on_open">Otevřené hry</p>
+      <ul class="on-rooms" id="onRooms"></ul>
       <form class="on-join" id="onJoinForm" novalidate>
         <input class="auth-in on-code-in" id="onCode" type="text" maxlength="6" autocomplete="off" autocapitalize="characters" data-i18n-ph="on_code_ph" placeholder="KÓD">
         <button class="big-btn blue small" type="submit" data-i18n="on_join">Připojit</button>
@@ -958,13 +974,14 @@
       <p class="title-sub" data-i18n="on_code_lbl">Kód hry</p>
       <div class="on-code" id="onShowCode">-----</div>
       <p class="on-wait-txt" data-i18n="on_waiting">Čekám na soupeře…</p>
+      <p class="title-note" id="onWaitInfo"></p>
       <button class="big-btn gold small" type="button" id="onShare" data-i18n="on_share">Poslat pozvánku</button>
       <button class="back-btn" type="button" id="onCancel"><span data-i18n="on_cancel">Zrušit</span></button>
     </div>
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.81</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.82</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1163,7 +1180,9 @@
         <p id="endText"></p>
         <button class="btn gold" id="againBtn" type="button" data-i18n="again">Hrát znovu</button>
         <button class="btn gold" id="shareBtn" type="button" data-i18n="share" hidden>Sdílet výsledek</button>
+        <button class="btn gold" id="rematchBtn" type="button" data-i18n="rematch" hidden>Odveta</button>
         <button class="btn end-menu" id="endMenuBtn" type="button" data-i18n="mainmenu">Hlavní menu</button>
+        <p class="end-best" id="rematchInfo"></p>
       </div>
     </div>
   </div>
@@ -1172,7 +1191,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.81</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.82</span></p>
   </footer>
 
 </div>
@@ -1242,7 +1261,12 @@
       a_sel:". Vybraný, ťuknutím otočíš.", a_pick:". Ťuknutím vybereš.",
       col0:"červená", col1:"zelená", col2:"fialová", col3:"tyrkysová", col4:"žlutá", col5:"oranžová", col6:"modrá", col7:"růžová",
       desktop_mode:"Vypněte v prohlížeči Verzi pro počítač",
-      lb_title:"Žebříček", on_create:"Vytvořit hru", on_create_sub:"Pošli kód soupeři", on_join:"Připojit", on_code_ph:"KÓD", on_code_lbl:"Kód hry", on_waiting:"Čekám na soupeře…",
+      lb_title:"Žebříček", on_quick:"Rychlá hra", on_quick_sub:"Najdu ti soupeře", on_private:"Soukromá hra (jen s kódem)", on_open:"Otevřené hry",
+      on_no_rooms:"Teď nikdo nečeká. Vytvořte hru nebo zkuste Rychlou hru.", on_join_short:"Hrát", on_places:"{n} míst",
+      on_wait_public:"Hra je v seznamu otevřených her. Můžete také poslat pozvánku.", on_wait_private:"Soukromá hra: pošlete soupeři kód nebo pozvánku.",
+      on_resume:"Máš rozehranou online hru – pokračovat", rematch:"Odveta", on_rematch_wait:"Čeká se, jestli soupeř chce odvetu…",
+      on_rematch_opp:"Soupeř chce odvetu!", on_rematch_gone:"Soupeř už odešel.",
+      on_create:"Vytvořit hru", on_create_sub:"Počkej na soupeře nebo pošli kód", on_join:"Připojit", on_code_ph:"KÓD", on_code_lbl:"Kód hry", on_waiting:"Čekám na soupeře…",
       on_share:"Poslat pozvánku", on_cancel:"Zrušit", on_need_login:"Pro online hru se přihlaste.", on_bad_code:"Napište kód hry od soupeře.",
       on_own:"To je vaše vlastní hra, pošlete kód soupeři.", on_full:"Tahle hra už má dva hráče.", on_no_room:"Hra s tímto kódem neexistuje nebo už skončila.",
       on_invite:"Zahraj si se mnou Cornix! Kód hry: {c}", on_cancelled:"Hra byla zrušena.", on_opp_lost:"Soupeř se odpojil… když se do 30 s nevrátí, vyhráváte.",
@@ -1315,7 +1339,12 @@
       a_sel:". Selected, tap to rotate.", a_pick:". Tap to select.",
       col0:"red", col1:"green", col2:"purple", col3:"teal", col4:"yellow", col5:"orange", col6:"blue", col7:"pink",
       desktop_mode:"Turn off Desktop site in your browser",
-      lb_title:"Leaderboard", on_create:"Create game", on_create_sub:"Send the code to your opponent", on_join:"Join", on_code_ph:"CODE", on_code_lbl:"Game code", on_waiting:"Waiting for opponent…",
+      lb_title:"Leaderboard", on_quick:"Quick game", on_quick_sub:"I will find you an opponent", on_private:"Private game (code only)", on_open:"Open games",
+      on_no_rooms:"Nobody is waiting right now. Create a game or try Quick game.", on_join_short:"Play", on_places:"{n} places",
+      on_wait_public:"Your game is in the list of open games. You can also send an invite.", on_wait_private:"Private game: send your opponent the code or an invite.",
+      on_resume:"You have an online game in progress – continue", rematch:"Rematch", on_rematch_wait:"Waiting to see if your opponent wants a rematch…",
+      on_rematch_opp:"Your opponent wants a rematch!", on_rematch_gone:"Your opponent has left.",
+      on_create:"Create game", on_create_sub:"Wait for an opponent or send the code", on_join:"Join", on_code_ph:"CODE", on_code_lbl:"Game code", on_waiting:"Waiting for opponent…",
       on_share:"Send invite", on_cancel:"Cancel", on_need_login:"Please sign in to play online.", on_bad_code:"Enter the game code from your opponent.",
       on_own:"This is your own game, send the code to your opponent.", on_full:"This game already has two players.", on_no_room:"No game with this code, or it has ended.",
       on_invite:"Play Cornix with me! Game code: {c}", on_cancelled:"The game was cancelled.", on_opp_lost:"Opponent disconnected… if they do not return within 30 s, you win.",
@@ -2595,6 +2624,7 @@
   var titleNote = document.getElementById("titleNote");
   function showTitle(){
     onlineExit();
+    setTimeout(onlineCheckResume, 300);
     titleEl.hidden = false;
     titleMain.hidden = false; titleModes.hidden = true; titleSolo.hidden = true; titleNote.textContent = "";
     soloStop();
@@ -2665,7 +2695,8 @@
   function setUser(u){
     var was = sbUser && sbUser.id;
     sbUser = u || null;
-    if(!sbUser){ sbNick = null; sbAvatar = null; sbGeo = null; syncLoginBtn(); return; }
+    if(!sbUser){ sbNick = null; sbAvatar = null; sbGeo = null; syncLoginBtn(); onlineCheckResume(); return; }
+    setTimeout(onlineCheckResume, 300);
     if(was === sbUser.id && sbNick) { syncLoginBtn(); return; }
     sbNick = (sbUser.user_metadata && sbUser.user_metadata.nickname) || null;
     syncLoginBtn();
@@ -3013,6 +3044,8 @@
     titleMain.hidden = true; titleModes.hidden = true; titleSolo.hidden = true; titleOnline.hidden = false;
     onlineView("main"); onlineNote("");
     if(prefill) document.getElementById("onCode").value = prefill;
+    loadOpenRooms();
+    clearInterval(roomsTimer); roomsTimer = setInterval(loadOpenRooms, 5000);
   }
   document.getElementById("onlineBtn").addEventListener("click", function(){
     sfx("select");
@@ -3027,12 +3060,10 @@
   });
   document.getElementById("onCreate").addEventListener("click", function(){
     sfx("select"); onlineNote(T("wait"));
-    sb.rpc("cornix_duel_create", { p_places: placesChoice }).then(function(r){
+    var priv = document.getElementById("onPrivate").checked;
+    sb.rpc("cornix_duel_create", { p_places: placesChoice, p_private: priv }).then(function(r){
       if(r.error){ onlineNote(errText(r.error), "err"); return; }
-      ON.room = r.data.id; ON.code = r.data.code; ON.seat = 0; ON.seed = r.data.seed; ON.places = r.data.places;
-      document.getElementById("onShowCode").textContent = ON.code;
-      onlineView("wait"); onlineNote("");
-      onlineSubscribe();
+      onlineWaiting(r.data, priv);
     });
   });
   document.getElementById("onJoinForm").addEventListener("submit", function(e){
@@ -3046,9 +3077,7 @@
         onlineNote(m.indexOf("own_room") >= 0 ? T("on_own") : m.indexOf("room_full") >= 0 ? T("on_full") : T("on_no_room"), "err");
         return;
       }
-      ON.room = r.data.id; ON.code = r.data.code; ON.seat = 1; ON.seed = r.data.seed; ON.places = r.data.places;
-      onlineSubscribe();
-      onlineStartGame();
+      onlineJoined(r.data);
     });
   });
   document.getElementById("onShare").addEventListener("click", function(){
@@ -3058,8 +3087,52 @@
     try{ navigator.clipboard.writeText(msg).then(function(){ onlineNote(T("copied"), "ok"); }); }catch(e){ onlineNote(url); }
   });
   document.getElementById("onCancel").addEventListener("click", function(){
-    sfx("select"); onlineCancelWaiting(); onlineView("main");
+    sfx("select"); onlineCancelWaiting(); onlineView("main"); loadOpenRooms();
+    clearInterval(roomsTimer); roomsTimer = setInterval(loadOpenRooms, 5000);
   });
+  function onlineWaiting(d, priv){
+    ON.room = d.id; ON.code = d.code; ON.seat = 0; ON.seed = d.seed; ON.places = d.places;
+    document.getElementById("onShowCode").textContent = ON.code;
+    document.getElementById("onWaitInfo").textContent = priv ? T("on_wait_private") : T("on_wait_public");
+    onlineView("wait"); onlineNote("");
+    onlineSubscribe();
+  }
+  function onlineJoined(d){
+    ON.room = d.id; ON.code = d.code; ON.seat = 1; ON.seed = d.seed; ON.places = d.places;
+    onlineSubscribe();
+    onlineStartGame();
+  }
+  document.getElementById("onQuick").addEventListener("click", function(){
+    sfx("select"); onlineNote(T("wait"));
+    sb.rpc("cornix_duel_quick", { p_places: placesChoice }).then(function(r){
+      if(r.error){ onlineNote(errText(r.error), "err"); return; }
+      if(r.data.seat === 0) onlineWaiting(r.data, false); else onlineJoined(r.data);
+    });
+  });
+  var roomsTimer = null;
+  function loadOpenRooms(){
+    if(titleOnline.hidden || document.getElementById("onMain").hidden){ clearInterval(roomsTimer); roomsTimer = null; return; }
+    sb.rpc("cornix_open_rooms").then(function(r){
+      var ul = document.getElementById("onRooms"); ul.innerHTML = "";
+      var list = r.data || [];
+      if(!list.length){ ul.innerHTML = '<li class="on-empty">' + T("on_no_rooms") + "</li>"; return; }
+      list.forEach(function(rm){
+        var li = document.createElement("li");
+        var nm = document.createElement("span"); nm.textContent = (rm.nickname || "") + " " + flagOf(rm.country);
+        var pl = document.createElement("small"); pl.textContent = T("on_places",{n:rm.places});
+        var b = document.createElement("button"); b.type = "button"; b.textContent = T("on_join_short");
+        b.addEventListener("click", function(){
+          sfx("select"); onlineNote(T("wait"));
+          sb.rpc("cornix_duel_join_id", { p_room: rm.id }).then(function(x){
+            if(x.error){ onlineNote(T("on_no_room"), "err"); loadOpenRooms(); return; }
+            onlineJoined(x.data);
+          });
+        });
+        li.appendChild(avatarHTML(rm.avatar_url, rm.nickname)); li.appendChild(nm); li.appendChild(pl); li.appendChild(b);
+        ul.appendChild(li);
+      });
+    });
+  }
   function onlineCancelWaiting(){
     if(ON.room && !ON.active){ sb.rpc("cornix_duel_leave", { p_room: ON.room }); onlineUnsubscribe(); ON.room = null; }
   }
@@ -3104,6 +3177,11 @@
       if(row.status === "ready" || row.status === "playing"){ onlineStartGame(); }
       else if(row.status === "abandoned"){ onlineNote(T("on_cancelled"), "err"); onlineView("main"); onlineUnsubscribe(); ON.room = null; }
       return;
+    }
+    if(row.next_room && row.next_room !== ON.switching){ onlineSwitch(row.next_room); return; }
+    if(over && row.status === "finished"){
+      var oppWants = ON.seat === 0 ? row.rematch_guest : row.rematch_host, iWant = ON.seat === 0 ? row.rematch_host : row.rematch_guest;
+      if(oppWants && !iWant) document.getElementById("rematchInfo").textContent = T("on_rematch_opp");
     }
     scores[0] = row.score0; scores[1] = row.score1;
     if(row.moves > ON.moves) onlineFetchMoves();
@@ -3193,9 +3271,56 @@
     document.getElementById("endTitle").textContent = title;
     document.getElementById("endText").innerHTML = text;
     document.getElementById("againBtn").hidden = true;
+    document.getElementById("rematchBtn").hidden = row.status === "abandoned";
+    document.getElementById("rematchInfo").textContent = "";
     sfx("end");
     setTimeout(function(){ overlay.classList.add("show"); }, 650);
   }
+  document.getElementById("rematchBtn").addEventListener("click", function(){
+    sfx("select");
+    var info = document.getElementById("rematchInfo");
+    sb.rpc("cornix_duel_rematch", { p_room: ON.room }).then(function(r){
+      if(r.error || !r.data || !r.data.ok){ info.textContent = T("on_rematch_gone"); return; }
+      if(r.data.next) onlineSwitch(r.data.next); else info.textContent = T("on_rematch_wait");
+    });
+  });
+  function onlineSwitch(nid){
+    if(ON.switching === nid) return;
+    ON.switching = nid;
+    sb.rpc("cornix_duel_room", { p_room: nid }).then(function(r){
+      if(!r.data) return;
+      onlineUnsubscribe();
+      overlay.classList.remove("show");
+      document.getElementById("rematchBtn").hidden = true;
+      ON.active = false;
+      ON.room = r.data.id; ON.code = r.data.code; ON.seat = r.data.seat; ON.seed = r.data.seed; ON.places = r.data.places; ON.status = r.data.status;
+      onlineSubscribe();
+      onlineStartGame();
+    });
+  }
+  /* rozehraná hra po návratu */
+  function onlineCheckResume(){
+    var btn = document.getElementById("onResume");
+    if(!sb || !sbUser || ON.active){ btn.hidden = true; return; }
+    sb.rpc("cornix_duel_mine").then(function(r){
+      ON.resume = r.data || null;
+      btn.hidden = !ON.resume || titleEl.hidden;
+    });
+  }
+  document.getElementById("onResume").addEventListener("click", function(){
+    var d = ON.resume; if(!d) return;
+    sfx("select");
+    this.hidden = true;
+    ON.room = d.id; ON.code = d.code; ON.seat = d.seat; ON.seed = d.seed; ON.places = d.places; ON.status = d.status;
+    onlineSubscribe();
+    onlineStartGame();
+    if(d.status === "playing"){
+      ON.started = true;
+      document.getElementById("duelGate").hidden = true;
+      document.documentElement.classList.remove("duel-wait");
+      onlineFetchMoves();
+    }
+  });
   function onlineExit(){
     if(!ON.active && !ON.room) return;
     if(ON.room && ON.status !== "finished" && ON.status !== "abandoned") sb.rpc("cornix_duel_leave", { p_room: ON.room });
@@ -3203,6 +3328,9 @@
     ON.active = false; ON.room = null; ON.started = false; ON.players = null;
     document.documentElement.classList.remove("online-on");
     document.getElementById("againBtn").hidden = false;
+    document.getElementById("rematchBtn").hidden = true;
+    document.getElementById("rematchInfo").textContent = "";
+    ON.switching = null;
     RNG = Math.random;
     EMPTY_COUNT = effectiveEmpties();
     applyLang();
