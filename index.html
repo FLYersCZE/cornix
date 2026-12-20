@@ -388,6 +388,18 @@
   #titleSolo .big-btn svg{ width:26px; height:26px; }
   #titleSolo .mode-txt small{ font-size:10px; margin-top:2px; }
   .big-btn.orange{ background:linear-gradient(#ffb14a,#f07a16 55%,#c4560a); }
+  .mode-sec{ margin:0; font-size:13px; font-weight:900; letter-spacing:.08em; color:#c9c3ff; text-align:left; }
+  .mode-sec span{ font-weight:700; letter-spacing:.02em; opacity:.85; }
+  .mode-sec-on{ margin-top:6px; padding-top:12px; border-top:1px solid rgba(201,195,255,.3); }
+  .mode-sep{ width:100%; margin:4px 0; border:0; border-top:1px solid rgba(201,195,255,.3); }
+  .off-badge{ position:absolute; right:8px; top:50%; transform:translateY(-50%); font-style:normal; font-size:8px; font-weight:900; letter-spacing:.06em; padding:2px 5px; border-radius:999px; background:rgba(0,0,0,.28); color:#fff; text-shadow:none; }
+  #titleModes .big-btn.mode.mode{ padding-right:56px; padding-left:12px; gap:8px; }
+  #titleModes .mode-txt small{ letter-spacing:0; white-space:nowrap; }
+  #titleModes .on-badge{ top:32%; }
+  #titleModes #onlineBtn .soon-badge{ top:70%; right:8px; font-size:8px; padding:2px 5px; transform:translateY(-50%) rotate(-4deg); }
+  #titleModes .mode-txt b{ font-size:18px; }
+  #titleModes .mode-txt small{ line-height:1.2; }
+  #titleModes .mode-txt{ min-width:0; }
   #titleModes{ margin-top:40px; width:min(70vw,320px); gap:12px; }
   #titleModes .big-btn.mode{ min-height:52px; font-size:21px; border-width:3px; padding:4px 16px; gap:10px; }
   #titleModes .big-btn svg{ width:26px; height:26px; }
@@ -895,23 +907,22 @@
     <button class="big-btn blue" type="button" id="howtoBtn"><span data-i18n="howto">Pravidla</span></button>
   </div>
   <div class="title-menu" id="titleModes" hidden>
-    <p class="title-sub" data-i18n="choose">Vyber režim hry</p>
-    <button class="big-btn orange mode" type="button" id="soloBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><span class="mode-txt"><b>Solo</b><small data-i18n="solo_sub">Hra pro jednoho</small></span></button>
-    <button class="big-btn blue mode" type="button" id="offlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span class="mode-txt"><b>Offline</b><small data-i18n="offline_sub">Dva hráči, střídají se</small></span></button>
-    <button class="big-btn purple mode" type="button" id="duelBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3"/></svg><span class="mode-txt"><b>Duel match</b><small data-i18n="duel_sub">Dva hráči najednou, kdo dřív</small></span></button>
-    <button class="big-btn green mode is-soon" type="button" id="onlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="9" r="3" fill="currentColor"/><path d="M1.5 20c.6-3.8 3.3-5.8 7-5.8s6.4 2 7 5.8zM14 14.4c3.9-.6 7.4 1.2 8.3 5.6h-5.1c-.4-2.4-1.5-4.3-3.2-5.6z" fill="currentColor"/></svg><span class="mode-txt"><b>Online</b><small data-i18n="online_sub">Hra přes internet</small></span><em class="soon-badge" data-i18n="soon">Brzy</em></button>
+    <button class="big-btn orange mode" type="button" id="soloBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="currentColor"/></svg><span class="mode-txt"><b>Solo</b><small data-i18n="solo_sub">Hra pro jednoho</small></span><em class="off-badge">OFFLINE</em></button>
+    <button class="big-btn blue mode" type="button" id="offlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg><span class="mode-txt"><b>2 Players</b><small data-i18n="offline_sub">Střídáte se na jednom telefonu</small></span><em class="off-badge">OFFLINE</em></button>
+    <button class="big-btn purple mode" type="button" id="duelBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l10 10M4 4h4M4 4v4M20 4L10 14M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3"/></svg><span class="mode-txt"><b>Duel Match</b><small data-i18n="duel_sub">Proti sobě na jednom telefonu</small></span><em class="off-badge">OFFLINE</em></button>
+    <hr class="mode-sep">
+    <button class="big-btn green mode is-soon" type="button" id="onlineBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8.5" r="3.4" fill="currentColor"/><circle cx="16.5" cy="9" r="3" fill="currentColor"/><path d="M1.5 20c.6-3.8 3.3-5.8 7-5.8s6.4 2 7 5.8zM14 14.4c3.9-.6 7.4 1.2 8.3 5.6h-5.1c-.4-2.4-1.5-4.3-3.2-5.6z" fill="currentColor"/></svg><span class="mode-txt"><b>Online Duel</b><small data-i18n="online_sub">Proti soupeři přes internet</small></span><em class="off-badge on-badge">ONLINE</em><em class="soon-badge" data-i18n="soon">Brzy</em></button>
     <p class="title-note" id="titleNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
   <div class="title-menu" id="titleSolo" hidden>
-    <p class="title-sub" data-i18n="solo_choose">Hra pro jednoho</p>
     <button class="big-btn orange mode" type="button" data-solo="time"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg><span class="mode-txt"><b data-i18n="m_time">Na čas</b><small data-i18n="m_time_sub">Zaplň desku co nejrychleji</small></span></button>
     <button class="big-btn green mode" type="button" data-solo="arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg><span class="mode-txt"><b data-i18n="m_arcade">Arkáda</b><small data-i18n="m_arcade_sub">Hraj, dokud ti nedojde čas</small></span></button>
     <button class="big-btn purple mode" type="button" data-solo="daily"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span class="mode-txt"><b data-i18n="m_daily">Denní hádanka</b><small data-i18n="m_daily_sub">Jedna deska denně pro všechny</small></span></button>
     <p class="title-note" id="soloNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="soloBackBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.76</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.78</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1118,7 +1129,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.76</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.78</span></p>
   </footer>
 
 </div>
@@ -1218,7 +1229,7 @@
       so_daily_title:"Denní hádanka {d}",
       share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
-      offline_sub:"Dva hráči, střídají se", duel_sub:"Dva hráči najednou, kdo dřív", online_sub:"Hra přes internet", soon:"Brzy",
+      offline_sub:"Střídáte se na jednom telefonu", duel_sub:"Proti sobě na jednom telefonu", online_sub:"Proti soupeři přes internet", sec_off:"– na tomto telefonu", sec_on:"– přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
       login_title:"Přihlášení", g_login:"Přihlásit se přes Google", or:"nebo", e_login:"Přihlásit se e-mailem",
       no_acc:"Nemáte účet?", signup:"Zaregistrovat se", login_note:"Přihlášení připravujeme. Bude potřeba pro online hru.",
@@ -1285,7 +1296,7 @@
       so_daily_title:"Daily puzzle {d}",
       share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
-      offline_sub:"Two players, taking turns", duel_sub:"Two players at once, fastest wins", online_sub:"Play over the internet", soon:"Soon",
+      offline_sub:"Take turns on one phone", duel_sub:"Head to head on one phone", online_sub:"Against an opponent online", sec_off:"– on this phone", sec_on:"– over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
       login_title:"Login", g_login:"Sign in with Google", or:"or", e_login:"Sign in with e-mail",
       no_acc:"No account?", signup:"Sign up", login_note:"Sign-in is coming soon. It will be needed for online play.",
