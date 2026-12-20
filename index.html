@@ -464,6 +464,7 @@
   .rules-fold[open] > .rules-sum::before{ content:"▾ "; }
   .settings .label{ margin:0 2px 5px; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
   html[data-theme="wood"] .settings .label{ color:#2a1608; }
+  html[data-theme="wood"] .settings .goal-note{ color:#4a3422; opacity:1; }
   .maximized .wrap, html:fullscreen .wrap{ max-width:none; }
   .maximized .board-frame, html:fullscreen .board-frame{ width:min(100%, calc(100vh - 300px)); margin:28px auto 0; }
 
@@ -820,7 +821,7 @@
     <p class="title-note" id="titleNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="backBtn"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.57</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.60</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -884,7 +885,7 @@
     </div>
     <p class="label" data-i18n="lbl_time">Čas na tah</p>
     <div class="limit-switch" role="group" aria-label="Čas na tah">
-      <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true" data-i18n="nolimit">Bez limitu</button>
+      <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true" data-i18n="nolimit">Vyp.</button>
       <button class="theme-btn" type="button" data-limit="10" aria-pressed="false">10 s</button>
       <button class="theme-btn" type="button" data-limit="20" aria-pressed="false">20 s</button>
       <button class="theme-btn" type="button" data-limit="30" aria-pressed="false">30 s</button>
@@ -969,7 +970,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.57</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.60</span></p>
   </footer>
 
 </div>
@@ -1011,7 +1012,7 @@
   var STR = {
     cs: {
       settings:"Nastavení", close:"Zavřít", lbl_theme:"Grafický styl", th_dark:"Tmavý", th_light:"Světlý", th_retro:"Retro", th_wood:"Dřevo",
-      lbl_gamesound:"Hra a zvuk", newgame:"Nová hra", lbl_time:"Čas na tah", nolimit:"Bez limitu", lbl_places:"Počet míst", places_n:"{n} míst",
+      lbl_gamesound:"Hra a zvuk", newgame:"Nová hra", lbl_time:"Čas na tah", nolimit:"Vyp.", lbl_places:"Počet míst", places_n:"{n} míst",
       lbl_end:"Konec hry", by_places:"Podle míst", pts_n:"{n} bodů",
       goal_note:"Při hře na body se po každém správném položení objeví na náhodném místě nové prázdné pole.",
       lbl_vs:"Duel match", off:"Vypnuto", on:"Zapnuto", lbl_shuffle:"Změna polí po tahu", rules:"Pravidla", lbl_lang:"Jazyk", mainmenu:"Hlavní menu",
@@ -1049,7 +1050,7 @@
     },
     en: {
       settings:"Settings", close:"Close", lbl_theme:"Visual style", th_dark:"Dark", th_light:"Light", th_retro:"Retro", th_wood:"Wood",
-      lbl_gamesound:"Game and sound", newgame:"New game", lbl_time:"Time per move", nolimit:"No limit", lbl_places:"Number of places", places_n:"{n} places",
+      lbl_gamesound:"Game and sound", newgame:"New game", lbl_time:"Time per move", nolimit:"Off", lbl_places:"Number of places", places_n:"{n} places",
       lbl_end:"End of game", by_places:"By places", pts_n:"{n} points",
       goal_note:"In points mode, a new empty place appears at random after every correct placement.",
       lbl_vs:"Duel match", off:"Off", on:"On", lbl_shuffle:"Change places after a move", rules:"How to play", lbl_lang:"Language", mainmenu:"Main menu",
