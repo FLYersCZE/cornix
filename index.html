@@ -1063,7 +1063,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.87</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.88</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1286,7 +1286,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.87</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.88</span></p>
   </footer>
 
 </div>
@@ -2980,6 +2980,11 @@
     }).catch(function(e){ console.warn("Cornix online:", e); sbReady = null; return null; });
     return sbReady;
   }
+  /* supabase-js posílá požadavek až při .then() – bez něj by se nikdy neodeslal */
+  function sbFire(name, args){
+    if(!sb) return;
+    try{ sb.rpc(name, args).then(function(r){ if(r && r.error) console.warn("Cornix", name, r.error.message); }); }catch(e){}
+  }
   function setUser(u){
     var was = sbUser && sbUser.id;
     sbUser = u || null;
@@ -3446,7 +3451,7 @@
     });
   }
   function onlineCancelWaiting(){
-    if(ON.room && !ON.active){ sb.rpc("cornix_duel_leave", { p_room: ON.room }); onlineUnsubscribe(); ON.room = null; }
+    if(ON.room && !ON.active){ sbFire("cornix_duel_leave", { p_room: ON.room }); onlineUnsubscribe(); ON.room = null; }
   }
 
   function onlineSubscribe(){
@@ -3545,7 +3550,7 @@
       el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
       scores[ON.seat] -= 1; fxBad(ON.seat); renderScore(ON.seat);
       setStatus(T("st_bad_vs",{n:ON.seat+1}));
-      sb.rpc("cornix_duel_miss", { p_room: ON.room });
+      sbFire("cornix_duel_miss", { p_room: ON.room });
     }
   }
   function onlineNames(){
@@ -3638,7 +3643,7 @@
   });
   function onlineExit(){
     if(!ON.active && !ON.room) return;
-    if(ON.room && ON.status !== "finished" && ON.status !== "abandoned") sb.rpc("cornix_duel_leave", { p_room: ON.room });
+    if(ON.room && ON.status !== "finished" && ON.status !== "abandoned") sbFire("cornix_duel_leave", { p_room: ON.room });
     onlineUnsubscribe();
     ON.active = false; ON.room = null; ON.started = false; ON.players = null;
     document.documentElement.classList.remove("online-on");
@@ -3650,7 +3655,7 @@
     EMPTY_COUNT = effectiveEmpties();
     applyLang();
   }
-  window.addEventListener("pagehide", function(){ if(ON.active && ON.room && !over) sb.rpc("cornix_duel_leave", { p_room: ON.room }); });
+  window.addEventListener("pagehide", function(){ if(ON.active && ON.room && !over) sbFire("cornix_duel_leave", { p_room: ON.room }); });
   /* odkaz s pozvánkou: ?room=KÓD */
   /* kód si zapamatuje (přežije i přihlášení přes Google) a po přihlášení se rovnou připojí */
   function inviteGo(){
