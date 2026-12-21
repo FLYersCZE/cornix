@@ -1063,7 +1063,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.88</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.89</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1286,7 +1286,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.88</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.89</span></p>
   </footer>
 
 </div>
@@ -2698,7 +2698,20 @@
     if(mirrorShown()) frames.push(document.getElementById("mirrorFrame"));
     var all = document.querySelectorAll(".board-frame");
     var portrait = window.innerHeight >= window.innerWidth;
-    if(!portrait || !vsMode){ all.forEach(function(f){ f.style.removeProperty("width"); }); return; }
+    if(!portrait){ all.forEach(function(f){ f.style.removeProperty("width"); }); return; }
+    if(!vsMode){
+      /* jedna deska na výšku: zmenšit desku, aby byly vidět obě řady dílků (i s lištou prohlížeče) */
+      var fr = frames[0], offer = document.getElementById("offer");
+      fr.style.removeProperty("width");
+      if(!fr.offsetParent || !offer) return;
+      var over = offer.getBoundingClientRect().bottom + (window.scrollY || 0) + 10 - window.innerHeight;
+      if(over > 0){
+        var nat = fr.getBoundingClientRect().width;
+        fr.style.setProperty("width", Math.floor(Math.max(200, nat - over)) + "px", "important");
+        fr.style.setProperty("margin-left", "auto"); fr.style.setProperty("margin-right", "auto");
+      }
+      return;
+    }
     var wrap = document.querySelector(".wrap");
     var cs = getComputedStyle(wrap);
     var maxW = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
