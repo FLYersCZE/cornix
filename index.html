@@ -1072,7 +1072,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.90</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.91</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1295,7 +1295,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.90</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.91</span></p>
   </footer>
 
 </div>
@@ -1373,7 +1373,7 @@
       st_pickside:"<b>Hráč {n}</b>, nejdřív vyber dílek na své straně.",
       st_pickfirst:"<b>Hráč {n}</b>, nejdřív vyber dílek z nabídky pod deskou.",
       st_good_vs:'<span class="good">Správně! +1 bod</span> pro hráče {n}.',
-      st_bad_vs:'<span class="bad">To nesedí.</span> Hráč {n} má dílky na 5 s zamčené.', lock_txt:"Chyba – počkej",
+      st_bad_vs:'<span class="bad">To nesedí.</span> Hráč {n} má dílky chvíli zamčené.', lock_txt:"Chyba – trest {s} s",
       st_good:'<span class="good">Správně! +1 bod</span> pro hráče {n}. Na tahu je <b>Hráč {t}</b>.{bonus}',
       st_bad:'<span class="bad">To nesedí. −1 bod</span> pro hráče {n}, dílek se vrací do nabídky. Na tahu je <b>Hráč {t}</b>.',
       bonus:" <b>Oblast dokončena: +2 body.</b>",
@@ -1432,7 +1432,7 @@
       login_title:"Přihlášení", g_login:"Přihlásit se přes Google", or:"nebo", e_login:"Přihlásit se e-mailem",
       no_acc:"Nemáte účet?", signup:"Zaregistrovat se", login_note:"Přihlášení připravujeme. Bude potřeba pro online hru.",
       rules_html:'<p><b>Cíl:</b> doplň prázdná místa na desce dílky. Každý dílek má čtyři barevné rohy a pasuje jen tam, kde všechny čtyři rohy sedí s barvami kamenů kolem prázdného místa.</p>'+
-        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>, chybný <b>−1 bod</b> a dílek zůstane v nabídce. V duelu (i online) se za chybu body neodečítají, ale dílky se na <b>5 sekund zamknou</b>. Některé dílky jsou falešné a nepasují nikam.</p>'+
+        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>, chybný <b>−1 bod</b> a dílek zůstane v nabídce. V duelu (i online) se za chybu body neodečítají, ale dílky se zamknou: 1. chyba <b>5 s</b>, 2. chyba <b>8 s</b>, další <b>10 s</b>. Tři správné tahy po sobě vrátí trest zpět na 5 s. Některé dílky jsou falešné a nepasují nikam.</p>'+
         '<p><b>Offline:</b> hráči se střídají. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus <b>+2 body</b>.</p>'+
         '<p><b>Duel match:</b> oba hrají najednou, každý na své desce se stejnými dílky. Kdo dřív správně položí, získá bod a oba dostanou novou nabídku.</p>'+
         '<p><b>Konec:</b> po zaplnění všech míst, nebo když někdo dosáhne zvoleného cíle bodů. Vyhrává hráč s více body.</p>'
@@ -1453,7 +1453,7 @@
       st_pickside:"<b>Player {n}</b>, pick a tile on your side first.",
       st_pickfirst:"<b>Player {n}</b>, pick a tile from the offer below the board first.",
       st_good_vs:'<span class="good">Correct! +1 point</span> for player {n}.',
-      st_bad_vs:'<span class="bad">That does not fit.</span> Player {n}\'s tiles are locked for 5 s.', lock_txt:"Mistake – wait",
+      st_bad_vs:'<span class="bad">That does not fit.</span> Player {n}\'s tiles are locked for a while.', lock_txt:"Mistake – {s} s penalty",
       st_good:'<span class="good">Correct! +1 point</span> for player {n}. <b>Player {t}</b> to move.{bonus}',
       st_bad:'<span class="bad">That does not fit. −1 point</span> for player {n}, the tile goes back to the offer. <b>Player {t}</b> to move.',
       bonus:" <b>Area completed: +2 points.</b>",
@@ -1512,7 +1512,7 @@
       login_title:"Login", g_login:"Sign in with Google", or:"or", e_login:"Sign in with e-mail",
       no_acc:"No account?", signup:"Sign up", login_note:"Sign-in is coming soon. It will be needed for online play.",
       rules_html:'<p><b>Goal:</b> fill the empty places on the board with tiles. Every tile has four coloured corners and fits only where all four corners match the colours of the stones around the empty place.</p>'+
-        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>, a wrong one <b>−1 point</b> and the tile stays in the offer. In a duel (also online) no points are taken for a mistake, but your tiles are <b>locked for 5 seconds</b>. Some tiles are fake and fit nowhere.</p>'+
+        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>, a wrong one <b>−1 point</b> and the tile stays in the offer. In a duel (also online) no points are taken for a mistake, but your tiles get locked: 1st mistake <b>5 s</b>, 2nd <b>8 s</b>, then <b>10 s</b>. Three correct moves in a row bring it back to 5 s. Some tiles are fake and fit nowhere.</p>'+
         '<p><b>Offline:</b> players take turns. Whoever completes a connected group of empty places gets a <b>+2 point</b> bonus.</p>'+
         '<p><b>Duel match:</b> both play at once, each on their own board with the same tiles. The first correct placement scores and both get a new offer.</p>'+
         '<p><b>End:</b> when all places are filled, or when someone reaches the chosen point goal. The player with more points wins.</p>'
@@ -1873,17 +1873,20 @@
   }
 
   /* ---------- zámek po chybě (duel na jednom telefonu a online duel): 5 s bez dílků ---------- */
-  var LOCK_MS = 5000, lockUntil = [0,0], lockTimer = null;
+  /* stupňovaný trest: 1. chyba 5 s, 2. chyba 8 s, další 10 s; 3 správné tahy po sobě vrátí trest na 5 s */
+  var LOCK_STEPS = [5000, 8000, 10000], lockUntil = [0,0], lockTimer = null, penLvl = [0,0], penOk = [0,0];
+  function penGood(p){ if(++penOk[p] >= 3){ penOk[p] = 0; penLvl[p] = 0; } }
   function lockActive(){ return vsMode || ON.active; }
   function isLocked(p){ return lockActive() && Date.now() < lockUntil[p]; }
   function lockSide(p){
-    lockUntil[p] = Date.now() + LOCK_MS;
+    penLvl[p] = Math.min(3, penLvl[p] + 1); penOk[p] = 0;
+    lockUntil[p] = Date.now() + LOCK_STEPS[penLvl[p] - 1];
     if(vsMode) selP[p] = null; else selected = null;
     renderOffer(); updateGhosts(); tickLock();
   }
   function lockVeil(p){
     var v = document.createElement("div"); v.className = "lock-veil";
-    v.innerHTML = '<i>🔒</i><b data-lock="' + p + '">' + Math.ceil((lockUntil[p] - Date.now())/1000) + '</b><small>' + T("lock_txt") + '</small>';
+    v.innerHTML = '<i>🔒</i><b data-lock="' + p + '">' + Math.ceil((lockUntil[p] - Date.now())/1000) + '</b><small>' + T("lock_txt", {s:LOCK_STEPS[penLvl[p]-1]/1000}) + '</small>';
     v.addEventListener("click", function(e){ e.stopPropagation(); tone(330,.08,0,"sine",.06); });
     return v;
   }
@@ -2063,6 +2066,7 @@
   function fxGood(cellIndex, p){
     streak[p]++;
     streak[1 - p] = 0;   /* soupeřův tah přeruší sérii */
+    penGood(p);
     var s = streak[p], cell = cells[cellIndex];
     var flip = vsMode && p === 1 && mirrorShown();
     var el = flip ? cell.mel : cell.el;
@@ -2246,7 +2250,7 @@
     soloReset();
     filled = 0; scores = [0,0];
     generate();
-    selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false; streak = [0,0]; lockUntil = [0,0];
+    selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false; streak = [0,0]; lockUntil = [0,0]; penLvl = [0,0]; penOk = [0,0];
     overlay.classList.remove("show");
     document.getElementById("trophy").style.color = "";
     renderBoard(); renderOffer(); renderScore(-1);
