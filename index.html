@@ -1063,7 +1063,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.86</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.87</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1286,7 +1286,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.86</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.87</span></p>
   </footer>
 
 </div>
@@ -2985,6 +2985,7 @@
     sbUser = u || null;
     if(!sbUser){ sbNick = null; sbAvatar = null; sbGeo = null; syncLoginBtn(); onlineCheckResume(); return; }
     setTimeout(onlineCheckResume, 300);
+    setTimeout(inviteGo, 350);
     if(was === sbUser.id && sbNick) { syncLoginBtn(); return; }
     sbNick = (sbUser.user_metadata && sbUser.user_metadata.nickname) || null;
     syncLoginBtn();
@@ -3651,15 +3652,26 @@
   }
   window.addEventListener("pagehide", function(){ if(ON.active && ON.room && !over) sb.rpc("cornix_duel_leave", { p_room: ON.room }); });
   /* odkaz s pozvánkou: ?room=KÓD */
+  /* kód si zapamatuje (přežije i přihlášení přes Google) a po přihlášení se rovnou připojí */
+  function inviteGo(){
+    var code = null;
+    try{ code = sessionStorage.getItem("cornix-invite"); }catch(e){}
+    if(!code || !sbUser || ON.active) return;
+    try{ sessionStorage.removeItem("cornix-invite"); }catch(e){}
+    try{ setLogin(false); }catch(e){}
+    showOnlineMenu(code);
+    var form = document.getElementById("onJoinForm");
+    if(form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable:true }));
+  }
   (function(){
     var m = /[?&]room=([A-Za-z0-9]{4,8})/.exec(location.search);
     if(!m) return;
+    try{ sessionStorage.setItem("cornix-invite", m[1].toUpperCase()); }catch(e){}
+    try{ history.replaceState(null, "", location.pathname); }catch(e){}
     sbLoad().then(function(c){
       if(!c) return;
-      setTimeout(function(){
-        if(!sbUser){ setLogin(true); note(T("on_need_login"), "err"); return; }
-        showOnlineMenu(m[1].toUpperCase());
-      }, 400);
+      if(!sbUser){ setLogin(true); note(T("on_need_login"), "err"); return; }
+      inviteGo();
     });
   })();
 
