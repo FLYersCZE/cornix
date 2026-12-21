@@ -496,6 +496,15 @@
   @keyframes fxUp{ 0%{ opacity:0; transform:translate(-50%,-30%) scale(.5); } 15%{ opacity:1; transform:translate(-50%,-70%) scale(1.2); } 30%{ transform:translate(-50%,-90%) scale(1); } 100%{ opacity:0; transform:translate(-50%,-240%) scale(1); } }
   @keyframes fxUpFlip{ 0%{ opacity:0; transform:translate(-50%,-70%) rotate(180deg) scale(.5); } 15%{ opacity:1; transform:translate(-50%,-30%) rotate(180deg) scale(1.2); } 30%{ transform:translate(-50%,-10%) rotate(180deg) scale(1); } 100%{ opacity:0; transform:translate(-50%,140%) rotate(180deg) scale(1); } }
   #fxConfetti{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:46; }
+  /* zámek dílků po chybě v duelu */
+  .offer-half, .offer{ position:relative; }
+  .lock-veil{ position:absolute; inset:-4px; z-index:5; display:flex; align-items:center; justify-content:center; gap:10px;
+    border-radius:16px; background:rgba(10,6,30,.82); backdrop-filter:blur(3px); color:#fff; font-weight:900; pointer-events:auto;
+    box-shadow:0 0 0 2px #ff4d6d inset; animation:veilIn .2s ease-out; }
+  .lock-veil i{ font-style:normal; font-size:26px; }
+  .lock-veil b{ font-size:34px; min-width:1ch; text-align:center; color:#ff9db0; }
+  .lock-veil small{ font-size:13px; opacity:.85; }
+  @keyframes veilIn{ from{ opacity:0; } to{ opacity:1; } }
   /* interaktivní úvod */
   .tut-modal{ position:fixed; inset:0; z-index:62; display:grid; place-items:center; padding:14px; background:var(--overlay-bg); backdrop-filter:blur(4px); }
   .tut-modal[hidden]{ display:none; }
@@ -1063,7 +1072,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.89</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.90</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1286,7 +1295,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.89</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.90</span></p>
   </footer>
 
 </div>
@@ -1364,7 +1373,7 @@
       st_pickside:"<b>Hráč {n}</b>, nejdřív vyber dílek na své straně.",
       st_pickfirst:"<b>Hráč {n}</b>, nejdřív vyber dílek z nabídky pod deskou.",
       st_good_vs:'<span class="good">Správně! +1 bod</span> pro hráče {n}.',
-      st_bad_vs:'<span class="bad">To nesedí. −1 bod</span> pro hráče {n}.',
+      st_bad_vs:'<span class="bad">To nesedí.</span> Hráč {n} má dílky na 5 s zamčené.', lock_txt:"Chyba – počkej",
       st_good:'<span class="good">Správně! +1 bod</span> pro hráče {n}. Na tahu je <b>Hráč {t}</b>.{bonus}',
       st_bad:'<span class="bad">To nesedí. −1 bod</span> pro hráče {n}, dílek se vrací do nabídky. Na tahu je <b>Hráč {t}</b>.',
       bonus:" <b>Oblast dokončena: +2 body.</b>",
@@ -1416,14 +1425,14 @@
       so_daily_title:"Denní hádanka {d}",
       share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", tut_title:"Jak se hraje", tut_skip:"Přeskočit", tut_try:"Vyzkoušet návod", tut_next:"Dál", tut_pick:"Nejdřív klepni na <b>dílek</b> dole.",
       tut_1a:"Klepni na <b>dílek</b> dole.", tut_1b:"Rohy dílku musí mít <b>stejné barvy</b> jako body kolem prázdného pole. Klepni na dílek znovu – <b>otočí se</b>.", tut_1c:"Sedí! Teď klepni na <b>prázdné pole</b>.", tut_1d:"Skvěle! Za správně položený dílek je <b>+1 bod</b>.", tut_1e:"Barvy v rozích nesedí. Klepni na dílek a <b>otáčej</b> ho.",
-      tut_2a:"Jeden dílek pasuje, druhý ne. Vyber ten <b>správný</b>.", tut_2b:"Teď klepni na <b>prázdné pole</b>.", tut_2d:"Výborně! Kdo položí víc dílků, <b>vyhrává</b>. Hodně štěstí!", tut_2e:"Tenhle nesedí – za chybu je <b>−1 bod</b>. Zkus ten druhý.", fx_streak:"Série ×{n}!", dr_title:"Pravidla Denní hádanky", dr_tries:"Pokusů", dr_note:"Pravidla jsou pevná a pro všechny hráče stejná, aby se výsledky daly porovnat.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      tut_2a:"Jeden dílek pasuje, druhý ne. Vyber ten <b>správný</b>.", tut_2b:"Teď klepni na <b>prázdné pole</b>.", tut_2d:"Výborně! Kdo položí víc dílků, <b>vyhrává</b>. Hodně štěstí!", tut_2e:"Tenhle nesedí – chyba se <b>trestá</b>. Zkus ten druhý.", fx_streak:"Série ×{n}!", dr_title:"Pravidla Denní hádanky", dr_tries:"Pokusů", dr_note:"Pravidla jsou pevná a pro všechny hráče stejná, aby se výsledky daly porovnat.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
       offline_sub:"Střídáte se na jednom telefonu", duel_sub:"Proti sobě na jednom telefonu", online_sub:"Proti soupeři přes internet", sec_off:"– na tomto telefonu", sec_on:"– přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
       login_title:"Přihlášení", g_login:"Přihlásit se přes Google", or:"nebo", e_login:"Přihlásit se e-mailem",
       no_acc:"Nemáte účet?", signup:"Zaregistrovat se", login_note:"Přihlášení připravujeme. Bude potřeba pro online hru.",
       rules_html:'<p><b>Cíl:</b> doplň prázdná místa na desce dílky. Každý dílek má čtyři barevné rohy a pasuje jen tam, kde všechny čtyři rohy sedí s barvami kamenů kolem prázdného místa.</p>'+
-        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>, chybný <b>−1 bod</b> a dílek zůstane v nabídce. Některé dílky jsou falešné a nepasují nikam.</p>'+
+        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>, chybný <b>−1 bod</b> a dílek zůstane v nabídce. V duelu (i online) se za chybu body neodečítají, ale dílky se na <b>5 sekund zamknou</b>. Některé dílky jsou falešné a nepasují nikam.</p>'+
         '<p><b>Offline:</b> hráči se střídají. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus <b>+2 body</b>.</p>'+
         '<p><b>Duel match:</b> oba hrají najednou, každý na své desce se stejnými dílky. Kdo dřív správně položí, získá bod a oba dostanou novou nabídku.</p>'+
         '<p><b>Konec:</b> po zaplnění všech míst, nebo když někdo dosáhne zvoleného cíle bodů. Vyhrává hráč s více body.</p>'
@@ -1444,7 +1453,7 @@
       st_pickside:"<b>Player {n}</b>, pick a tile on your side first.",
       st_pickfirst:"<b>Player {n}</b>, pick a tile from the offer below the board first.",
       st_good_vs:'<span class="good">Correct! +1 point</span> for player {n}.',
-      st_bad_vs:'<span class="bad">That does not fit. −1 point</span> for player {n}.',
+      st_bad_vs:'<span class="bad">That does not fit.</span> Player {n}\'s tiles are locked for 5 s.', lock_txt:"Mistake – wait",
       st_good:'<span class="good">Correct! +1 point</span> for player {n}. <b>Player {t}</b> to move.{bonus}',
       st_bad:'<span class="bad">That does not fit. −1 point</span> for player {n}, the tile goes back to the offer. <b>Player {t}</b> to move.',
       bonus:" <b>Area completed: +2 points.</b>",
@@ -1496,14 +1505,14 @@
       so_daily_title:"Daily puzzle {d}",
       share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", tut_title:"How to play", tut_skip:"Skip", tut_try:"Try the tutorial", tut_next:"Next", tut_pick:"First tap a <b>tile</b> below.",
       tut_1a:"Tap the <b>tile</b> below.", tut_1b:"The tile's corners must have the <b>same colours</b> as the dots around the empty field. Tap the tile again – <b>it rotates</b>.", tut_1c:"It fits! Now tap the <b>empty field</b>.", tut_1d:"Great! A correctly placed tile gives <b>+1 point</b>.", tut_1e:"The corner colours don't match. Tap the tile and <b>rotate</b> it.",
-      tut_2a:"One tile fits, the other doesn't. Pick the <b>right one</b>.", tut_2b:"Now tap the <b>empty field</b>.", tut_2d:"Well done! Whoever places more tiles <b>wins</b>. Good luck!", tut_2e:"That one doesn't fit – a mistake costs <b>−1 point</b>. Try the other one.", fx_streak:"Streak ×{n}!", dr_title:"Daily puzzle rules", dr_tries:"Attempts", dr_note:"The rules are fixed and the same for every player, so results can be compared.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
+      tut_2a:"One tile fits, the other doesn't. Pick the <b>right one</b>.", tut_2b:"Now tap the <b>empty field</b>.", tut_2d:"Well done! Whoever places more tiles <b>wins</b>. Good luck!", tut_2e:"That one doesn't fit – mistakes are <b>punished</b>. Try the other one.", fx_streak:"Streak ×{n}!", dr_title:"Daily puzzle rules", dr_tries:"Attempts", dr_note:"The rules are fixed and the same for every player, so results can be compared.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
       offline_sub:"Take turns on one phone", duel_sub:"Head to head on one phone", online_sub:"Against an opponent online", sec_off:"– on this phone", sec_on:"– over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
       login_title:"Login", g_login:"Sign in with Google", or:"or", e_login:"Sign in with e-mail",
       no_acc:"No account?", signup:"Sign up", login_note:"Sign-in is coming soon. It will be needed for online play.",
       rules_html:'<p><b>Goal:</b> fill the empty places on the board with tiles. Every tile has four coloured corners and fits only where all four corners match the colours of the stones around the empty place.</p>'+
-        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>, a wrong one <b>−1 point</b> and the tile stays in the offer. Some tiles are fake and fit nowhere.</p>'+
+        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>, a wrong one <b>−1 point</b> and the tile stays in the offer. In a duel (also online) no points are taken for a mistake, but your tiles are <b>locked for 5 seconds</b>. Some tiles are fake and fit nowhere.</p>'+
         '<p><b>Offline:</b> players take turns. Whoever completes a connected group of empty places gets a <b>+2 point</b> bonus.</p>'+
         '<p><b>Duel match:</b> both play at once, each on their own board with the same tiles. The first correct placement scores and both get a new offer.</p>'+
         '<p><b>End:</b> when all places are filled, or when someone reaches the chosen point goal. The player with more points wins.</p>'
@@ -1863,6 +1872,33 @@
     return el;
   }
 
+  /* ---------- zámek po chybě (duel na jednom telefonu a online duel): 5 s bez dílků ---------- */
+  var LOCK_MS = 5000, lockUntil = [0,0], lockTimer = null;
+  function lockActive(){ return vsMode || ON.active; }
+  function isLocked(p){ return lockActive() && Date.now() < lockUntil[p]; }
+  function lockSide(p){
+    lockUntil[p] = Date.now() + LOCK_MS;
+    if(vsMode) selP[p] = null; else selected = null;
+    renderOffer(); updateGhosts(); tickLock();
+  }
+  function lockVeil(p){
+    var v = document.createElement("div"); v.className = "lock-veil";
+    v.innerHTML = '<i>🔒</i><b data-lock="' + p + '">' + Math.ceil((lockUntil[p] - Date.now())/1000) + '</b><small>' + T("lock_txt") + '</small>';
+    v.addEventListener("click", function(e){ e.stopPropagation(); tone(330,.08,0,"sine",.06); });
+    return v;
+  }
+  function tickLock(){
+    clearTimeout(lockTimer);
+    var any = false, expired = false;
+    [0,1].forEach(function(p){
+      var left = lockUntil[p] - Date.now();
+      var b = document.querySelector('.lock-veil b[data-lock="' + p + '"]');
+      if(left > 0){ any = true; if(b) b.textContent = Math.ceil(left/1000); }
+      else if(b) expired = true;
+    });
+    if(expired){ renderOffer(); updateGhosts(); }
+    if(any) lockTimer = setTimeout(tickLock, 150);
+  }
   function renderOffer(){
     offerEl.innerHTML = "";
     if(vsMode){
@@ -1877,6 +1913,7 @@
           if(side === 0) tile.el = el;
           halves[h].appendChild(el);
         });
+        if(isLocked(side)) halves[h].appendChild(lockVeil(side));
       });
       return;
     }
@@ -1886,6 +1923,7 @@
       tile.el = el;
       offerEl.appendChild(el);
     });
+    if(ON.active && isLocked(ON.seat)) offerEl.appendChild(lockVeil(ON.seat));
   }
 
   function pointsWord(n){
@@ -1977,6 +2015,7 @@
   /* ---------- hra ---------- */
   function tapTile(i, e, side){
     if(over || tiles[i].used) return;
+    if(isLocked(vsMode ? side : ON.seat)) return;
     if(vsMode){
       var t = tiles[i];
       if(!t.rp) t.rp = [t.rot, t.rot];
@@ -2023,6 +2062,7 @@
   }
   function fxGood(cellIndex, p){
     streak[p]++;
+    streak[1 - p] = 0;   /* soupeřův tah přeruší sérii */
     var s = streak[p], cell = cells[cellIndex];
     var flip = vsMode && p === 1 && mirrorShown();
     var el = flip ? cell.mel : cell.el;
@@ -2080,6 +2120,7 @@
       var owners = [0,1].filter(function(s2){ return selP[s2] !== null; });
       side = owners.length === 1 ? owners[0] : sideOf(e && e.clientX !== undefined ? e.clientX : 0);
     }
+    if(isLocked(side)) return;
     var idx = selP[side];
     if(idx === null){
       setStatus(T("st_pickside",{n:side+1}));
@@ -2108,12 +2149,10 @@
       renderScore(side);
       setStatus(T("st_good_vs",{n:side+1}));
     } else {
-      scores[side] -= 1;
       fxBad(side);
-      selP[side] = null;
       sfx("bad");
       el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
-      renderOffer(); updateGhosts(); renderScore(side);
+      lockSide(side);
       setStatus(T("st_bad_vs",{n:side+1}));
     }
   }
@@ -2207,7 +2246,7 @@
     soloReset();
     filled = 0; scores = [0,0];
     generate();
-    selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false; streak = [0,0];
+    selected = null; selP = [null, null]; turn = 0; scores = [0,0]; filled = 0; over = false; streak = [0,0]; lockUntil = [0,0];
     overlay.classList.remove("show");
     document.getElementById("trophy").style.color = "";
     renderBoard(); renderOffer(); renderScore(-1);
@@ -2928,7 +2967,7 @@
     } else {
       sfx("bad");
       cellEl.classList.remove("shake"); void cellEl.offsetWidth; cellEl.classList.add("shake");
-      fxFloat(cellEl, "−1", "#ff4d6d", false, false);
+      fxFloat(cellEl, "✗", "#ff4d6d", false, false);
       var wrong = tut.sel; tut.sel = null; tutRender();
       tutSay(tut.step === 1 ? T("tut_1e") : T("tut_2e"), "tile" + (tut.step === 1 ? 0 : 1 - wrong));
     }
@@ -3544,7 +3583,7 @@
     renderScore(m.seat);
   }
   function onlinePlace(cellIndex, el){
-    if(ON.busy) return;
+    if(ON.busy || isLocked(ON.seat)) return;
     if(selected === null){ setStatus(T("st_pickfirst",{n:ON.seat+1})); tone(330,.1,0,"sine",.07); return; }
     var tile = tiles[selected], cell = cells[cellIndex];
     if(!(cell.empty && cell.placedBy === null)) return;
@@ -3557,11 +3596,12 @@
         if(r.error){ setStatus(T("e_generic")); return; }
         if(r.data.ok) onlineQueue({ room_id: ON.room, move_no: r.data.move_no, seat: r.data.seat, cell: r.data.cell, tile: r.data.tile, rot: r.data.rot });
         else if(r.data.reason === "stale"){ setStatus(T("on_too_slow")); onlineFetchMoves(); }
+        else if(r.data.reason === "locked"){ lockUntil[ON.seat] = Math.max(lockUntil[ON.seat], Date.now() + 800); renderOffer(); tickLock(); }
       });
     } else {
       sfx("bad");
       el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
-      scores[ON.seat] -= 1; fxBad(ON.seat); renderScore(ON.seat);
+      fxBad(ON.seat); lockSide(ON.seat);
       setStatus(T("st_bad_vs",{n:ON.seat+1}));
       sbFire("cornix_duel_miss", { p_room: ON.room });
     }
