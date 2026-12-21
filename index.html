@@ -487,6 +487,16 @@
   .on-resume{ min-height:44px; font-size:14px; }
   .on-resume[hidden], #rematchBtn[hidden]{ display:none; }
   #titleOnline .big-btn.gold.mode{ color:#4a2306; }
+  /* denní hádanka: pevná pravidla v nastavení */
+  .daily-rules{ display:none; }
+  html.daily-on .daily-rules{ display:block; margin-top:14px; padding:10px 14px 12px; border-radius:16px; background:rgba(150,120,255,.12); border:1px solid rgba(170,150,255,.4); }
+  html.daily-on .rule-set{ display:none; }
+  html.daily-on #saveSettings{ visibility:hidden; }
+  .daily-rules-h{ margin:0 0 6px; font-weight:900; font-size:15px; }
+  .daily-rules ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px; }
+  .daily-rules li{ display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:3px 0; border-bottom:1px solid rgba(170,150,255,.2); }
+  .daily-rules li b{ font-weight:900; }
+  .daily-rules .goal-note{ margin:8px 0 0; }
   /* online: celé okno */
   .title-screen:has(#titleOnline:not([hidden])) .title-logo{ display:none; }
   .title-screen:has(#titleOnline:not([hidden])){ height:100dvh; box-sizing:border-box; gap:10px; }
@@ -1017,7 +1027,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.83</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.84</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1040,7 +1050,7 @@
     </div>
     <div id="authIn" hidden>
       <div class="pf-head">
-        <div class="pf-avatar" id="pfAvatar"><img id="pfAvatarImg" alt="" hidden><span id="pfAvatarTxt">?</span></div>
+        <div class="pf-avatar" id="pfAvatar"><img id="pfAvatarImg" alt="" referrerpolicy="no-referrer" hidden><span id="pfAvatarTxt">?</span></div>
         <div class="pf-headtxt"><b id="authWho">–</b><small id="pfGeoTxt"></small></div>
       </div>
       <div class="pf-row">
@@ -1131,6 +1141,18 @@
       <button class="btn" id="rulesBtn" type="button" aria-haspopup="dialog" aria-controls="rulesModal" data-i18n="rules">Pravidla</button>
       <button class="btn icon" id="soundBtn" type="button" hidden style="display:none" aria-label="Vypnout zvuk" aria-pressed="true">♪</button>
     </div>
+    <div class="daily-rules" id="dailyRules">
+      <p class="daily-rules-h" data-i18n="dr_title">Pravidla Denní hádanky</p>
+      <ul>
+        <li><span data-i18n="lbl_places">Počet míst</span><b>12</b></li>
+        <li><span data-i18n="lbl_time">Čas na tah</span><b data-i18n="nolimit">Vyp.</b></li>
+        <li><span data-i18n="lbl_end">Konec hry</span><b data-i18n="by_places">Podle míst</b></li>
+        <li><span data-i18n="lbl_shuffle">Změna polí po tahu</span><b data-i18n="off">Vypnuto</b></li>
+        <li><span data-i18n="dr_tries">Pokusů</span><b>1</b></li>
+      </ul>
+      <p class="goal-note" data-i18n="dr_note">Pravidla jsou pevná a pro všechny hráče stejná, aby se výsledky daly porovnat.</p>
+    </div>
+    <div class="rule-set" id="ruleSet">
     <p class="label" data-i18n="lbl_time">Čas na tah</p>
     <div class="limit-switch" role="group" aria-label="Čas na tah">
       <button class="theme-btn active" type="button" data-limit="0" aria-pressed="true" data-i18n="nolimit">Vyp.</button>
@@ -1167,6 +1189,7 @@
       <button class="theme-btn" type="button" data-shuffle="1" aria-pressed="false" data-i18n="on">Zapnuto</button>
     </div>
     <p class="goal-note settings-note" data-i18n="restart_note">Změny pravidel začnou novou hru po zavření nastavení.</p>
+    </div>
     </div>
   </section>
 
@@ -1227,7 +1250,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.83</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.84</span></p>
   </footer>
 
 </div>
@@ -1312,7 +1335,7 @@
       ct_europe:"Evropa", ct_asia:"Asie", ct_africa:"Afrika", ct_north_america:"Severní Amerika", ct_south_america:"Jižní Amerika", ct_australia:"Austrálie a Oceánie", ct_other:"Jiné",
       st_games:"Odehrané hry", st_arcade:"Nejlepší Arkáda", st_daily:"Denní hádanky", st_dbest:"Nejlepší denní", st_time:"Na čas, {n} míst",
       sc_world:"Svět", sc_cont:"Kontinent", sc_country:"Moje země", sc_need_geo:"Pro tento žebříček si v profilu nastavte zemi.",
-      e_img:"Obrázek se nepodařilo nahrát.", e_confirm2:"Nejdřív potvrďte účet odkazem v e-mailu.",
+      e_img:"Obrázek se nepodařilo nahrát.", pf_no_gpic:"Google účet nemá fotku.", e_confirm2:"Nejdřív potvrďte účet odkazem v e-mailu.",
        lb_empty:"Zatím tu nikdo není. Buď první!", lb_me:"Tvoje pořadí: {r}. z {n}", lb_none:"V tomto žebříčku zatím nemáš výsledek.",
       lb_login:"Přihlas se a tvé výsledky se zapíšou do světového žebříčku.", lb_fail:"Výsledek se nepodařilo zapsat do žebříčku.",
       account:"Můj účet", signed_as:"Přihlášen jako", save_nick:"Uložit přezdívku", logout:"Odhlásit se", saved:"Uloženo.",
@@ -1336,7 +1359,7 @@
       so_timeup:"Čas vypršel!", so_arc_text:"Skóre <b>{s}</b>.", so_arc_best:"Rekord: <b>{s}</b>",
       so_daily_done:"Denní hádanka hotová!", so_daily_played:"Dnešní hádanku už máte za sebou.", so_daily_again:"Nová hádanka bude zítra.",
       so_daily_title:"Denní hádanka {d}",
-      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
+      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", dr_title:"Pravidla Denní hádanky", dr_tries:"Pokusů", dr_note:"Pravidla jsou pevná a pro všechny hráče stejná, aby se výsledky daly porovnat.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
       offline_sub:"Střídáte se na jednom telefonu", duel_sub:"Proti sobě na jednom telefonu", online_sub:"Proti soupeři přes internet", sec_off:"– na tomto telefonu", sec_on:"– přes internet", soon:"Brzy",
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
@@ -1390,7 +1413,7 @@
       ct_europe:"Europe", ct_asia:"Asia", ct_africa:"Africa", ct_north_america:"North America", ct_south_america:"South America", ct_australia:"Australia & Oceania", ct_other:"Other",
       st_games:"Games played", st_arcade:"Best Arcade", st_daily:"Daily puzzles", st_dbest:"Best daily", st_time:"Time trial, {n} places",
       sc_world:"World", sc_cont:"Continent", sc_country:"My country", sc_need_geo:"Set your country in the profile to see this leaderboard.",
-      e_img:"Could not upload the picture.", e_confirm2:"Confirm your account with the link in your e-mail first.",
+      e_img:"Could not upload the picture.", pf_no_gpic:"Your Google account has no photo.", e_confirm2:"Confirm your account with the link in your e-mail first.",
        lb_empty:"Nobody here yet. Be the first!", lb_me:"Your rank: {r} of {n}", lb_none:"You have no result on this leaderboard yet.",
       lb_login:"Sign in and your results go to the world leaderboard.", lb_fail:"Could not save the result to the leaderboard.",
       account:"My account", signed_as:"Signed in as", save_nick:"Save nickname", logout:"Sign out", saved:"Saved.",
@@ -1414,7 +1437,7 @@
       so_timeup:"Time is up!", so_arc_text:"Score <b>{s}</b>.", so_arc_best:"Best: <b>{s}</b>",
       so_daily_done:"Daily puzzle solved!", so_daily_played:"You have already played today's puzzle.", so_daily_again:"A new puzzle comes tomorrow.",
       so_daily_title:"Daily puzzle {d}",
-      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
+      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", dr_title:"Daily puzzle rules", dr_tries:"Attempts", dr_note:"The rules are fixed and the same for every player, so results can be compared.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
       offline_sub:"Take turns on one phone", duel_sub:"Head to head on one phone", online_sub:"Against an opponent online", sec_off:"– on this phone", sec_on:"– over the internet", soon:"Soon",
       online_soon:"Online play is coming soon. Try offline or duel for now.",
@@ -2176,6 +2199,7 @@
   function setSoloMode(m){
     soloMode = m;
     document.documentElement.classList.toggle("solo-on", !!m);
+    document.documentElement.classList.toggle("daily-on", m === "daily");
     if(!m){ soloStop(); RNG = Math.random; }
   }
   function soloStop(){ if(soloTimer){ clearInterval(soloTimer); soloTimer = null; } }
@@ -2813,7 +2837,9 @@
   function flagOf(code){ if(!code || code.length !== 2) return ""; return String.fromCodePoint(127397 + code.charCodeAt(0), 127397 + code.charCodeAt(1)); }
   function avatarHTML(url, name){
     var d = document.createElement("span"); d.className = "lb-av";
-    if(url){ var im = document.createElement("img"); im.src = url; im.alt = ""; im.loading = "lazy"; d.appendChild(im); }
+    if(url){ var im = document.createElement("img"); im.referrerPolicy = "no-referrer"; im.alt = ""; im.loading = "lazy";
+      im.onerror = function(){ d.textContent = (name || "?").charAt(0).toUpperCase(); };
+      im.src = url; d.appendChild(im); }
     else d.textContent = (name || "?").charAt(0).toUpperCase();
     return d;
   }
@@ -2873,8 +2899,8 @@
     });
   });
   document.getElementById("pfGoogle").addEventListener("click", function(){
-    sb.rpc("chainiq_adopt_google_avatar").then(function(r){
-      if(r.error){ note(errText(r.error),"err"); return; }
+    sb.rpc("cornix_use_google_avatar").then(function(r){
+      if(r.error){ note(String(r.error.message).indexOf("no_google_picture") >= 0 ? T("pf_no_gpic") : errText(r.error),"err"); return; }
       if(r.data && r.data.avatar_url){ sbAvatar = r.data.avatar_url; syncLoginBtn(); pfRender(); note(T("saved"),"ok"); }
     });
   });
