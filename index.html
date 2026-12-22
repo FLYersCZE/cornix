@@ -539,8 +539,8 @@
   @keyframes tutHint{ 50%{ transform:scale(1.07); } }
   .tut-next{ min-width:160px; }
   .tut-next[hidden]{ display:none !important; }
-  .btn.rules-try{ padding:6px 12px; min-height:0; font-size:13px; font-weight:900; border-radius:999px; background:linear-gradient(#6ee05a,#2fa52a); color:#fff; border:0; white-space:nowrap; }
-  .btn.rules-try span[aria-hidden]{ font-size:10px; }
+  .icon-btn.rules-try-ic{ width:34px; height:34px; }
+  .icon-btn.rules-try-ic.img-ok{ width:30px; height:27px; }
   /* denní hádanka: pevná pravidla v nastavení */
   .daily-rules{ display:none; }
   html.daily-on .daily-rules{ display:block; margin-top:14px; padding:10px 14px 12px; border-radius:16px; background:rgba(150,120,255,.12); border:1px solid rgba(170,150,255,.4); }
@@ -1086,7 +1086,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.94</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.95</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1309,7 +1309,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.94</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.95</span></p>
   </footer>
 
 </div>
@@ -1352,7 +1352,7 @@
   <div class="rules-card">
     <div class="settings-head">
       <h2 id="rulesTitle" data-i18n="rules">Pravidla</h2>
-      <div class="set-actions"><button class="btn rules-try" id="rulesTry" type="button"><span aria-hidden="true">▶</span> <span data-i18n="tut_short">Návod</span></button>
+      <div class="set-actions"><button class="icon-btn rules-try-ic" id="rulesTry" type="button" aria-label="Návod" title="Návod" data-i18n-aria="tut_short"><img class="ibtn-img" data-img="icon-info.png" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
       <button class="icon-btn" id="closeRules" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close">✕</button></div>
     </div>
     <section class="rules">
