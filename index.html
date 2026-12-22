@@ -505,6 +505,14 @@
   .lock-veil b{ font-size:34px; min-width:1ch; text-align:center; color:#ff9db0; }
   .lock-veil small{ font-size:13px; opacity:.85; }
   @keyframes veilIn{ from{ opacity:0; } to{ opacity:1; } }
+  /* hra proti počítači */
+  .ai-card h2{ margin:0; font-size:21px; font-family:var(--heading-font); text-transform:var(--heading-transform); letter-spacing:var(--heading-spacing); text-align:center; }
+  .ai-levels{ width:100%; display:flex; flex-direction:column; gap:8px; }
+  .ai-levels .big-btn{ min-height:46px; font-size:18px; }
+  .ai-levels .big-btn.rec{ outline:3px solid #fff; outline-offset:2px; }
+  .ai-levels .big-btn.red{ background:linear-gradient(#ff7a8a,#e0344b); color:#fff; border-color:#ffb3bd; }
+  .ai-row{ display:flex; gap:10px; justify-content:center; }
+  .on-wait-clock{ margin:0; font-size:14px; font-weight:800; opacity:.8; min-height:1.2em; }
   /* interaktivní úvod */
   .tut-modal{ position:fixed; inset:0; z-index:62; display:grid; place-items:center; padding:14px; background:var(--overlay-bg); backdrop-filter:blur(4px); }
   .tut-modal[hidden]{ display:none; }
@@ -1066,13 +1074,14 @@
       <div class="on-code" id="onShowCode">-----</div>
       <p class="on-wait-txt" data-i18n="on_waiting">Čekám na soupeře…</p>
       <p class="title-note" id="onWaitInfo"></p>
+      <p class="on-wait-clock" id="onWaitClock"></p>
       <button class="big-btn gold small" type="button" id="onShare" data-i18n="on_share">Poslat pozvánku</button>
       <button class="back-btn" type="button" id="onCancel"><span data-i18n="on_cancel">Zrušit</span></button>
     </div>
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.91</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.92</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1295,7 +1304,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.91</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.92</span></p>
   </footer>
 
 </div>
@@ -1316,6 +1325,22 @@
     </div>
     <div class="tut-offer" id="tutOffer"></div>
     <button class="big-btn gold small tut-next" id="tutNext" type="button" hidden></button>
+  </div>
+</section>
+<section class="tut-modal" id="aiAsk" hidden role="dialog" aria-modal="true" aria-labelledby="aiAskTitle">
+  <div class="tut-card ai-card">
+    <h2 id="aiAskTitle" data-i18n="ai_q_title">Nikdo se nepřipojil</h2>
+    <p class="tut-text" data-i18n="ai_q">Chceš hrát proti počítači? 🤖</p>
+    <div class="ai-levels">
+      <button class="big-btn green small" type="button" data-ai="1" data-i18n="ai_l1">Lehký</button>
+      <button class="big-btn gold small" type="button" data-ai="2" data-i18n="ai_l2">Střední</button>
+      <button class="big-btn red small" type="button" data-ai="3" data-i18n="ai_l3">Těžký</button>
+    </div>
+    <p class="goal-note" data-i18n="ai_note">Hra proti počítači se nepočítá do žebříčků.</p>
+    <div class="ai-row">
+      <button class="btn" type="button" id="aiWait" data-i18n="ai_wait">Čekat dál</button>
+      <button class="btn" type="button" id="aiCancel" data-i18n="on_cancel">Zrušit</button>
+    </div>
   </div>
 </section>
 <section class="rules-modal" id="rulesModal" hidden role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
@@ -1423,7 +1448,7 @@
       so_timeup:"Čas vypršel!", so_arc_text:"Skóre <b>{s}</b>.", so_arc_best:"Rekord: <b>{s}</b>",
       so_daily_done:"Denní hádanka hotová!", so_daily_played:"Dnešní hádanku už máte za sebou.", so_daily_again:"Nová hádanka bude zítra.",
       so_daily_title:"Denní hádanka {d}",
-      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", tut_title:"Jak se hraje", tut_skip:"Přeskočit", tut_try:"Vyzkoušet návod", tut_next:"Dál", tut_pick:"Nejdřív klepni na <b>dílek</b> dole.",
+      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ai_q_title:"Nikdo se nepřipojil", ai_q:"Chceš hrát proti počítači? 🤖", ai_l1:"Lehký", ai_l2:"Střední", ai_l3:"Těžký", ai_wait:"Čekat dál", ai_note:"Hra proti počítači se nepočítá do žebříčků.", ai_name:"🤖 Počítač – {l}", ai_you:"Ty", ai_won:"Vyhrál počítač", on_wait_clock:"Čekáš {t} s", tut_title:"Jak se hraje", tut_skip:"Přeskočit", tut_try:"Vyzkoušet návod", tut_next:"Dál", tut_pick:"Nejdřív klepni na <b>dílek</b> dole.",
       tut_1a:"Klepni na <b>dílek</b> dole.", tut_1b:"Rohy dílku musí mít <b>stejné barvy</b> jako body kolem prázdného pole. Klepni na dílek znovu – <b>otočí se</b>.", tut_1c:"Sedí! Teď klepni na <b>prázdné pole</b>.", tut_1d:"Skvěle! Za správně položený dílek je <b>+1 bod</b>.", tut_1e:"Barvy v rozích nesedí. Klepni na dílek a <b>otáčej</b> ho.",
       tut_2a:"Jeden dílek pasuje, druhý ne. Vyber ten <b>správný</b>.", tut_2b:"Teď klepni na <b>prázdné pole</b>.", tut_2d:"Výborně! Kdo položí víc dílků, <b>vyhrává</b>. Hodně štěstí!", tut_2e:"Tenhle nesedí – chyba se <b>trestá</b>. Zkus ten druhý.", fx_streak:"Série ×{n}!", dr_title:"Pravidla Denní hádanky", dr_tries:"Pokusů", dr_note:"Pravidla jsou pevná a pro všechny hráče stejná, aby se výsledky daly porovnat.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
@@ -1503,7 +1528,7 @@
       so_timeup:"Time is up!", so_arc_text:"Score <b>{s}</b>.", so_arc_best:"Best: <b>{s}</b>",
       so_daily_done:"Daily puzzle solved!", so_daily_played:"You have already played today's puzzle.", so_daily_again:"A new puzzle comes tomorrow.",
       so_daily_title:"Daily puzzle {d}",
-      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", tut_title:"How to play", tut_skip:"Skip", tut_try:"Try the tutorial", tut_next:"Next", tut_pick:"First tap a <b>tile</b> below.",
+      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", ai_q_title:"Nobody joined", ai_q:"Play against the computer? 🤖", ai_l1:"Easy", ai_l2:"Medium", ai_l3:"Hard", ai_wait:"Keep waiting", ai_note:"Games against the computer don't count for the leaderboards.", ai_name:"🤖 Computer – {l}", ai_you:"You", ai_won:"The computer wins", on_wait_clock:"Waiting {t} s", tut_title:"How to play", tut_skip:"Skip", tut_try:"Try the tutorial", tut_next:"Next", tut_pick:"First tap a <b>tile</b> below.",
       tut_1a:"Tap the <b>tile</b> below.", tut_1b:"The tile's corners must have the <b>same colours</b> as the dots around the empty field. Tap the tile again – <b>it rotates</b>.", tut_1c:"It fits! Now tap the <b>empty field</b>.", tut_1d:"Great! A correctly placed tile gives <b>+1 point</b>.", tut_1e:"The corner colours don't match. Tap the tile and <b>rotate</b> it.",
       tut_2a:"One tile fits, the other doesn't. Pick the <b>right one</b>.", tut_2b:"Now tap the <b>empty field</b>.", tut_2d:"Well done! Whoever places more tiles <b>wins</b>. Good luck!", tut_2e:"That one doesn't fit – mistakes are <b>punished</b>. Try the other one.", fx_streak:"Streak ×{n}!", dr_title:"Daily puzzle rules", dr_tries:"Attempts", dr_note:"The rules are fixed and the same for every player, so results can be compared.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
@@ -1557,8 +1582,11 @@
     var f = EMPTY_COUNT ? filled / EMPTY_COUNT : 0;
     return f < 1/3 ? 3 : f < 2/3 ? 2 : 1;
   }
-  function effectiveEmpties(){ return ON.active ? ON.places : soloMode === "daily" ? 12 : placesChoice; }
-  function refillOn(){ if(ON.active) return ON.goal > 0; return soloMode === "arcade" || (!soloMode && goalPoints > 0); }
+  var AI = { level:0, places:14, goal:0, timer:null };
+  function aiOn(){ return AI.level > 0; }
+  function mySeat(){ return ON.active ? ON.seat : 0; }
+  function effectiveEmpties(){ return ON.active ? ON.places : aiOn() ? AI.places : soloMode === "daily" ? 12 : placesChoice; }
+  function refillOn(){ if(ON.active) return ON.goal > 0; if(aiOn()) return AI.goal > 0; return soloMode === "arcade" || (!soloMode && goalPoints > 0); }
 
   var boardEl = document.getElementById("board");
   var cellsEl = document.getElementById("cells");
@@ -1624,7 +1652,7 @@
     var fake = all.filter(function(t){ return t.fake; });
     shuffle(corr); shuffle(fake);
     var show = vsMode ? 5 : VISIBLE;
-    var k = soloMode ? Math.min(corr.length, soloCorrectTarget()) : (vsMode || ON.active) ? Math.min(corr.length, 2 + rnd(2)) : Math.min(corr.length, 1 + rnd(3));
+    var k = soloMode ? Math.min(corr.length, soloCorrectTarget()) : (vsMode || ON.active || aiOn()) ? Math.min(corr.length, 2 + rnd(2)) : Math.min(corr.length, 1 + rnd(3));
     var nf = Math.min(fake.length, show - k);
     var vis = corr.splice(0, k).concat(fake.splice(0, nf));
     shuffle(vis);
@@ -1876,12 +1904,12 @@
   /* stupňovaný trest: 1. chyba 5 s, 2. chyba 8 s, další 10 s; 3 správné tahy po sobě vrátí trest na 5 s */
   var LOCK_STEPS = [5000, 8000, 10000], lockUntil = [0,0], lockTimer = null, penLvl = [0,0], penOk = [0,0];
   function penGood(p){ if(++penOk[p] >= 3){ penOk[p] = 0; penLvl[p] = 0; } }
-  function lockActive(){ return vsMode || ON.active; }
+  function lockActive(){ return vsMode || ON.active || aiOn(); }
   function isLocked(p){ return lockActive() && Date.now() < lockUntil[p]; }
   function lockSide(p){
     penLvl[p] = Math.min(3, penLvl[p] + 1); penOk[p] = 0;
     lockUntil[p] = Date.now() + LOCK_STEPS[penLvl[p] - 1];
-    if(vsMode) selP[p] = null; else selected = null;
+    if(vsMode) selP[p] = null; else if(p === mySeat()) selected = null;
     renderOffer(); updateGhosts(); tickLock();
   }
   function lockVeil(p){
@@ -1926,7 +1954,7 @@
       tile.el = el;
       offerEl.appendChild(el);
     });
-    if(ON.active && isLocked(ON.seat)) offerEl.appendChild(lockVeil(ON.seat));
+    if((ON.active || aiOn()) && isLocked(mySeat())) offerEl.appendChild(lockVeil(mySeat()));
   }
 
   function pointsWord(n){
@@ -1939,7 +1967,7 @@
     document.getElementById("score2").textContent = scores[1];
     document.getElementById("unit1").textContent = pointsWord(scores[0]);
     document.getElementById("unit2").textContent = pointsWord(scores[1]);
-    var gp = ON.active ? ON.goal : goalPoints;
+    var gp = ON.active ? ON.goal : aiOn() ? AI.goal : goalPoints;
     if(gp){
       document.getElementById("remaining").textContent = gp;
       document.getElementById("remLbl").innerHTML = T("rem_goal");
@@ -1958,6 +1986,7 @@
     document.documentElement.style.setProperty("--turn", playerHex(turn));
     syncTimer();
     if(ON.active) onlineNames();
+    if(aiOn()) aiNames();
   }
 
   function setStatus(html){ statusEl.innerHTML = "<span>" + html + "</span>"; }
@@ -2018,7 +2047,7 @@
   /* ---------- hra ---------- */
   function tapTile(i, e, side){
     if(over || tiles[i].used) return;
-    if(isLocked(vsMode ? side : ON.seat)) return;
+    if(isLocked(vsMode ? side : mySeat())) return;
     if(vsMode){
       var t = tiles[i];
       if(!t.rp) t.rp = [t.rot, t.rot];
@@ -2164,6 +2193,7 @@
   function place(cellIndex, el, e, boardNo){
     if(over) return;
     if(ON.active){ onlinePlace(cellIndex, el); return; }
+    if(aiOn()){ aiHumanPlace(cellIndex, el); return; }
     if(vsMode){ placeVs(cellIndex, el, e, boardNo); return; }
     if(selected===null){
       setStatus(T("st_pickfirst",{n:turn+1}));
@@ -2216,6 +2246,7 @@
 
   function endGame(lastPlayer, lastWasGood){
     over = true;
+    aiStop();
     renderScore(lastPlayer);
     var title, text;
     if(scores[0] === scores[1]){
@@ -2225,7 +2256,7 @@
       document.getElementById("trophy").style.color = "";
     } else {
       var w = scores[0] > scores[1] ? 0 : 1;
-      title = T("wins",{n:w+1});
+      title = aiOn() ? (w === 0 ? T("on_win") : T("ai_won")) : T("wins",{n:w+1});
       text = T("final",{a:scores[0], b:scores[1]});
       document.getElementById("trophy").textContent = "★";
       document.getElementById("trophy").style.color = playerHex(w);
@@ -2234,12 +2265,13 @@
     document.getElementById("endText").innerHTML = text;
     setStatus(T("st_end",{t:title, a:scores[0], b:scores[1]}));
     sfx("end");
-    if(scores[0] !== scores[1]) fxConfetti();
+    if(scores[0] !== scores[1] && !(aiOn() && scores[1] > scores[0])) fxConfetti();
     setTimeout(function(){ overlay.classList.add("show"); }, 650);
   }
 
   function newGame(){
     gameId++;
+    aiStop();
     if(soloMode === "daily" && dailyResult()){
       soloStop(); setSoloMode(null); showTitle();
       titleMain.hidden = true; titleSolo.hidden = false; showDailyPlayed();
@@ -2288,9 +2320,9 @@
     if(!gate) return;
     clearTimeout(gateTimer);
     gateReady = [false,false];
-    var wait = !!vsMode || !!soloMode || ON.active;
+    var wait = !!vsMode || !!soloMode || ON.active || aiOn();
     gate.hidden = !wait;
-    gate.querySelector('[data-pod="1"]').style.display = (soloMode || ON.active) ? "none" : "";
+    gate.querySelector('[data-pod="1"]').style.display = (soloMode || ON.active || aiOn()) ? "none" : "";
     gate.querySelectorAll(".gate-pod").forEach(function(p){
       p.querySelector(".gate-hint").hidden = false;
       p.querySelector(".gate-go").hidden = false;
@@ -2307,7 +2339,8 @@
     sfx("select");
     var pod = document.querySelector('#duelGate [data-pod="'+side+'"]');
     pod.querySelector(".gate-go").hidden = true;
-    pod.querySelector(".gate-ok").hidden = !!soloMode;
+    pod.querySelector(".gate-ok").hidden = !!soloMode || aiOn();
+    if(aiOn()){ runCountdown(); return; }
     if(ON.active){ sb.rpc("cornix_duel_ready", { p_room: ON.room }).then(onlineRefresh); return; }
     if(soloMode) onlineRunStart();
     if(soloMode || (gateReady[0] && gateReady[1])) runCountdown();
@@ -2327,6 +2360,7 @@
         document.documentElement.classList.remove("duel-wait");
         tone(880,.25,0,"triangle",.09);
         if(soloMode) soloClockStart();
+        if(aiOn()) aiSchedule();
         return;
       }
       pods.forEach(function(p){
@@ -2559,7 +2593,7 @@
     setStatus(T("st_timeout",{t:turn+1}));
   }
   function syncTimer(){
-    if(over || !timeLimit || soloMode || ON.active){ stopTimer(); return; }
+    if(over || !timeLimit || soloMode || ON.active || aiOn()){ stopTimer(); return; }
     if(timerId && timerTurn===turn && timerGameId===gameId) return;
     timerTurn = turn; timerGameId = gameId;
     startTurnTimer();
@@ -2625,7 +2659,7 @@
   var settingsBtn = document.getElementById("settingsBtn");
   var settingsEl = document.getElementById("settings");
   function syncModalLock(){
-    var any = !settingsEl.hidden || !document.getElementById("rulesModal").hidden || !document.getElementById("tutor").hidden;
+    var any = !settingsEl.hidden || !document.getElementById("rulesModal").hidden || !document.getElementById("tutor").hidden || !document.getElementById("aiAsk").hidden;
     document.documentElement.classList.toggle("modal-open", any);
   }
   /* změny pravidel se projeví až po zavření nastavení, jednou novou hrou */
@@ -2858,6 +2892,7 @@
   var titleNote = document.getElementById("titleNote");
   function showTitle(){
     onlineExit();
+    aiExit();
     setTimeout(onlineCheckResume, 300);
     titleEl.hidden = false;
     titleMain.hidden = false; titleModes.hidden = true; titleSolo.hidden = true; titleNote.textContent = "";
@@ -3410,6 +3445,7 @@
   function onlineView(v){
     document.getElementById("onMain").hidden = v !== "main";
     document.getElementById("onWait").hidden = v !== "wait";
+    if(v === "wait") aiWaitStart(); else aiWaitStop();
   }
   function showOnlineMenu(prefill){
     titleMain.hidden = true; titleModes.hidden = true; titleSolo.hidden = true; titleOnline.hidden = false;
@@ -3619,6 +3655,7 @@
   }
   function onlineStartGame(){
     if(ON.active) return;
+    aiWaitStop();
     setSoloMode(null);
     if(vsMode) document.querySelector('[data-vs="0"]').click();
     ON.active = true; ON.started = false; ON.busy = false;
@@ -3698,6 +3735,141 @@
       onlineFetchMoves();
     }
   });
+
+  /* ---------- hra proti počítači (nabídne se po 30 s marného čekání v lobby) ---------- */
+  var AI_LV = { 1:{ min:20000, max:35000, miss:1/3, key:"ai_l1" }, 2:{ min:10000, max:20000, miss:1/5, key:"ai_l2" }, 3:{ min:5000, max:10000, miss:1/7, key:"ai_l3" } };
+  var aiWaitT0 = 0, aiWaitTick = null, aiAskEl = document.getElementById("aiAsk");
+  function aiWaitStart(){
+    aiWaitStop(); aiWaitT0 = Date.now();
+    aiWaitTick = setInterval(function(){
+      if(document.getElementById("onWait").hidden || ON.active){ aiWaitStop(); return; }
+      var t = Math.floor((Date.now() - aiWaitT0) / 1000);
+      document.getElementById("onWaitClock").textContent = T("on_wait_clock",{t:t});
+      if(aiAskEl.hidden && Date.now() - aiWaitT0 >= 30000) aiAskShow();
+    }, 500);
+  }
+  function aiWaitStop(){
+    clearInterval(aiWaitTick); aiWaitTick = null;
+    var c = document.getElementById("onWaitClock"); if(c) c.textContent = "";
+    if(!aiAskEl.hidden){ aiAskEl.hidden = true; syncModalLock(); }
+  }
+  function aiAskShow(){
+    var last = parseInt(lsGet("cornix-ai-level") || "2", 10);
+    aiAskEl.querySelectorAll("[data-ai]").forEach(function(b){ b.classList.toggle("rec", +b.getAttribute("data-ai") === last); });
+    aiAskEl.hidden = false; syncModalLock(); sfx("select");
+  }
+  aiAskEl.querySelectorAll("[data-ai]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var lv = +b.getAttribute("data-ai");
+      lsSet("cornix-ai-level", String(lv));
+      var places = ON.places || onSet.places, goal = ON.goal || 0;
+      aiWaitStop();
+      onlineCancelWaiting();
+      aiStart(lv, places, goal);
+    });
+  });
+  document.getElementById("aiWait").addEventListener("click", function(){
+    sfx("select"); aiAskEl.hidden = true; syncModalLock(); aiWaitT0 = Date.now();
+  });
+  document.getElementById("aiCancel").addEventListener("click", function(){
+    aiAskEl.hidden = true; syncModalLock();
+    document.getElementById("onCancel").click();
+  });
+  function aiStart(lv, places, goal){
+    sfx("select");
+    setSoloMode(null);
+    AI.level = lv; AI.places = places; AI.goal = goal;
+    if(vsMode) document.querySelector('[data-vs="0"]').click();
+    document.documentElement.classList.add("online-on", "ai-on");
+    titleOnline.hidden = true;
+    RNG = Math.random;
+    newGame();
+    hideTitle();
+    if(!isFull()) enterFull();
+  }
+  function aiStop(){ clearTimeout(AI.timer); AI.timer = null; }
+  function aiExit(){
+    if(!aiOn()) return;
+    aiStop(); AI.level = 0;
+    document.documentElement.classList.remove("online-on", "ai-on");
+    EMPTY_COUNT = effectiveEmpties();
+    applyLang();
+  }
+  function aiNames(){
+    var a = document.querySelector('#panel1 [data-i18n="player"]'), b = document.querySelector('#panel2 [data-i18n="player"]');
+    if(a) a.textContent = T("ai_you");
+    if(b) b.textContent = T("ai_name",{l:T(AI_LV[AI.level].key)});
+  }
+  function aiFits(){
+    var out = [], tilesFit = 0;
+    tiles.forEach(function(tl, ti){
+      if(tl.used || tl.fake) return;
+      var any = false;
+      for(var r=0; r<4; r++){
+        var sh = rotated(tl.corners, r);
+        cells.forEach(function(c, ci){ if(c.empty && c.placedBy === null && eq(sh, c.pattern)){ out.push({ t:ti, c:ci, r:r }); any = true; } });
+      }
+      if(any) tilesFit++;
+    });
+    return { list:out, tiles:tilesFit };
+  }
+  function aiSchedule(){
+    aiStop();
+    if(!aiOn() || over) return;
+    var lv = AI_LV[AI.level], f = aiFits();
+    var k = Math.max(1, f.tiles);
+    var think = (lv.min + Math.random() * (lv.max - lv.min)) / (1 + 0.3 * (k - 1));
+    var wait = Math.max(0, lockUntil[1] - Date.now()) + think;
+    var gid = gameId;
+    AI.timer = setTimeout(function(){ aiMove(gid); }, wait);
+  }
+  function aiMove(gid){
+    if(!aiOn() || over || gid !== gameId || document.documentElement.classList.contains("duel-wait")) return;
+    if(isLocked(1)){ aiSchedule(); return; }
+    var f = aiFits();
+    if(!f.list.length){ AI.timer = setTimeout(function(){ aiMove(gid); }, 2000); return; }
+    if(Math.random() < AI_LV[AI.level].miss){
+      var empt = []; cells.forEach(function(c, ci){ if(c.empty && c.placedBy === null) empt.push(ci); });
+      var ce = cells[empt[Math.floor(Math.random() * empt.length)]];
+      if(ce && ce.el){ ce.el.classList.remove("shake"); void ce.el.offsetWidth; ce.el.classList.add("shake"); }
+      tone(220, .16, 0, "sawtooth", .05);
+      fxBad(1); lockSide(1);
+      aiSchedule();
+      return;
+    }
+    var m = f.list[Math.floor(Math.random() * f.list.length)];
+    aiCommit(m.c, m.t, 1);
+  }
+  function aiCommit(cellIndex, idx, p){
+    var cell = cells[cellIndex];
+    cell.placedBy = p;
+    var refilled = refillOn() ? refillCell(cellIndex) : null;
+    selected = null;
+    reshuffleAll(idx, refilled);
+    filled++;
+    scores[p] += 1;
+    sfx("good");
+    renderBoard(); renderOffer();
+    if(cells[cellIndex].el) cells[cellIndex].el.classList.add("pop");
+    burst(cellIndex);
+    fxGood(cellIndex, p);
+    var done = AI.goal ? scores[p] >= AI.goal : filled >= EMPTY_COUNT;
+    if(done){ endGame(p, true); return; }
+    renderScore(p);
+    aiSchedule();
+  }
+  function aiHumanPlace(cellIndex, el){
+    if(isLocked(0)) return;
+    if(selected === null){ setStatus(T("st_pickfirst",{n:1})); tone(330,.1,0,"sine",.07); return; }
+    var tile = tiles[selected], cell = cells[cellIndex];
+    if(!(cell.empty && cell.placedBy === null)) return;
+    if(eq(rotated(tile.corners, tile.rot), cell.pattern)){ aiCommit(cellIndex, selected, 0); }
+    else {
+      fxBad(0); sfx("bad");
+      el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+      lockSide(0);
+    }
+  }
   function onlineExit(){
     if(!ON.active && !ON.room) return;
     if(ON.room && ON.status !== "finished" && ON.status !== "abandoned") sbFire("cornix_duel_leave", { p_room: ON.room });
