@@ -541,6 +541,12 @@
   .tut-next[hidden]{ display:none !important; }
   .icon-btn.rules-try-ic{ width:34px; height:34px; }
   .icon-btn.rules-try-ic.img-ok{ width:30px; height:27px; }
+  /* zavírací ✕ z grafiky */
+  .x-img{ display:none; }
+  .img-ok > .x-img{ display:block; width:100%; height:100%; object-fit:contain; pointer-events:none; }
+  .img-ok > .x-txt{ display:none; }
+  .icon-btn.img-ok:has(> .x-img){ width:30px; height:30px; padding:0; }
+  .login-x.img-ok{ width:34px; height:34px; padding:0; border:0; border-radius:0; background:none; box-shadow:none; }
   /* denní hádanka: pevná pravidla v nastavení */
   .daily-rules{ display:none; }
   html.daily-on .daily-rules{ display:block; margin-top:14px; padding:10px 14px 12px; border-radius:16px; background:rgba(150,120,255,.12); border:1px solid rgba(170,150,255,.4); }
@@ -1086,12 +1092,12 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.95</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.96</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-card">
-    <button class="login-x" type="button" id="closeLogin" aria-label="Zavřít" data-i18n-aria="close">✕</button>
+    <button class="login-x" type="button" id="closeLogin" aria-label="Zavřít" data-i18n-aria="close"><img class="x-img" data-img="icon-close.png" alt=""><span class="x-txt">✕</span></button>
     <h2 id="loginTitle" data-i18n="login_title">Přihlášení</h2>
     <div id="authOut">
       <button class="login-opt google" type="button" id="googleBtn"><span class="g-mark" aria-hidden="true">G</span><span data-i18n="g_login">Přihlásit se přes Google</span></button>
@@ -1134,7 +1140,7 @@
 
 <section class="login-modal lb-modal" id="lbModal" hidden role="dialog" aria-modal="true" aria-labelledby="lbTitle">
   <div class="login-card">
-    <button class="login-x" type="button" id="closeLb" aria-label="Zavřít" data-i18n-aria="close">✕</button>
+    <button class="login-x" type="button" id="closeLb" aria-label="Zavřít" data-i18n-aria="close"><img class="x-img" data-img="icon-close.png" alt=""><span class="x-txt">✕</span></button>
     <h2 id="lbTitle" data-i18n="lb_title">Žebříček</h2>
     <div class="lb-tabs" role="tablist">
       <button type="button" class="lb-tab" data-lb="time" data-i18n="m_time">Na čas</button>
@@ -1167,7 +1173,7 @@
     <div class="settings-head">
       <h2 id="settingsTitle" data-i18n="settings">Nastavení</h2>
       <div class="set-actions"><button class="btn gold set-save" id="saveSettings" type="button" data-i18n="save">Uložit</button>
-      <button class="icon-btn" id="closeSettings" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close">✕</button></div>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close"><img class="x-img" data-img="icon-close.png" alt=""><span class="x-txt">✕</span></button></div>
     </div>
     <p class="label" data-i18n="lbl_lang">Jazyk</p>
     <div class="limit-switch" role="group" aria-label="Jazyk">
@@ -1309,7 +1315,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.95</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.96</span></p>
   </footer>
 
 </div>
@@ -1353,7 +1359,7 @@
     <div class="settings-head">
       <h2 id="rulesTitle" data-i18n="rules">Pravidla</h2>
       <div class="set-actions"><button class="icon-btn rules-try-ic" id="rulesTry" type="button" aria-label="Návod" title="Návod" data-i18n-aria="tut_short"><img class="ibtn-img" data-img="icon-info.png" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
-      <button class="icon-btn" id="closeRules" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close">✕</button></div>
+      <button class="icon-btn" id="closeRules" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close"><img class="x-img" data-img="icon-close.png" alt=""><span class="x-txt">✕</span></button></div>
     </div>
     <section class="rules">
     <div data-i18n="rules_html"></div>
@@ -2849,7 +2855,7 @@
       if(fb){ im.hidden = true; document.getElementById(fb).hidden = false; }
     });
     im.addEventListener("load", function(){
-      var btn = im.closest(".icon-btn");
+      var btn = im.closest(".icon-btn, .login-x");
       if(btn) btn.classList.add("img-ok");
     });
     im.src = "img/" + name;
