@@ -1030,6 +1030,34 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
   }
+
+  /* ===== jednotná okna (Pravidla, Nastavení, Návod, Můj účet, Přihlášení, Žebříček, počítač) ===== */
+  html[data-theme="dark"]{ --win-bg:linear-gradient(#1a2a8a,#0d1450); --win-border:#3fd0ff; --win-glow:0 0 24px rgba(63,208,255,.55), inset 0 0 30px rgba(63,208,255,.15);
+    --win-ink:#fff; --win-title:#ffd24a; --win-title-shadow:0 3px 0 #a8640e; --win-label:#9fb4ff; --win-tile:rgba(255,255,255,.06);
+    --win-in-bg:rgba(5,10,40,.55); --win-in-ink:#fff; --win-in-border:rgba(160,190,255,.5); --win-gold:#ffd24a; --win-note:#c9d4ff; }
+  html[data-theme="light"]{ --win-bg:linear-gradient(180deg,#ffffff,#eef4ff); --win-border:#8fb8ee; --win-glow:0 18px 40px rgba(30,60,120,.28);
+    --win-ink:#22304a; --win-title:#d97a06; --win-title-shadow:0 2px 0 rgba(120,70,0,.18); --win-label:#5b6f92; --win-tile:rgba(30,60,120,.06);
+    --win-in-bg:#fff; --win-in-ink:#22304a; --win-in-border:#c5d6ee; --win-gold:#c26a00; --win-note:#5b6f92; }
+  html[data-theme="retro"]{ --win-bg:linear-gradient(180deg,#12122a,#07070f); --win-border:#ff2fd6; --win-glow:0 0 22px rgba(255,47,214,.55), inset 0 0 26px rgba(0,229,255,.12);
+    --win-ink:#fff; --win-title:#ffe600; --win-title-shadow:0 0 8px rgba(255,230,0,.8), 2px 2px 0 rgba(255,47,214,.65); --win-label:#8fd8b0; --win-tile:rgba(0,229,255,.08);
+    --win-in-bg:rgba(0,0,0,.55); --win-in-ink:#c8f7ff; --win-in-border:rgba(0,229,255,.55); --win-gold:#ffe600; --win-note:#8fd8b0; }
+  html[data-theme="wood"]{ --win-bg:linear-gradient(180deg,#fdf6e3,#f0dcb4); --win-border:#b8894a; --win-glow:0 18px 40px rgba(40,20,5,.5), inset 0 0 0 2px rgba(255,255,255,.35);
+    --win-ink:#43301a; --win-title:#8a4a12; --win-title-shadow:0 2px 0 rgba(255,255,255,.6); --win-label:#7a5a30; --win-tile:rgba(90,55,15,.08);
+    --win-in-bg:#fffaf0; --win-in-ink:#43301a; --win-in-border:#c9a86a; --win-gold:#9a5a14; --win-note:#6b4f2a; }
+  .login-card, .settings-card, .rules-card, .tut-card{ background:var(--win-bg); border:3px solid var(--win-border); box-shadow:var(--win-glow); color:var(--win-ink); border-radius:26px; }
+  .login-card h2, .settings-head h2, .tut-card h2{ color:var(--win-title); text-shadow:var(--win-title-shadow); text-transform:uppercase; letter-spacing:.06em; font-weight:900; }
+  .settings-head h2, .tut-head h2, .ai-card h2{ font-size:24px; }
+  .settings-card, .rules-card{ --card-ink:var(--win-ink); }
+  .login-card .pf-lbl, .login-card .login-or{ color:var(--win-label); }
+  .login-card .login-or::before, .login-card .login-or::after{ background:var(--win-in-border); }
+  .login-card .pf-stats div, .login-card .lb-list li{ background:var(--win-tile); }
+  .login-card .auth-in, .login-card .lb-tab, .login-card .lb-pl{ background:var(--win-in-bg); color:var(--win-in-ink); border-color:var(--win-in-border); }
+  .login-card .auth-in::placeholder{ color:var(--win-label); }
+  .login-card .lb-tab.active, .login-card .lb-pl.active{ border-color:var(--win-gold); color:var(--win-gold); }
+  .login-card .pf-headtxt b, .login-card .pf-stats b, .login-card .lb-list li b, .login-card .lb-me, .login-card .link-btn{ color:var(--win-gold); }
+  .login-card .login-note{ color:var(--win-note); }
+  .login-card .lb-list li.me{ background:rgba(255,190,40,.2); outline-color:var(--win-gold); }
+  html[data-theme="light"] .login-card .login-opt.google, html[data-theme="wood"] .login-card .login-opt.google{ box-shadow:0 0 0 2px var(--win-in-border), 0 4px 0 var(--win-in-border); }
 </style>
 </head>
 <body>
@@ -1103,7 +1131,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.99</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.00</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1326,7 +1354,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 1.99</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.00</span></p>
   </footer>
 
 </div>
