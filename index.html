@@ -1063,6 +1063,8 @@
   .login-card .login-note{ color:var(--win-note); }
   .login-card .lb-list li.me{ background:rgba(255,190,40,.2); outline-color:var(--win-gold); }
   html[data-theme="light"] .login-card .login-opt.google, html[data-theme="wood"] .login-card .login-opt.google{ box-shadow:0 0 0 2px var(--win-in-border), 0 4px 0 var(--win-in-border); }
+  .rules-list{ margin:4px 0 10px; padding-left:18px; }
+  .rules-list li{ margin:3px 0; line-height:1.4; }
 </style>
 </head>
 <body>
@@ -1136,7 +1138,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.05</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.06</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1360,7 +1362,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.05</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.06</span></p>
   </footer>
 
 </div>
@@ -1512,10 +1514,15 @@
       online_soon:"Online hru připravujeme. Zatím si zahrajte offline nebo duel.",
       login_title:"Přihlášení", g_login:"Přihlásit se přes Google", or:"nebo", e_login:"Přihlásit se e-mailem",
       no_acc:"Nemáte účet?", signup:"Zaregistrovat se", login_note:"Přihlášení připravujeme. Bude potřeba pro online hru.",
-      rules_html:'<p><b>Cíl:</b> doplň prázdná místa na desce dílky. Každý dílek má čtyři barevné rohy a pasuje jen tam, kde všechny čtyři rohy sedí s barvami kamenů kolem prázdného místa.</p>'+
-        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>, chybný <b>−1 bod</b> a dílek zůstane v nabídce. V duelu (i online) se za chybu body neodečítají, ale dílky se zamknou: 1. chyba <b>5 s</b>, 2. chyba <b>8 s</b>, další <b>10 s</b>. Tři správné tahy po sobě vrátí trest zpět na 5 s. Některé dílky jsou falešné a nepasují nikam.</p>'+
-        '<p><b>Offline:</b> hráči se střídají. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus <b>+2 body</b>.</p>'+
-        '<p><b>Duel match:</b> oba hrají najednou, každý na své desce se stejnými dílky. Kdo dřív správně položí, získá bod a oba dostanou novou nabídku.</p>'+
+      rules_html:'<p><b>Cíl:</b> doplň prázdná místa na desce dílky. Každý dílek má čtyři barevné rohy a pasuje jen tam, kde všechny čtyři rohy sedí s barvami kamenů kolem prázdného místa. Některé dílky jsou falešné a nepasují nikam.</p>'+
+        '<p><b>Tah:</b> ťukni na dílek v nabídce a tím ho vybereš, dalším ťuknutím ho otočíš. Pak ťukni na prázdné místo. Správně položený dílek dává <b>+1 bod</b>. Chybný dílek zůstane v nabídce.</p>'+
+        '<p><b>Trest za chybu:</b></p><ul class="rules-list">'+
+        '<li><b>Duel a online duel:</b> body se neodečítají, dílky se zamknou – 1. chyba <b>5 s</b>, 2. chyba <b>8 s</b>, další <b>10 s</b>. Tři správné tahy po sobě vrátí trest na 5 s.</li>'+
+        '<li><b>2 hráči (střídání):</b> <b>−1 bod</b>.</li>'+
+        '<li><b>Sólo na čas a Denní hádanka:</b> <b>+5 s</b> k výslednému času.</li>'+
+        '<li><b>Arkáda:</b> <b>−5 s</b> z odpočtu.</li></ul>'+
+        '<p><b>2 hráči:</b> hráči se střídají. Kdo dokončí souvislou skupinu prázdných míst, dostane bonus <b>+2 body</b>.</p>'+
+        '<p><b>Duel:</b> oba hrají najednou se stejnými dílky. Kdo dřív správně položí, získá bod a oba dostanou novou nabídku.</p>'+
         '<p><b>Konec:</b> po zaplnění všech míst, nebo když někdo dosáhne zvoleného cíle bodů. Vyhrává hráč s více body.</p>'
     },
     en: {
@@ -1592,10 +1599,15 @@
       online_soon:"Online play is coming soon. Try offline or duel for now.",
       login_title:"Login", g_login:"Sign in with Google", or:"or", e_login:"Sign in with e-mail",
       no_acc:"No account?", signup:"Sign up", login_note:"Sign-in is coming soon. It will be needed for online play.",
-      rules_html:'<p><b>Goal:</b> fill the empty places on the board with tiles. Every tile has four coloured corners and fits only where all four corners match the colours of the stones around the empty place.</p>'+
-        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>, a wrong one <b>−1 point</b> and the tile stays in the offer. In a duel (also online) no points are taken for a mistake, but your tiles get locked: 1st mistake <b>5 s</b>, 2nd <b>8 s</b>, then <b>10 s</b>. Three correct moves in a row bring it back to 5 s. Some tiles are fake and fit nowhere.</p>'+
-        '<p><b>Offline:</b> players take turns. Whoever completes a connected group of empty places gets a <b>+2 point</b> bonus.</p>'+
-        '<p><b>Duel match:</b> both play at once, each on their own board with the same tiles. The first correct placement scores and both get a new offer.</p>'+
+      rules_html:'<p><b>Goal:</b> fill the empty places on the board with tiles. Every tile has four coloured corners and fits only where all four corners match the colours of the stones around the empty place. Some tiles are fake and fit nowhere.</p>'+
+        '<p><b>Move:</b> tap a tile in the offer to select it, tap it again to rotate it. Then tap an empty place. A correct tile gives <b>+1 point</b>. A wrong tile stays in the offer.</p>'+
+        '<p><b>Mistake penalty:</b></p><ul class="rules-list">'+
+        '<li><b>Duel and online duel:</b> no points are taken, your tiles get locked – 1st mistake <b>5 s</b>, 2nd <b>8 s</b>, then <b>10 s</b>. Three correct moves in a row bring it back to 5 s.</li>'+
+        '<li><b>2 players (taking turns):</b> <b>−1 point</b>.</li>'+
+        '<li><b>Solo time and Daily puzzle:</b> <b>+5 s</b> to your final time.</li>'+
+        '<li><b>Arcade:</b> <b>−5 s</b> from the countdown.</li></ul>'+
+        '<p><b>2 players:</b> players take turns. Whoever completes a connected group of empty places gets a <b>+2 point</b> bonus.</p>'+
+        '<p><b>Duel:</b> both play at once with the same tiles. The first correct placement scores and both get a new offer.</p>'+
         '<p><b>End:</b> when all places are filled, or when someone reaches the chosen point goal. The player with more points wins.</p>'
     }
   };
