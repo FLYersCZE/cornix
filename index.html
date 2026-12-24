@@ -297,7 +297,7 @@
   .settings[hidden]{ display:none; }
   .settings-card{ width:100%; max-width:440px; max-height:calc(100dvh - 32px); overflow:auto; padding:14px 16px 8px; border-radius:var(--radius-lg); background:var(--card-grad); border:2px solid var(--card-border); color:var(--card-ink); box-shadow:0 20px 44px rgba(0,0,0,.45); animation:pop .4s cubic-bezier(.2,1.5,.4,1); }
   .set-actions{ display:flex; align-items:center; gap:8px; }
-  .set-save{ min-height:40px; padding:6px 16px; font-size:15px; }
+  .set-save{ min-height:0; }
   .settings-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; }
   .settings-head h2{ margin:0; font-size:20px; font-family:var(--heading-font); text-transform:var(--heading-transform); letter-spacing:var(--heading-spacing); color:var(--card-ink); }
   .settings .rules{ margin:0 0 12px; }
@@ -1136,7 +1136,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.03</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.04</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1217,7 +1217,7 @@
     <div class="settings-card">
     <div class="settings-head">
       <h2 id="settingsTitle" data-i18n="settings">Nastavení</h2>
-      <div class="set-actions"><button class="btn gold set-save" id="saveSettings" type="button" data-i18n="save">Uložit</button>
+      <div class="set-actions"><button class="tut-pill set-save" id="saveSettings" type="button" data-i18n="save">Uložit</button>
       <button class="icon-btn" id="closeSettings" type="button" aria-label="Zavřít" title="Zavřít" data-i18n-aria="close"><img class="x-img" data-img="icon-close.png" alt=""><span class="x-txt">✕</span></button></div>
     </div>
     <p class="label" data-i18n="lbl_lang">Jazyk</p>
@@ -1360,7 +1360,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.03</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.04</span></p>
   </footer>
 
 </div>
