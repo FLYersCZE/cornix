@@ -625,6 +625,9 @@
   .lb-list li.me{ background:rgba(255,210,74,.18); outline:1px solid rgba(255,210,74,.6); }
   .lb-list li b{ color:#ffd24a; text-align:right; font-variant-numeric:tabular-nums; }
   .lb-list li span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lb-list li .lb-who{ display:flex; flex-direction:column; min-width:0; line-height:1.15; }
+  .lb-list li .lb-who > span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .lb-list li .lb-who small{ font-size:11px; font-weight:700; opacity:.75; white-space:normal; line-height:1.25; }
   .lb-list .lb-empty{ display:block; text-align:center; opacity:.8; background:none; }
   .lb-me{ margin:0; font-size:14px; font-weight:800; color:#ffd24a; min-height:1.2em; }
   .pf-head{ display:flex; align-items:center; gap:14px; text-align:left; }
@@ -643,6 +646,8 @@
   .pf-stats{ display:grid; grid-template-columns:1fr 1fr; gap:6px; text-align:left; font-size:13px; }
   .pf-stats div{ padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.06); }
   .pf-stats b{ display:block; color:#ffd24a; font-size:16px; }
+  .pf-stats .pf-wide{ grid-column:1 / -1; }
+  .pf-stats .pf-wide b{ font-size:14px; }
   .lb-list li{ grid-template-columns:28px 30px 1fr auto; }
   .lb-av{ width:28px; height:28px; border-radius:50%; overflow:hidden; display:grid; place-items:center; background:#1a64e0; font-size:13px; font-weight:900; }
   .lb-av img{ width:100%; height:100%; object-fit:cover; }
@@ -1131,7 +1136,7 @@
     <p class="title-note" id="onlineNote" aria-live="polite"></p>
     <button class="back-btn" type="button" id="onBack"><img data-img="icon-back.png" alt="←"><span data-i18n="back">Zpět</span></button>
   </div>
-  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.02</span></p>
+  <p class="title-foot"><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.03</span></p>
 </section>
 
 <section class="login-modal" id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -1185,6 +1190,7 @@
       <button type="button" class="lb-tab" data-lb="time" data-i18n="m_time">Na čas</button>
       <button type="button" class="lb-tab" data-lb="arcade" data-i18n="m_arcade">Arkáda</button>
       <button type="button" class="lb-tab" data-lb="daily" data-i18n="m_daily">Denní hádanka</button>
+      <button type="button" class="lb-tab" data-lb="duel" data-i18n="lb_duel">Online duel</button>
     </div>
     <div class="lb-places" id="lbPlaces">
       <button type="button" class="lb-pl" data-lbp="8">8</button><button type="button" class="lb-pl" data-lbp="10">10</button><button type="button" class="lb-pl" data-lbp="12">12</button><button type="button" class="lb-pl" data-lbp="14">14</button>
@@ -1354,7 +1360,7 @@
   <div class="offer" id="offer"></div>
 
   <footer class="site-foot">
-    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.02</span></p>
+    <p><span data-i18n="visit">Navštivte naši stránku</span> <a href="https://flyerscze.github.io/" target="_blank" rel="noopener">FLYers Games</a>. <span class="site-ver">ver. 2.03</span></p>
   </footer>
 
 </div>
@@ -1498,7 +1504,7 @@
       so_timeup:"Čas vypršel!", so_arc_text:"Skóre <b>{s}</b>.", so_arc_best:"Rekord: <b>{s}</b>",
       so_daily_done:"Denní hádanka hotová!", so_daily_played:"Dnešní hádanku už máte za sebou.", so_daily_again:"Nová hádanka bude zítra.",
       so_daily_title:"Denní hádanka {d}",
-      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", ai_q_title:"Nikdo se nepřipojil", ai_q:"Chceš hrát proti počítači? 🤖", ai_l1:"Lehký", ai_l2:"Střední", ai_l3:"Těžký", ai_wait:"Čekat dál", ai_note:"Hra proti počítači se nepočítá do žebříčků.", ai_name:"🤖 Počítač – {l}", ai_you:"Ty", ai_won:"Vyhrál počítač", on_wait_clock:"Čekáš {t} s", tut_title:"Jak se hraje", tut_skip:"Přeskočit", tut_try:"Vyzkoušet návod", tut_short:"Návod", tut_next:"Dál", tut_pick:"Nejdřív klepni na <b>dílek</b> dole.",
+      share_text:"Cornix – denní hádanka {d}: {t}, chyby: {n}", restart_note:"Změny pravidel začnou novou hru po zavření nastavení.", lb_duel:"Online duel", lb_duel_empty:"Zatím nikdo nemá 5 odehraných duelů. Do žebříčku se dostaneš po 5 duelech.", lb_duel_need:"Do žebříčku ti chybí ještě {n} duel(y).", pl_games:"hra|hry|her", pl_wins:"výhra|výhry|výher", pl_losses:"prohra|prohry|proher", pl_draws:"remíza|remízy|remíz", st_duels:"Online duely", st_duel_pct:"Úspěšnost", st_duel_wl:"Bilance duelů", ai_q_title:"Nikdo se nepřipojil", ai_q:"Chceš hrát proti počítači? 🤖", ai_l1:"Lehký", ai_l2:"Střední", ai_l3:"Těžký", ai_wait:"Čekat dál", ai_note:"Hra proti počítači se nepočítá do žebříčků.", ai_name:"🤖 Počítač – {l}", ai_you:"Ty", ai_won:"Vyhrál počítač", on_wait_clock:"Čekáš {t} s", tut_title:"Jak se hraje", tut_skip:"Přeskočit", tut_try:"Vyzkoušet návod", tut_short:"Návod", tut_next:"Dál", tut_pick:"Nejdřív klepni na <b>dílek</b> dole.",
       tut_1a:"Klepni na <b>dílek</b> dole.", tut_1b:"Rohy dílku musí mít <b>stejné barvy</b> jako body kolem prázdného pole. Klepni na dílek znovu – <b>otočí se</b>.", tut_1c:"Sedí! Teď klepni na <b>prázdné pole</b>.", tut_1d:"Skvěle! Za správně položený dílek je <b>+1 bod</b>.", tut_1e:"Barvy v rozích nesedí. Klepni na dílek a <b>otáčej</b> ho.",
       tut_2a:"Jeden dílek pasuje, druhý ne. Vyber ten <b>správný</b>.", tut_2b:"Teď klepni na <b>prázdné pole</b>.", tut_2d:"Výborně! Kdo položí víc dílků, <b>vyhrává</b>. Hodně štěstí!", tut_2e:"Tenhle nesedí – chyba se <b>trestá</b>. Zkus ten druhý.", fx_streak:"Série ×{n}!", dr_title:"Pravidla Denní hádanky", dr_tries:"Pokusů", dr_note:"Pravidla jsou pevná a pro všechny hráče stejná, aby se výsledky daly porovnat.", ready:"Připravte se!", ready_q:"Připraven?", yes:"Ano", no:"Ne", waiting:"Čeká se na soupeře…", rotate:"Otočte telefon na výšku", visit:"Navštivte naši stránku",
       play:"Hrát", howto:"Pravidla", login:"Přihlásit", choose:"Vyber režim hry", back:"Zpět",
@@ -1578,7 +1584,7 @@
       so_timeup:"Time is up!", so_arc_text:"Score <b>{s}</b>.", so_arc_best:"Best: <b>{s}</b>",
       so_daily_done:"Daily puzzle solved!", so_daily_played:"You have already played today's puzzle.", so_daily_again:"A new puzzle comes tomorrow.",
       so_daily_title:"Daily puzzle {d}",
-      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", ai_q_title:"Nobody joined", ai_q:"Play against the computer? 🤖", ai_l1:"Easy", ai_l2:"Medium", ai_l3:"Hard", ai_wait:"Keep waiting", ai_note:"Games against the computer don't count for the leaderboards.", ai_name:"🤖 Computer – {l}", ai_you:"You", ai_won:"The computer wins", on_wait_clock:"Waiting {t} s", tut_title:"How to play", tut_skip:"Skip", tut_try:"Try the tutorial", tut_short:"Tutorial", tut_next:"Next", tut_pick:"First tap a <b>tile</b> below.",
+      share_text:"Cornix – daily puzzle {d}: {t}, errors: {n}", restart_note:"Rule changes start a new game when you close the settings.", lb_duel:"Online duel", lb_duel_empty:"Nobody has played 5 duels yet. You join the leaderboard after 5 duels.", lb_duel_need:"{n} more duel(s) to join the leaderboard.", pl_games:"game|games", pl_wins:"win|wins", pl_losses:"loss|losses", pl_draws:"draw|draws", st_duels:"Online duels", st_duel_pct:"Win rate", st_duel_wl:"Duel record", ai_q_title:"Nobody joined", ai_q:"Play against the computer? 🤖", ai_l1:"Easy", ai_l2:"Medium", ai_l3:"Hard", ai_wait:"Keep waiting", ai_note:"Games against the computer don't count for the leaderboards.", ai_name:"🤖 Computer – {l}", ai_you:"You", ai_won:"The computer wins", on_wait_clock:"Waiting {t} s", tut_title:"How to play", tut_skip:"Skip", tut_try:"Try the tutorial", tut_short:"Tutorial", tut_next:"Next", tut_pick:"First tap a <b>tile</b> below.",
       tut_1a:"Tap the <b>tile</b> below.", tut_1b:"The tile's corners must have the <b>same colours</b> as the dots around the empty field. Tap the tile again – <b>it rotates</b>.", tut_1c:"It fits! Now tap the <b>empty field</b>.", tut_1d:"Great! A correctly placed tile gives <b>+1 point</b>.", tut_1e:"The corner colours don't match. Tap the tile and <b>rotate</b> it.",
       tut_2a:"One tile fits, the other doesn't. Pick the <b>right one</b>.", tut_2b:"Now tap the <b>empty field</b>.", tut_2d:"Well done! Whoever places more tiles <b>wins</b>. Good luck!", tut_2e:"That one doesn't fit – mistakes are <b>punished</b>. Try the other one.", fx_streak:"Streak ×{n}!", dr_title:"Daily puzzle rules", dr_tries:"Attempts", dr_note:"The rules are fixed and the same for every player, so results can be compared.", ready:"Get ready!", ready_q:"Ready?", yes:"Yes", no:"No", waiting:"Waiting for opponent…", rotate:"Please turn your phone upright", visit:"Visit our website",
       play:"Play", howto:"How to play", login:"Login", choose:"Choose a game mode", back:"Back",
@@ -3261,6 +3267,15 @@
       cell(T("st_dbest"), st.daily_best != null ? fmtMs(st.daily_best) : "–");
       if(st.best_time) Object.keys(st.best_time).sort(function(a,b){return a-b;}).forEach(function(k){ cell(T("st_time",{n:k}), fmtMs(st.best_time[k])); });
       box.innerHTML = h;
+      sb.rpc("cornix_duel_mystats").then(function(q){
+        var d = q.data; if(!d) return;
+        box.querySelectorAll(".pf-duel").forEach(function(e){ e.remove(); });
+        var x = "";
+        x += '<div class="pf-duel">' + T("st_duels") + "<b>" + d.games + "</b></div>";
+        x += '<div class="pf-duel">' + T("st_duel_pct") + "<b>" + (d.games ? d.pct + " %" : "–") + "</b></div>";
+        x += '<div class="pf-wide pf-duel">' + T("st_duel_wl") + "<b>" + (d.games ? duelLine(d) : "–") + "</b></div>";
+        box.insertAdjacentHTML("beforeend", x);
+      });
     });
   }
   document.getElementById("pfCont").addEventListener("change", function(){ fillCountries(this.value, null); });
@@ -3382,6 +3397,44 @@
   /* žebříček */
   var lbEl = document.getElementById("lbModal"), lbMode = "time", lbPlaces = 14, lbScope = "world";
   function fmtLb(row){ return lbMode === "arcade" ? String(row.score) : fmtMs(row.value_ms); }
+  /* české a anglické tvary: 1 výhra, 2 výhry, 5 výher */
+  function plural(n, key){
+    var f = T(key).split("|");
+    if(LANG === "en") return n + " " + (n === 1 ? f[0] : f[1]);
+    return n + " " + (n === 1 ? f[0] : (n >= 2 && n <= 4) ? f[1] : f[2]);
+  }
+  function duelLine(d){
+    var t = plural(d.games, "pl_games") + " · " + plural(d.wins, "pl_wins") + " · " + plural(d.losses, "pl_losses");
+    if(d.draws) t += " · " + plural(d.draws, "pl_draws");
+    return t;
+  }
+  function loadDuelLb(c, list, me, scopeArgs){
+    c.rpc("cornix_duel_top", scopeArgs).then(function(r){
+      if(r.error){ list.innerHTML = '<li class="lb-empty">' + T("e_generic") + "</li>"; return; }
+      if(!r.data || !r.data.length){ list.innerHTML = '<li class="lb-empty">' + T("lb_duel_empty") + "</li>"; return; }
+      list.innerHTML = "";
+      r.data.forEach(function(row){
+        var li = document.createElement("li");
+        if(row.is_me) li.className = "me";
+        var a = document.createElement("em"); a.textContent = row.rk + ".";
+        var w = document.createElement("div"); w.className = "lb-who";
+        var n = document.createElement("span"); n.textContent = row.nickname;
+        if(row.country){ var fl = document.createElement("i"); fl.className = "lb-flag"; fl.textContent = flagOf(row.country); n.appendChild(fl); }
+        var sm = document.createElement("small"); sm.textContent = duelLine(row);
+        w.appendChild(n); w.appendChild(sm);
+        var v = document.createElement("b"); v.textContent = row.pct + " %";
+        li.appendChild(a); li.appendChild(avatarHTML(row.avatar_url, row.nickname)); li.appendChild(w); li.appendChild(v); list.appendChild(li);
+      });
+    });
+    if(sbUser){
+      c.rpc("cornix_duel_mystats", scopeArgs).then(function(r){
+        var d = r.data || {};
+        if(d.rank) me.textContent = T("lb_me",{r:d.rank, n:d.total});
+        else if((d.games || 0) < 5) me.textContent = T("lb_duel_need",{n:5 - (d.games || 0)});
+        else me.textContent = T("lb_none");
+      });
+    } else me.textContent = T("lb_login");
+  }
   function loadLb(){
     document.querySelectorAll("[data-lb]").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-lb") === lbMode); });
     document.querySelectorAll("[data-lbp]").forEach(function(b){ b.classList.toggle("active", +b.getAttribute("data-lbp") === lbPlaces); });
@@ -3397,6 +3450,10 @@
     list.innerHTML = '<li class="lb-empty">' + T("wait") + "</li>"; me.textContent = "";
     sbLoad().then(function(c){
       if(!c){ list.innerHTML = '<li class="lb-empty">' + T("e_offline") + "</li>"; return; }
+      if(lbMode === "duel"){
+        loadDuelLb(c, list, me, { p_scope: lbScope, p_area: lbScope === "continent" ? sbGeo.continent : lbScope === "country" ? sbGeo.country : null });
+        return;
+      }
       var args = { p_mode: lbMode, p_places: lbMode === "time" ? lbPlaces : (lbMode === "daily" ? 12 : 14), p_day: lbMode === "daily" ? dayStr() : null,
                    p_scope: lbScope, p_area: lbScope === "continent" ? sbGeo.continent : lbScope === "country" ? sbGeo.country : null };
       c.rpc("cornix_top_geo", args).then(function(r){
